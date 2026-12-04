@@ -1,0 +1,23 @@
+{
+  "data_dir": "data/series_combined",
+  "epochs": 20,
+  "batch_size": 32,
+  "chunk_length": 100,
+  "lr": 0.001,
+  "grad_clip": 1.0,
+  "seed": 42,
+  "benchmark_batches": 0,
+  "model_dir": "models/mdn_rnn_expanded",
+  "results_dir": "results/mdn_rnn_expanded",
+  "resume": null,
+  "device": "mps",
+  "latent_dim": 32,
+  "action_dim": 3,
+  "hidden_dim": 256,
+  "num_mixtures": 5,
+  "parameter_count": 423392,
+  "train_episodes": 9800,
+  "val_episodes": 200,
+  "vae_checkpoint_sha256": "a13395e17f5bb5d4a8d5b4b38c46b9eb4ab7aab60d64dacaa8b7da836bd9b012",
+  "validation_seed": 1234
+}

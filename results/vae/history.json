@@ -1,0 +1,212 @@
+[
+  {
+    "epoch": 1,
+    "train": {
+      "loss": 39.77496194797092,
+      "reconstruction": 23.71539248775906,
+      "kl": 16.059569488864476,
+      "seconds": 189.59320029150695,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1898.8022747993384
+    },
+    "val": {
+      "loss": 29.839934204101564,
+      "reconstruction": 13.724976850891114,
+      "kl": 16.11495726623535,
+      "seconds": 10.034683458507061,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 3986.174567976967
+    }
+  },
+  {
+    "epoch": 2,
+    "train": {
+      "loss": 28.585427979871962,
+      "reconstruction": 12.533803595309788,
+      "kl": 16.051624373033313,
+      "seconds": 186.9790002917871,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1925.3499025997987
+    },
+    "val": {
+      "loss": 28.016862347412108,
+      "reconstruction": 11.928669235229492,
+      "kl": 16.088193106079103,
+      "seconds": 9.832362375222147,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 4068.19831018446
+    }
+  },
+  {
+    "epoch": 3,
+    "train": {
+      "loss": 27.52219532945421,
+      "reconstruction": 11.474915372212728,
+      "kl": 16.047279912990994,
+      "seconds": 185.9304350828752,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1936.2080223151008
+    },
+    "val": {
+      "loss": 27.283218585205077,
+      "reconstruction": 11.216107347106934,
+      "kl": 16.06711120300293,
+      "seconds": 9.812791000120342,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 4076.3122336458046
+    }
+  },
+  {
+    "epoch": 4,
+    "train": {
+      "loss": 27.009474114312066,
+      "reconstruction": 10.964160422939724,
+      "kl": 16.045313673570423,
+      "seconds": 188.74346512556076,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1907.3508042279057
+    },
+    "val": {
+      "loss": 26.859204998779298,
+      "reconstruction": 10.823734492492676,
+      "kl": 16.035470556640625,
+      "seconds": 9.818022958002985,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 4074.139994487864
+    }
+  },
+  {
+    "epoch": 5,
+    "train": {
+      "loss": 26.668878492567273,
+      "reconstruction": 10.622285015530057,
+      "kl": 16.046593492974175,
+      "seconds": 188.69876137468964,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1907.802665885899
+    },
+    "val": {
+      "loss": 26.56168678894043,
+      "reconstruction": 10.499568221282958,
+      "kl": 16.0621185546875,
+      "seconds": 9.947368666529655,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 4021.1639219314093
+    }
+  },
+  {
+    "epoch": 6,
+    "train": {
+      "loss": 26.33755508965386,
+      "reconstruction": 10.286460806613498,
+      "kl": 16.051094279988607,
+      "seconds": 189.14308108296245,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1903.3210093584962
+    },
+    "val": {
+      "loss": 26.274127557373046,
+      "reconstruction": 10.2463061378479,
+      "kl": 16.027821438598632,
+      "seconds": 10.155181125737727,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 3938.876077613454
+    }
+  },
+  {
+    "epoch": 7,
+    "train": {
+      "loss": 26.053655265977646,
+      "reconstruction": 10.000062150573731,
+      "kl": 16.05359310031467,
+      "seconds": 190.6784961661324,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1887.9947515756728
+    },
+    "val": {
+      "loss": 26.066517568969726,
+      "reconstruction": 10.011115518188477,
+      "kl": 16.055402124023438,
+      "seconds": 9.982858249917626,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 4006.8684737990807
+    }
+  },
+  {
+    "epoch": 8,
+    "train": {
+      "loss": 25.835968048095705,
+      "reconstruction": 9.780647791375054,
+      "kl": 16.05532027214898,
+      "seconds": 190.7542774574831,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1887.2447045400581
+    },
+    "val": {
+      "loss": 25.849353594970705,
+      "reconstruction": 9.781549926757812,
+      "kl": 16.067803576660157,
+      "seconds": 10.063074207864702,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 3974.9284536467367
+    }
+  },
+  {
+    "epoch": 9,
+    "train": {
+      "loss": 25.671983369954425,
+      "reconstruction": 9.616087474399142,
+      "kl": 16.05589588317871,
+      "seconds": 190.16686608362943,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1893.0742637452063
+    },
+    "val": {
+      "loss": 25.733032818603515,
+      "reconstruction": 9.678933519744874,
+      "kl": 16.05409923400879,
+      "seconds": 9.958135915920138,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 4016.816032411421
+    }
+  },
+  {
+    "epoch": 10,
+    "train": {
+      "loss": 25.54187313978407,
+      "reconstruction": 9.486654203626845,
+      "kl": 16.055218952772353,
+      "seconds": 189.82148979138583,
+      "samples": 360000,
+      "batches": 3600,
+      "samples_per_second": 1896.5186733896182
+    },
+    "val": {
+      "loss": 25.53927710571289,
+      "reconstruction": 9.48783847579956,
+      "kl": 16.051438653564453,
+      "seconds": 10.065838834270835,
+      "samples": 40000,
+      "batches": 400,
+      "samples_per_second": 3973.836722262361
+    }
+  }
+]

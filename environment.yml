@@ -1,0 +1,45 @@
+name: worldmodels
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - nodejs=24
+  - pip
+
+  - pip:
+      # Deep learning
+      - torch==2.15.0
+      - torchvision==0.29.2
+
+      # Numerical computing
+      - numpy==2.5.5
+      - scipy==1.17.1
+
+      # Environment and physics
+      - gymnasium==1.4.0
+      - Box2D==2.3.10
+      - pygame-ce==2.5.8
+
+      # Evolutionary optimization
+      - cma==4.6.0
+
+      # Image processing and evaluation
+      - pillow==13.0.0
+      - scikit-image==0.26.0
+
+      # Visualization and recording
+      - matplotlib==3.11.2
+      - imageio==2.38.2
+      - imageio-ffmpeg==0.8.2
+      - tqdm==4.70.1
+
+      # Model export and inference
+      - onnx==1.23.2
+      - onnxruntime==1.32.0
+      - onnxscript==0.7.2
+
+      # Notebook development
+      - jupyter==1.1.1
+      - ipykernel==7.4.0

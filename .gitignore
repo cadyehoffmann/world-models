@@ -1,0 +1,27 @@
+# System files
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+.venv/
+
+# Training data and model weights
+/data/
+/models/
+checkpoints/
+*.pt
+*.pth
+
+# Local browser model assets
+/demo/browser/public/models/
+
+# JavaScript dependencies and builds
+node_modules/
+dist/
