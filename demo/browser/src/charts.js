@@ -1,0 +1,669 @@
+
+import Chart from "chart.js/auto";
+
+const colors = {
+    vision: "#8aafce",
+    memory: "#b39bd2",
+    controller: "#8fbea6",
+    baseline: "#c7a078",
+    expanded: "#8aafce",
+    text: "#dedbd3",
+    muted: "#a09e96",
+    grid: "#343430",
+};
+
+Chart.defaults.color = colors.muted;
+Chart.defaults.borderColor = colors.grid;
+Chart.defaults.font.family =
+    '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+Chart.defaults.font.size = 12;
+
+async function loadJSON(path) {
+    const response = await fetch(
+        `${import.meta.env.BASE_URL}results/${path}`
+    );
+
+    if (!response.ok) {
+        throw new Error(`Unable to load ${path}`);
+    }
+
+    return response.json();
+}
+
+function lineSeries(label, data, color, dashed = false) {
+    return {
+        label,
+        data,
+        borderColor: color,
+        backgroundColor: color,
+        borderWidth: 2,
+        borderDash: dashed ? [6, 4] : [],
+        pointRadius: 2,
+        pointHoverRadius: 5,
+        tension: 0,
+        fill: false,
+    };
+}
+
+function createLineChart(id, labels, datasets, xLabel, yLabel) {
+    const canvas = document.getElementById(id);
+
+    if (!canvas) return;
+
+    return new Chart(canvas, {
+        type: "line",
+
+        data: {
+            labels,
+            datasets,
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                mode: "index",
+                intersect: false,
+            },
+
+            plugins: {
+                legend: {
+                    position: "top",
+                    align: "start",
+                    labels: {
+                        usePointStyle: false,
+                        boxWidth: 28,
+                        boxHeight: 2,
+                        padding: 20,
+                    },
+                },
+
+                tooltip: {
+                    backgroundColor: "#292927",
+                    titleColor: colors.text,
+                    bodyColor: colors.text,
+                    borderColor: "#454540",
+                    borderWidth: 1,
+                    padding: 12,
+                },
+            },
+
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: xLabel,
+                    },
+                    grid: {
+                        display: false,
+                    },
+                    ticks: {
+                        maxTicksLimit: 11,
+                        maxRotation: 0,
+                        autoSkip: true
+                    }
+                },
+
+                y: {
+                    title: {
+                        display: true,
+                        text: yLabel,
+                    },
+                    grid: {
+                        color: colors.grid,
+                    },
+                },
+            },
+        },
+    });
+}
+
+async function initTrainingCharts() {
+    const [vae, baseline, expanded] = await Promise.all([
+        loadJSON("vae/history.json"),
+        loadJSON("memory/baseline.json"),
+        loadJSON("memory/expanded.json"),
+    ]);
+
+    createLineChart(
+        "vae-loss-chart",
+        vae.map(row => row.epoch),
+        [
+            lineSeries(
+                "Training loss",
+                vae.map(row => row.train.loss),
+                colors.vision
+            ),
+            lineSeries(
+                "Validation loss",
+                vae.map(row => row.val.loss),
+                colors.vision,
+                true
+            ),
+            lineSeries(
+                "Training reconstruction",
+                vae.map(row => row.train.reconstruction),
+                colors.controller
+            ),
+            lineSeries(
+                "Validation reconstruction",
+                vae.map(row => row.val.reconstruction),
+                colors.controller,
+                true
+            ),
+            lineSeries(
+                "Training KL (clamped)",
+                vae.map(row => row.train.kl),
+                colors.memory
+            ),
+            lineSeries(
+                "Validation KL (clamped)",
+                vae.map(row => row.val.kl),
+                colors.memory,
+                true
+            ),
+        ],
+        "Epoch",
+        "Loss"
+    );
+
+    createLineChart(
+        "memory-loss-chart",
+        baseline.map(row => row.epoch),
+        [
+            lineSeries(
+                "Baseline — training",
+                baseline.map(row => row.train.loss),
+                colors.baseline
+            ),
+            lineSeries(
+                "Baseline — validation",
+                baseline.map(row => row.val.loss),
+                colors.baseline,
+                true
+            ),
+            lineSeries(
+                "Expanded — training",
+                expanded.map(row => row.train.loss),
+                colors.expanded
+            ),
+            lineSeries(
+                "Expanded — validation",
+                expanded.map(row => row.val.loss),
+                colors.expanded,
+                true
+            ),
+        ],
+        "Epoch",
+        "Negative log-likelihood"
+    );
+}
+
+initTrainingCharts().catch(error => {
+    console.error("Training chart initialization failed:", error);
+});
+
+async function initControllerChart() {
+    const history = await loadJSON("controller/history.json");
+
+    createLineChart(
+        "controller-training-chart",
+        history.map(row => row.generation),
+        [
+            lineSeries(
+                "Population mean",
+                history.map(row => row.mean_reward),
+                colors.controller
+            ),
+            lineSeries(
+                "Generation best",
+                history.map(row => row.generation_best),
+                colors.vision
+            ),
+            lineSeries(
+                "Best observed reward",
+                history.map(row => row.best_reward),
+                colors.baseline,
+                true
+            ),
+        ],
+        "Generation",
+        "Cumulative reward"
+    );
+}
+
+initControllerChart().catch(error => {
+    console.error("Controller chart initialization failed:", error);
+});
+
+function initDatasetChart() {
+    const canvas = document.getElementById("dataset-chart");
+
+    if (!canvas) return;
+
+    new Chart(canvas, {
+        type: "bar",
+
+        data: {
+            labels: [
+                "Smooth",
+                "Noisy",
+                "Random",
+                "Recovery",
+                "Extreme",
+            ],
+
+            datasets: [
+                {
+                    label: "Original dataset",
+                    data: [1207, 493, 300, 0, 0],
+                    backgroundColor: colors.baseline,
+                    borderRadius: 4,
+                },
+                {
+                    label: "Additional episodes",
+                    data: [2293, 2007, 1700, 1500, 500],
+                    backgroundColor: colors.expanded,
+                    borderRadius: 4,
+                },
+            ],
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "top",
+                    align: "start",
+                },
+            },
+
+            scales: {
+                x: {
+                    stacked: true,
+                    grid: {
+                        display: false,
+                    },
+                },
+                y: {
+                    stacked: true,
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Episodes",
+                    },
+                },
+            },
+        },
+    });
+}
+
+initDatasetChart();
+
+async function loadCSV(path) {
+    const response = await fetch(
+        `${import.meta.env.BASE_URL}results/${path}`
+    );
+
+    if (!response.ok) {
+        throw new Error(`Unable to load ${path}`);
+    }
+
+    const text = await response.text();
+    const [header, ...lines] = text.trim().split(/\r?\n/);
+    const columns = header.split(",");
+
+    return lines.map(line => {
+        const values = line.split(",");
+
+        return Object.fromEntries(
+            columns.map((column, i) => [
+                column,
+                values[i] === ""
+                    ? null
+                    : column === "method"
+                        ? values[i]
+                        : Number(values[i]),
+            ])
+        );
+    });
+}
+
+async function initPredictionChart() {
+    const [baseline, expanded] = await Promise.all([
+        loadCSV("dynamics/baseline.csv"),
+        loadCSV("dynamics/expanded.csv"),
+    ]);
+
+    const metric = document.getElementById("prediction-metric");
+    const strategy = document.getElementById("prediction-strategy");
+
+    if (!metric || !strategy) return;
+
+    const metricLabels = {
+        mean_rmse: "Pixel RMSE",
+        mean_ssim: "Structural similarity (SSIM)",
+        mean_latent_rmse: "Latent RMSE",
+    };
+
+    const chart = createLineChart(
+        "prediction-comparison-chart",
+        [],
+        [],
+        "Prediction horizon (seconds)",
+        metricLabels[metric.value]
+    );
+
+    chart.options.scales.x.type = "linear";
+    chart.options.scales.x.min = 0;
+    chart.options.scales.x.max = 10;
+
+    chart.options.interaction.mode = "nearest";
+
+    function update() {
+        const [method, temperature] = strategy.value.split(":");
+
+        function getPoints(rows) {
+            return rows
+                .filter(row =>
+                    row.method === method &&
+                    row.temperature === Number(temperature) &&
+                    row[metric.value] !== null
+                )
+                .sort((a, b) => a.seconds - b.seconds)
+                .map(row => ({
+                    x: row.seconds,
+                    y: row[metric.value],
+                }));
+        }
+
+        chart.data.datasets = [
+            lineSeries(
+                "Baseline — 2,000 episodes",
+                getPoints(baseline),
+                colors.baseline
+            ),
+            lineSeries(
+                "Expanded — 10,000 episodes",
+                getPoints(expanded),
+                colors.expanded
+            ),
+        ];
+
+        chart.options.scales.y.title.text =
+            metricLabels[metric.value];
+
+        chart.update();
+    }
+
+    metric.addEventListener("change", update);
+    strategy.addEventListener("change", update);
+
+    update();
+}
+
+initPredictionChart().catch(error => {
+    console.error("Prediction chart initialization failed:", error);
+});
+
+async function initAutoregressiveChart() {
+    const rows = await loadCSV("dynamics/expanded.csv");
+
+    const metric = document.getElementById("autoregressive-metric");
+
+    if (!metric) return;
+
+    const metricLabels = {
+        mean_rmse: "Pixel RMSE",
+        mean_ssim: "Structural similarity (SSIM)",
+    };
+
+    const chart = createLineChart(
+        "autoregressive-chart",
+        [],
+        [],
+        "Prediction horizon (seconds)",
+        metricLabels[metric.value]
+    );
+
+    chart.options.scales.x.type = "linear";
+    chart.options.scales.x.min = 0;
+    chart.options.scales.x.max = 10;
+    chart.options.interaction.mode = "nearest";
+
+    function update() {
+        function points(method, temperature = null) {
+            return rows
+                .filter(row =>
+                    row.method === method &&
+                    row.temperature === temperature
+                )
+                .sort((a, b) => a.seconds - b.seconds)
+                .map(row => ({
+                    x: row.seconds,
+                    y: row[metric.value],
+                }));
+        }
+
+        chart.data.datasets = [
+            lineSeries(
+                "Persistence",
+                points("persistence"),
+                colors.muted,
+                true
+            ),
+            lineSeries(
+                "VAE reconstruction",
+                points("vae_reconstruction"),
+                colors.vision,
+                true
+            ),
+            lineSeries(
+                "Teacher-forced prediction",
+                points("teacher_forced_mean", 1),
+                colors.controller
+            ),
+            lineSeries(
+                "Autoregressive — mixture mean",
+                points("mixture_mean", 1),
+                colors.memory
+            ),
+            lineSeries(
+                "Autoregressive — stochastic (T = 0.8)",
+                points("stochastic", 0.8),
+                colors.baseline
+            ),
+        ];
+
+        chart.options.scales.y.title.text =
+            metricLabels[metric.value];
+
+        chart.update();
+    }
+
+    metric.addEventListener("change", update);
+
+    update();
+}
+
+initAutoregressiveChart().catch(error => {
+    console.error("Autoregressive chart failed:", error);
+});
+
+async function initTemperatureChart() {
+    const rows = await loadCSV("dynamics/expanded.csv");
+
+    const metric = document.getElementById("temperature-metric");
+    const horizon = document.getElementById("temperature-horizon");
+
+    if (!metric || !horizon) return;
+
+    const metricLabels = {
+        mean_rmse: "Pixel RMSE",
+        mean_ssim: "Structural similarity (SSIM)",
+        mean_latent_rmse: "Latent RMSE",
+    };
+
+    const chart = createLineChart(
+        "temperature-chart",
+        [],
+        [],
+        "Sampling temperature",
+        metricLabels[metric.value]
+    );
+
+    chart.options.scales.x.type = "linear";
+    chart.options.scales.x.min = 0;
+    chart.options.scales.x.max = 2;
+    chart.options.interaction.mode = "nearest";
+
+    function update() {
+        const selected = rows.filter(
+            row => row.horizon === Number(horizon.value)
+        );
+
+        const stochastic = selected
+            .filter(row => row.method === "stochastic")
+            .sort((a, b) => a.temperature - b.temperature);
+
+        const mixture = selected.find(
+            row => row.method === "mixture_mean"
+        );
+
+        const component = selected.find(
+            row => row.method === "component_mean"
+        );
+
+        function reference(label, row, color) {
+            const series = lineSeries(
+                label,
+                [
+                    { x: 0, y: row[metric.value] },
+                    { x: 2, y: row[metric.value] },
+                ],
+                color,
+                true
+            );
+
+            series.pointRadius = 0;
+
+            return series;
+        }
+
+        chart.data.datasets = [
+            lineSeries(
+                "Stochastic sampling",
+                stochastic.map(row => ({
+                    x: row.temperature,
+                    y: row[metric.value],
+                })),
+                colors.memory
+            ),
+            reference("Mixture mean", mixture, colors.vision),
+            reference("Component mean", component, colors.controller),
+        ];
+
+        chart.options.scales.y.title.text =
+            metricLabels[metric.value];
+
+        chart.update();
+    }
+
+    metric.addEventListener("change", update);
+    horizon.addEventListener("change", update);
+
+    update();
+}
+
+initTemperatureChart().catch(error => {
+    console.error("Temperature chart failed:", error);
+});
+
+async function initControllerEvaluation() {
+    const data = await loadJSON("controller/evaluation.json");
+
+    const best = data.controllers.best;
+    const latest = data.controllers.latest;
+
+    const canvas = document.getElementById(
+        "controller-evaluation-chart"
+    );
+
+    if (!canvas) return;
+
+    const edges = [200, 300, 400, 500, 600, 700, 800, 900, 1000];
+
+    function histogram(rewards) {
+        return edges.slice(0, -1).map((lower, i) =>
+            rewards.filter(reward =>
+                reward >= lower && reward < edges[i + 1]
+            ).length
+        );
+    }
+
+    new Chart(canvas, {
+        type: "bar",
+
+        data: {
+            labels: edges.slice(0, -1).map(
+                (lower, i) => `${lower}–${edges[i + 1]}`
+            ),
+
+            datasets: [
+                {
+                    label: "Best training candidate",
+                    data: histogram(best.rewards),
+                    backgroundColor: colors.baseline,
+                    borderRadius: 3,
+                },
+                {
+                    label: "Final CMA-ES mean",
+                    data: histogram(latest.rewards),
+                    backgroundColor: colors.controller,
+                    borderRadius: 3,
+                },
+            ],
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "top",
+                    align: "start",
+                },
+            },
+
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: "Cumulative reward",
+                    },
+                    grid: {
+                        display: false,
+                    },
+                },
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Number of episodes",
+                    },
+                    ticks: {
+                        precision: 0,
+                    },
+                },
+            },
+        },
+    });
+}
+
+initControllerEvaluation().catch(error => {
+    console.error("Controller evaluation chart failed:", error);
+});

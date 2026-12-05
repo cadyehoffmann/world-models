@@ -1,377 +1,808 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>World Models — CarRacing</title>
-    <style>
-        body {
-            background: #111;
-            color: #eee;
-            font-family: system-ui, sans-serif;
-            text-align: center;
-            padding: 20px;
-        }
-        .panels {
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-        canvas {
-            width: min(440px, 85vw);
-            height: auto;
-            aspect-ratio: 1;
-            border: 1px solid #444;
-            border-radius: 6px;
-            image-rendering: auto;
-        }
-        .controls {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 20px 0;
-        }
-        button, select {
-            padding: 8px 16px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        button:disabled,
-        select:disabled {
-            cursor: default;
-            opacity: 0.5;
-        }
-        #metrics {
-            font-family: monospace;
-            line-height: 1.8;
-        }
-        .panel[hidden] {
-            display: none;
-        }
-        .game-container {
-            position: relative;
-            width: fit-content;
-            max-width: 100%;
-            margin: auto;
-        }
-        .panel h3 {
-            font-size: 20px;
-            margin: 0 0 6px;
-        }
-        .panel-description {
-            font-size: 12px;
-            color: #999;
-            margin: 0 0 14px;
-        }
-        #reality-metrics,
-        #dream-metrics {
-            font-size: 13px;
-            font-variant-numeric: tabular-nums;
-            color: #bbb;
-            margin: 12px 0;
-        }
-        /* Instruction overlay */
-        #intro {
-            position: absolute;
-            inset: 0;
-            z-index: 10;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(4px);
-            border-radius: 6px;
-        }
-        #intro[hidden] {
-            display: none;
-        }
-        .intro-card {
-            box-sizing: border-box;
-            background: #202020;
-            border: 1px solid #444;
-            border-radius: 16px;
-            padding: 28px 32px;
-            width: 480px;
-            max-width: calc(100% - 24px);
-            max-height: calc(100% - 24px);
-            overflow-y: auto;
-            box-shadow: 0 16px 60px rgba(0, 0, 0, 0.4);
-        }
-        .intro-eyebrow {
-            font-size: 10px;
-            letter-spacing: 2px;
-            color: #999;
-            margin-bottom: 12px;
-        }
-        .intro-card h2 {
-            font-size: 26px;
-            margin: 0 0 12px;
-            letter-spacing: -0.6px;
-        }
-        .intro-description {
-            color: #bbb;
-            font-size: 14px;
-            line-height: 1.7;
-            margin: 0;
-        }
-        /* Keyboard instructions */
-        .instruction-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            text-align: left;
-            padding: 22px 0;
-            margin: 22px 0;
-            border-top: 1px solid #444;
-            border-bottom: 1px solid #444;
-        }
-        .instruction-group h4 {
-            font-size: 10px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #999;
-            margin: 0 0 14px;
-        }
-        .instruction-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-            font-size: 13px;
-            color: #ddd;
-        }
-        .instruction-row:last-child {
-            margin-bottom: 0;
-        }
-        kbd {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            flex-shrink: 0;
-            box-sizing: border-box;
-            width: 52px;
-            height: 28px;
-            background: #303030;
-            border: 1px solid #555;
-            border-bottom: 2px solid #555;
-            border-radius: 5px;
-            padding: 4px 8px;
-            font-family: inherit;
-            font-size: 12px;
-            color: #eee;
-        }
-        /* Start and resume button */
-        #start {
-            width: 100%;
-            background: #eee;
-            color: #111;
-            border: none;
-            border-radius: 8px;
-            padding: 13px;
-            font-weight: 600;
-            transition: background 0.15s;
-        }
-        #start:hover:not(:disabled) {
-            background: #ccc;
-        }
-        #start:disabled {
-            opacity: 0.5;
-            cursor: wait;
-        }
-        .intro-hint {
-            margin-top: 12px;
-            font-size: 11px;
-            color: #999;
-        }
-        /* Controls reminder button */
-        #help {
-            background: #252525;
-            color: #ddd;
-            border: 1px solid #555;
-            border-radius: 5px;
-        }
-        #help:hover:not(:disabled) {
-            background: #353535;
-            border-color: #777;
-        }
-        /* Responsive layout */
-        @media (max-width: 520px) {
-            body {
-                padding: 10px;
-            }
-            .intro-card {
-                padding: 20px;
-            }
-            .intro-card h2 {
-                font-size: 22px;
-            }
-            .instruction-grid {
-                gap: 12px;
-            }
-            .instruction-row {
-                font-size: 11px;
-                gap: 6px;
-            }
-            .instruction-group h4 {
-                font-size: 9px;
-            }
-            kbd {
-                width: 44px;
-            }
-        }
-        @media (max-width: 360px) {
-            .instruction-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+
+    <title>World Models — Learning to Drive in Imagination</title>
+
+    <meta name="description"
+          content="An interactive reconstruction and experimental extension of World Models by Ha and Schmidhuber.">
+
+    <link rel="stylesheet" href="./article.css">
 </head>
+
 <body>
-    <h1>World Models — CarRacing</h1>
-    <p id="status">Loading trained models...</p>
-    <!-- Simulation controls -->
-    <div class="controls">
-        <label for="mode">Environment:</label>
-        <select id="mode" disabled>
-            <option value="reality">Reality</option>
-            <option value="dream">Imagination</option>
-            <option value="comparison" selected>
-                Comparison
-            </option>
-        </select>
-        <label for="driving">Driving Policy:</label>
-        <select id="driving" disabled>
-            <option value="manual" selected>Manual</option>
-            <option value="auto-reality">Autopilot — Reality</option>
-            <option value="auto-dream">Autopilot — Imagination</option>
-        </select>
-        <button id="pause" disabled>Play</button>
-        <button id="restart"
-            title="Restart the current track (R)"
-            disabled>Restart</button>
-        <button id="new-track"
-            title="Generate a different track (N)"
-            disabled>New Track</button>
-        <button id="sync"
-            title="Synchronize Imagination with Reality (S)"
-            disabled>Resync Dream</button>
-        <button id="help"
-            title="View keyboard shortcuts"
-            disabled>Controls</button>
-    </div>
-    <p id="driving-description" style="font-size: 12px; color: #999;">
-        Use the arrow keys to drive.
-    </p>
-    <!-- Simulation panels -->
-    <div class="game-container">
-        <div class="panels">
-            <div class="panel" id="reality-panel">
-                <h3>Reality</h3>
-                <p class="panel-description">
-                    Physics-based simulation
-                </p>
-                <canvas id="reality"></canvas>
-                <p id="reality-metrics"></p>
-            </div>
-            <div class="panel" id="dream-panel">
-                <h3>Imagination</h3>
-                <p class="panel-description">
-                     Neural network-generated simulation
-                </p>
-                <canvas
-                    id="dream"
-                    width="64"
-                    height="64"
-                ></canvas>
-                <p id="dream-metrics"></p>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a class="nav-brand" href="#">World Models</a>
+
+            <div class="nav-links">
+                <a href="https://arxiv.org/abs/1803.10122"
+                   target="_blank" rel="noopener">Paper</a>
+
+                <a href="https://github.com/cadyehoffmann/world-models"
+                   target="_blank" rel="noopener">GitHub</a>
+
+                <a href="https://huggingface.co/cadyehoffmann/world-models-carracing"
+                   target="_blank" rel="noopener">Models</a>
             </div>
         </div>
-        <!-- Opening menu and controls reminder -->
-        <div id="intro">
-            <div class="intro-card">
-                <div class="intro-eyebrow">
-                    WORLD MODELS · CAR RACING
+    </nav>
+
+    <header class="article-header">
+        <div class="eyebrow">
+            Northeastern University · Deep Learning · Fall 2026
+        </div>
+
+        <h1>Learning to Drive in Imagination</h1>
+
+        <p class="subtitle">
+            Reconstructing and Extending World Models
+        </p>
+
+        <div class="article-meta">
+            <span>Based on Ha &amp; Schmidhuber (2018)</span>
+        </div>
+    </header>
+
+    <nav class="section-nav" aria-label="Article sections">
+        <a href="#introduction">Introduction</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#training">Training</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#discussion">Discussion</a>
+    </nav>
+
+    <main>
+
+       
+    <section id="introduction" class="article-section">
+        <div class="section-number">01</div>
+        <h2>Introduction</h2>
+
+        <p class="lead">
+            What if an agent could learn not only how to act
+            in an environment, but also how to imagine it?
+        </p>
+
+        <p>
+            In <a href="https://arxiv.org/abs/1803.10122">
+            <em>World Models</em></a> (2018), David Ha and
+            Jürgen Schmidhuber explore an alternative approach
+            to reinforcement learning: rather than learning a
+            policy directly from high-dimensional observations,
+            an agent first learns a compressed representation
+            of its environment and a predictive model of how
+            that environment evolves.
+        </p>
+
+        <p>
+            By separating visual perception, temporal prediction,
+            and decision-making into distinct components, the
+            architecture allows a remarkably small controller
+            to operate within a rich learned representation
+            of the world.
+        </p>
+
+        <p>
+            Perhaps the most compelling aspect of this approach
+            is that the learned model can itself become an
+            interactive environment. Instead of receiving
+            observations from a physics engine, an agent can
+            receive observations generated entirely by neural
+            networks — effectively interacting with its own
+            imagination.
+        </p>
+
+        <h3>Our Project</h3>
+
+        <p>
+            We reconstruct the CarRacing implementation of World
+            Models using PyTorch, training each component from
+            scratch while preserving the fundamental architecture
+            and optimization methodology of the original work.
+        </p>
+
+        <p>
+            Beyond reconstruction, we investigate the challenges
+            of learning an interactive environment, particularly
+            the relationship between training data diversity,
+            prediction accuracy, and long-horizon stability.
+        </p>
+
+        <p>Our contributions include:</p>
+
+        <ul class="contribution-list">
+            <li>
+                <strong>Modern reconstruction.</strong>
+                A PyTorch implementation of the original vision,
+                memory, and controller architecture, together
+                with a reconstructed CarRacing environment.
+            </li>
+
+            <li>
+                <strong>Expanded training distribution.</strong>
+                A dataset of 10,000 driving episodes incorporating
+                diverse driving behaviors, including recovery
+                maneuvers and extreme actions.
+            </li>
+
+            <li>
+                <strong>Experimental evaluation.</strong>
+                A comparison of baseline and expanded memory
+                models across prediction horizons, sampling
+                temperatures, and latent sampling strategies.
+            </li>
+
+            <li>
+                <strong>Interactive browser inference.</strong>
+                A side-by-side comparison of physical and imagined
+                environments using our trained models, with
+                manual driving and autonomous control running
+                directly in the browser.
+            </li>
+        </ul>
+
+        <p>
+            Our objective is not simply to reproduce the original
+            benchmark results, but to investigate how learned
+            representations behave when they are used to generate
+            an interactive world.
+        </p>
+    </section>
+
+
+        
+    <section id="architecture" class="article-section">
+        <div class="section-number">02</div>
+        <h2>Inside a World Model</h2>
+
+        <p>
+            The World Models architecture decomposes an agent
+            into three independently optimized components:
+            a vision model (V), a memory model (M), and
+            a controller (C).
+        </p>
+
+        <div class="component-grid wide">
+
+            <div class="component-card vision">
+                <div class="component-letter">V</div>
+                <h3>Vision</h3>
+                <div class="component-type">
+                    Variational Autoencoder
                 </div>
-                <h2>Enter the World Model</h2>
-                <p class="intro-description">
-                    Drive in a physical environment or explore
-                    a world imagined entirely by trained
-                    neural networks. Drive manually or select Autopilot
-                    to watch the trained Controller in action.
+
+                <p>
+                    Compresses high-dimensional visual observations
+                    into a low-dimensional latent representation.
                 </p>
-                <div class="instruction-grid">
-                    <div class="instruction-group">
-                        <h4>Driving Controls</h4>
-                        <div class="instruction-row">
-                            <kbd>↑</kbd>
-                            <span>Accelerate</span>
-                        </div>
-                        <div class="instruction-row">
-                            <kbd>↓</kbd>
-                            <span>Brake</span>
-                        </div>
-                        <div class="instruction-row">
-                            <kbd>← →</kbd>
-                            <span>Steer</span>
-                        </div>
-                    </div>
-                    <div class="instruction-group">
-                        <h4>Simulation Controls</h4>
-                        <div class="instruction-row">
-                            <kbd>Space</kbd>
-                            <span>Play / Pause</span>
-                        </div>
-                        <div class="instruction-row">
-                            <kbd>R</kbd>
-                            <span>Restart</span>
-                        </div>
-                        <div class="instruction-row">
-                            <kbd>N</kbd>
-                            <span>New Track</span>
-                        </div>
-                        <div class="instruction-row">
-                            <kbd>S</kbd>
-                            <span>Resync Dream</span>
-                        </div>
-                    </div>
+
+                <div class="component-equation">
+                    \[
+                    z_t \sim q_\phi(z_t \mid x_t)
+                    \]
                 </div>
-                <button id="start" disabled>
-                    Loading models...
-                </button>
-                <div class="intro-hint">
-                    Press Space to continue
+
+                <div class="component-parameters">
+                    4,348,547 parameters
                 </div>
             </div>
+
+            <div class="component-card memory">
+                <div class="component-letter">M</div>
+                <h3>Memory</h3>
+                <div class="component-type">
+                    Mixture Density RNN
+                </div>
+
+                <p>
+                    Learns temporal dynamics by predicting a
+                    probability distribution over future latent states.
+                </p>
+
+                <div class="component-equation">
+                    \[
+                    p_\theta(z_{t+1}\mid z_t,a_t,h_t)
+                    \]
+                </div>
+
+                <div class="component-parameters">
+                    423,392 parameters
+                </div>
+            </div>
+
+            <div class="component-card controller">
+                <div class="component-letter">C</div>
+                <h3>Controller</h3>
+                <div class="component-type">
+                    Linear Policy
+                </div>
+
+                <p>
+                    Selects actions using the current latent
+                    representation and the memory model's hidden state.
+                </p>
+
+                <div class="component-equation">
+                    \[
+                    a_t = g(W[z_t;h_t]+b)
+                    \]
+                </div>
+
+                <div class="component-parameters">
+                    867 parameters
+                </div>
+            </div>
+
         </div>
-    </div>
-    <!-- Dream temperature -->
-    <div class="controls">
-        <label for="temperature">
-            Temperature:
-            <span id="temperature-value">0.00</span>
-        </label>
-        <input
-            type="range"
-            id="temperature"
-            min="0"
-            max="2"
-            step="0.05"
-            value="0"
-            disabled
-        >
-    </div>
-    <p id="temperature-description"
-        style="font-size: 12px; color: #999; margin: 0;">
-        Lower temperatures produce more deterministic predictions.
-        Higher temperatures introduce more randomness.
-    </p>
-    <!-- Simulation metrics -->
-    <p id="metrics"></p>
-    <script type="module" src="/src/main.js"></script>
+
+        <p class="figure-caption wide">
+            The three components of our implementation.
+            The function \(g\) maps the controller's outputs
+            to valid steering, acceleration, and braking actions.
+            Parameter counts correspond to our trained models.
+        </p>
+
+        <p>
+            The vision and memory models together learn a
+            representation of the environment independently
+            of the controller's reward objective. Once trained,
+            their parameters are frozen while the controller
+            is optimized to maximize cumulative reward.
+        </p>
+
+        <p>
+            This separation allows the controller to contain
+            only 867 trainable parameters, despite operating
+            within a world model containing over 4.7 million
+            parameters.
+        </p>
+
+        <div class="wide architecture-container">
+            <!-- Interactive architecture demonstration -->
+        </div>
+    </section>
+
+        <section id="simulation" class="article-section">
+            <div class="section-number">03</div>
+            <h2>Reality vs. Imagination</h2>
+
+            <p>
+                Explore the difference between interacting with
+                a physical simulation and interacting with a
+                learned model of that environment.
+            </p>
+
+            <div class="wide simulation-container">
+                <div class="module-header">
+                    <span>Interactive CarRacing</span>
+
+                    <a href="./simulation.html"
+                       target="_blank" rel="noopener">
+                        Open standalone demo ↗
+                    </a>
+                </div>
+
+                <iframe
+                    src="./simulation.html"
+                    title="Interactive World Models CarRacing simulation"
+                    loading="lazy"
+                    allow="fullscreen">
+                </iframe>
+            </div>
+
+            <p class="figure-caption wide">
+                Both environments receive actions from the
+                selected driving policy. Imagination generates
+                observations using the trained world model.
+                All model inference runs locally in your browser.
+            </p>
+        </section>
+
+        <section id="training" class="article-section">
+            <div class="section-number">04</div>
+            <h2>Building and Training the World Model</h2>
+
+            <div class="wide stat-grid">
+                <div class="stat">
+                    <strong>10,000</strong>
+                    <span>Collected episodes</span>
+                </div>
+
+                <div class="stat">
+                    <strong>~10M</strong>
+                    <span>Observations</span>
+                </div>
+
+                <div class="stat">
+                    <strong>32</strong>
+                    <span>Latent dimensions</span>
+                </div>
+
+                <div class="stat"> 
+                    <strong>867</strong>
+                    <span>Controller parameters</span>
+                </div>
+            </div>
+
+            <h3>Environment and Data Collection</h3>
+
+            <h3>Vision Model</h3>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>VAE Training History</h4>
+                    <span>10 epochs · 360,000 training samples per epoch</span>
+                </div>
+
+                <div class="chart-body">
+                    <canvas id="vae-loss-chart"></canvas>
+                </div>
+
+                <figcaption>
+                    Total loss, reconstruction loss, and clamped KL
+                    divergence across training and validation.
+                    Click legend entries to toggle individual curves.
+                </figcaption>
+            </figure>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Visual Reconstruction Quality</h4>
+                    <span>Trained VAE · Epoch 10 · 32 latent dimensions</span>
+                </div>
+
+                <img
+                    src="./figures/vae/reconstruction_epoch_010.png"
+                    alt="Original observations and corresponding VAE reconstructions"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    Reconstruction of visual observations through
+                    the 32-dimensional latent representation.
+                    Fine visual details may be lost during compression,
+                    while essential road geometry and vehicle position
+                    remain recognizable.
+                </figcaption>
+            </figure>
+            <h3>Memory Model</h3>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>MDN-RNN Training History</h4>
+                    <span>Baseline vs. expanded training distribution</span>
+                </div>
+
+                <div class="chart-body">
+                    <canvas id="memory-loss-chart"></canvas>
+                </div>
+
+                <figcaption>
+                    Negative log-likelihood over 20 epochs.
+                    Both models use the same validation dataset.
+                    The expanded model receives more optimizer
+                    updates per epoch.
+                </figcaption>
+            </figure>
+
+            <h3>Controller Optimization</h3>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>CMA-ES Optimization History</h4>
+                    <span>
+                        100 generations · 32 candidates per generation
+                        · 4 rollouts per candidate
+                    </span>
+                </div>
+
+                <div class="chart-body">
+                    <canvas id="controller-training-chart"></canvas>
+                </div>
+
+                <figcaption>
+                    Controller optimization over 12,800 rollouts.
+                    The vision and memory models remain frozen
+                    throughout optimization. Best observed reward
+                    represents the running maximum of candidate
+                    fitness during training, not independent
+                    evaluation performance.
+                </figcaption>
+            </figure>
+        </section>
+
+        <section id="experiments" class="article-section">
+            <div class="section-number">05</div>
+            <h2>Experiments and Results</h2>
+
+            <h3>Experiment 1: Expanding the Training Distribution</h3>
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Training Distribution Expansion</h4>
+                    <span>2,000 original + 8,000 additional episodes</span>
+                </div>
+
+                <div class="chart-body">
+                    <canvas id="dataset-chart"></canvas>
+                </div>
+
+                <figcaption>
+                    Expansion of the original dataset through increased
+                    driving diversity and the introduction of recovery
+                    and extreme-action policies.
+                </figcaption>
+            </figure>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Driving Policy Trajectories</h4>
+                    <span>Behavioral diversity in the expanded dataset</span>
+                </div>
+
+                <img
+                    src="./figures/dataset/mixed_trajectories.png"
+                    alt="Example trajectories from different driving policies"
+                    loading="lazy"
+                >
+            </figure>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Effect of Training Distribution on Prediction Accuracy</h4>
+                    <span>50 shared validation episodes · up to 500 prediction steps</span>
+                </div>
+
+                <div class="chart-controls">
+                    <label>
+                        Evaluation metric
+                        <select id="prediction-metric">
+                            <option value="mean_rmse">Pixel RMSE</option>
+                            <option value="mean_ssim">SSIM</option>
+                            <option value="mean_latent_rmse">Latent RMSE</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Prediction strategy
+                        <select id="prediction-strategy">
+                            <option value="mixture_mean:1">Mixture mean</option>
+                            <option value="component_mean:1">Component mean</option>
+                            <option value="stochastic:0.1">Stochastic — T = 0.1</option>
+                            <option value="stochastic:0.5">Stochastic — T = 0.5</option>
+                            <option value="stochastic:0.8" selected>Stochastic — T = 0.8</option>
+                            <option value="stochastic:1">Stochastic — T = 1.0</option>
+                            <option value="stochastic:2">Stochastic — T = 2.0</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="chart-body">
+                    <canvas id="prediction-comparison-chart"></canvas>
+                </div>
+
+                <figcaption>
+                    Comparison of autoregressive prediction accuracy across
+                    the original and expanded memory models. Lower RMSE
+                    and higher SSIM indicate closer agreement with the
+                    recorded observations. Both models are evaluated on
+                    the same episodes and action sequences.
+                </figcaption>
+            </figure>
+
+            <h3>Experiment 2: Autoregressive Prediction</h3>
+            
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Prediction Error Accumulation</h4>
+                    <span>Expanded memory model · 50 validation episodes</span>
+                </div>
+
+                <div class="chart-controls">
+                    <label>
+                        Evaluation metric
+                        <select id="autoregressive-metric">
+                            <option value="mean_rmse">Pixel RMSE</option>
+                            <option value="mean_ssim">SSIM</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="chart-body">
+                    <canvas id="autoregressive-chart"></canvas>
+                </div>
+
+                <figcaption>
+                    Teacher-forced predictions receive actual latent
+                    observations at each step, while autoregressive
+                    predictions recursively consume their own outputs.
+                    Persistence and VAE reconstruction provide
+                    reference comparisons.
+                </figcaption>
+            </figure>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Visualizing Prediction Divergence</h4>
+                    <span>Recorded observations vs. imagined trajectories</span>
+                </div>
+
+                <img
+                    src="./figures/dynamics/visual_comparison.png"
+                    alt="Comparison of actual observations and predicted frames across prediction horizons"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    Qualitative comparison of predictions across
+                    increasingly long horizons.
+                </figcaption>
+            </figure>
+                        
+
+            <h3>Experiment 3: Sampling Temperature</h3>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Effect of Sampling Temperature</h4>
+                    <span>Expanded memory model · 5 sampling temperatures</span>
+                </div>
+
+                <div class="chart-controls">
+                    <label>
+                        Evaluation metric
+                        <select id="temperature-metric">
+                            <option value="mean_rmse">Pixel RMSE</option>
+                            <option value="mean_ssim">SSIM</option>
+                            <option value="mean_latent_rmse">Latent RMSE</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Prediction horizon
+                        <select id="temperature-horizon">
+                            <option value="1">1 step — 0.02 s</option>
+                            <option value="5">5 steps — 0.1 s</option>
+                            <option value="10">10 steps — 0.2 s</option>
+                            <option value="25">25 steps — 0.5 s</option>
+                            <option value="50" selected>50 steps — 1 s</option>
+                            <option value="100">100 steps — 2 s</option>
+                            <option value="250">250 steps — 5 s</option>
+                            <option value="500">500 steps — 10 s</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="chart-body">
+                    <canvas id="temperature-chart"></canvas>
+                </div>
+
+                <figcaption>
+                    Prediction accuracy across five sampling temperatures.
+                    Dashed lines represent deterministic prediction methods
+                    as fixed reference values. Stochastic results are
+                    averaged across three sampling trials per episode.
+                    Lower prediction error does not necessarily indicate
+                    more realistic imagined trajectories.
+                </figcaption>
+            </figure>
+
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Imagining at Different Temperatures</h4>
+                    <span>Same recorded action sequence · Three sampling temperatures</span>
+                </div>
+
+                <div class="video-controls">
+                    <button id="dream-play">Play all</button>
+                    <button id="dream-pause">Pause all</button>
+                    <button id="dream-restart">Restart all</button>
+
+                    <label>
+                        Playback speed
+                        <select id="dream-speed">
+                            <option value="0.25">0.25×</option>
+                            <option value="0.5">0.5×</option>
+                            <option value="1" selected>1×</option>
+                            <option value="2">2×</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="dream-video-grid">
+                    <div class="dream-video reality-video">
+                        <h4>Ground Truth</h4>
+                        <video muted playsinline preload="metadata"
+                            src="./videos/reality.mp4">
+                        </video>
+                    </div>
+
+                    <div class="dream-video">
+                        <h4>Temperature = 0.5</h4>
+                        <video muted playsinline preload="metadata"
+                            src="./videos/dream_0.50.mp4">
+                        </video>
+                    </div>
+
+                    <div class="dream-video">
+                        <h4>Temperature = 0.8</h4>
+                        <video muted playsinline preload="metadata"
+                            src="./videos/dream_0.80.mp4">
+                        </video>
+                    </div>
+
+                    <div class="dream-video">
+                        <h4>Temperature = 1.0</h4>
+                        <video muted playsinline preload="metadata"
+                            src="./videos/dream_1.00.mp4">
+                        </video>
+                    </div>
+                </div>
+
+                <figcaption>
+                    Recorded rollouts using identical initial conditions
+                    and action sequences. Differences emerge through
+                    stochastic latent predictions and their recursive
+                    propagation through the memory model.
+                </figcaption>
+            </figure>
+
+            <h3>Controller Performance</h3>
+                <figure class="chart-card">
+        <div class="chart-heading">
+            <h4>Controller Reward Distribution</h4>
+            <span>100 shared validation tracks · 1,000 steps maximum per episode</span>
+        </div>
+
+        <div class="chart-body">
+            <canvas id="controller-evaluation-chart"></canvas>
+        </div>
+
+        <figcaption>
+            Reward distributions for the highest-scoring training
+            candidate and the final CMA-ES population mean.
+            Both controllers are evaluated on identical track seeds.
+        </figcaption>
+    </figure>
+
+    <figure class="chart-card">
+        <div class="chart-heading">
+            <h4>Controller Evaluation Results</h4>
+            <span>Checkpoint selection</span>
+        </div>
+
+        <div class="table-scroll">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Best Training Candidate</th>
+                        <th>Final CMA-ES Mean</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mean reward</td>
+                        <td>761.91</td>
+                        <td class="selected-result">787.27</td>
+                    </tr>
+                    <tr>
+                        <td>Standard deviation</td>
+                        <td>148.90</td>
+                        <td>155.62</td>
+                    </tr>
+                    <tr>
+                        <td>Median reward</td>
+                        <td>791.25</td>
+                        <td class="selected-result">860.07</td>
+                    </tr>
+                    <tr>
+                        <td>Minimum reward</td>
+                        <td>255.17</td>
+                        <td class="selected-result">301.25</td>
+                    </tr>
+                    <tr>
+                        <td>Maximum reward</td>
+                        <td>922.30</td>
+                        <td>919.40</td>
+                    </tr>
+                    <tr>
+                        <td>Episodes above 900</td>
+                        <td>13 / 100</td>
+                        <td class="selected-result">26 / 100</td>
+                    </tr>
+                    <tr>
+                        <td>Selected for deployment</td>
+                        <td>—</td>
+                        <td class="selected-result">Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <figcaption>
+            The final CMA-ES mean was selected for browser deployment
+            based on its higher mean validation reward. These tracks
+            were used for checkpoint selection and therefore do not
+            constitute an independent test set.
+        </figcaption>
+    </figure>
+        </section>
+
+        <section id="discussion" class="article-section">
+            <div class="section-number">06</div>
+            <h2>Discussion and Limitations</h2>
+
+            <h3>What We Learned</h3>
+
+            <h3>Limitations</h3>
+
+            <h3>Future Directions</h3>
+        </section>
+
+        <section id="references" class="article-section">
+            <div class="section-number">07</div>
+            <h2>References and Resources</h2>
+
+            <ol class="references">
+                <li>
+                    Ha, D. &amp; Schmidhuber, J. (2018).
+                    <a href="https://arxiv.org/abs/1803.10122">
+                        World Models.
+                    </a>
+                </li>
+
+                <li>
+                    Ha, D. &amp; Schmidhuber, J. (2018).
+                    <a href="https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution">
+                        Recurrent World Models Facilitate Policy Evolution.
+                    </a>
+                </li>
+            </ol>
+
+            <div class="resource-links">
+                <a href="https://github.com/cadyehoffmann/world-models">
+                    Source Code ↗
+                </a>
+
+                <a href="https://huggingface.co/cadyehoffmann/world-models-carracing">
+                    Trained Models ↗
+                </a>
+
+                <a href="https://worldmodels.github.io/">
+                    Original Article ↗
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>World Models · Northeastern University · Fall 2026</p>
+        <a href="#">Back to top ↑</a>
+    </footer>
+    <script>
+        const simulationFrame = document.querySelector(
+            ".simulation-container iframe"
+        );
+
+        window.addEventListener("message", (event) => {
+            if (
+                event.origin === window.location.origin &&
+                event.source === simulationFrame.contentWindow &&
+                event.data?.type === "simulation-resize" &&
+                Number.isFinite(event.data.height)
+            ) {
+                simulationFrame.style.height =
+                    `${event.data.height}px`;
+            }
+        });
+    </script>
+    <script type="module" src="./src/article.js"></script>
 </body>
 </html>
