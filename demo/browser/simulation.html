@@ -510,7 +510,7 @@
                 <label for="mode">Environment</label>
                 <select id="mode" disabled>
                     <option value="reality">Reality</option>
-                    <option value="dream">Imagination</option>
+                    <option value="dream">Dream</option>
                     <option value="comparison" selected>Comparison</option>
                 </select>
             </div>
@@ -519,8 +519,21 @@
                 <label for="driving">Driving Policy</label>
                 <select id="driving" disabled>
                     <option value="manual" selected>Manual</option>
-                    <option value="auto-reality">Autopilot — Reality</option>
-                    <option value="auto-dream">Autopilot — Imagination</option>
+                    <option value="auto-reality">Autopilot (Reality)</option>
+                    <option value="auto-dream">Autopilot (Dream)</option>
+                </select>
+            </div>
+            <div class="control-field">
+                <label for="sync-interval">Sync Interval</label>
+                <select id="sync-interval" disabled>
+                    <option value="0" selected>Never</option>
+                    <option value="1">1 frame (0.02 s)</option>
+                    <option value="5">5 frames (0.1 s)</option>
+                    <option value="10">10 frames (0.2 s)</option>
+                    <option value="50">50 frames (1 s)</option>
+                    <option value="100">100 frames (2 s)</option>
+                    <option value="250">250 frames (5 s)</option>
+                    <option value="500">500 frames (10 s)</option>
                 </select>
             </div>
         </div>
@@ -529,7 +542,7 @@
             <button id="pause" disabled>Play</button>
             <button id="restart" title="Restart the current track (R)" disabled>Restart</button>
             <button id="new-track" title="Generate a different track (N)" disabled>New Track</button>
-            <button id="sync" title="Synchronize Imagination with Reality (S)" disabled>Resync Dream</button>
+            <button id="sync" title="Synchronize Imagination with Reality (S)" disabled>Sync Dream</button>
             <button id="help" title="View keyboard shortcuts" disabled>Controls</button>
         </div>
     </div>
@@ -548,7 +561,7 @@
                 <p id="reality-metrics"></p>
             </div>
             <div class="panel" id="dream-panel">
-                <h3>Imagination</h3>
+                <h3>Dream</h3>
                 <p class="panel-description">
                      Neural network-generated simulation
                 </p>
@@ -569,7 +582,7 @@
                 <h2>Enter the World Model</h2>
                 <p class="intro-description">
                     Drive in a physical environment or explore
-                    a world imagined entirely by trained
+                    a dream world generated entirely by trained
                     neural networks. Drive manually or select Autopilot
                     to watch the trained Controller in action.
                 </p>

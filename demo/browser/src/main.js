@@ -33,6 +33,7 @@ const pauseButton = document.getElementById("pause");
 const restartButton = document.getElementById("restart");
 const newTrackButton = document.getElementById("new-track");
 const syncButton = document.getElementById("sync");
+const syncIntervalSelect = document.getElementById("sync-interval");
 const helpButton = document.getElementById("help");
 const startButton = document.getElementById("start");
 const intro = document.getElementById("intro");
@@ -68,6 +69,9 @@ let pendingCommand = null;
 let lastTime = null;
 let accumulator = 0;
 let inferenceFPS = 0;
+let syncInterval = 0;
+let predictionHorizon = 0;
+let displayedHorizon = 0;
 
 const dt = 1000 / FPS;
 
@@ -113,7 +117,8 @@ function updateMetrics() {
         + ` | Track: ${progress.toFixed(1)}%`;
 
     dreamMetrics.textContent =
-        `Dream age: ${(model.steps / FPS).toFixed(2)} s`
+        `Prediction horizon: ${displayedHorizon} frames`
+        + ` (${(displayedHorizon / FPS).toFixed(2)} s)`
         + ` | Temperature: ${model.temperature.toFixed(2)}`;
 
     metrics.textContent =
@@ -153,6 +158,7 @@ function updateMode() {
     realityPanel.hidden = mode === "dream";
     dreamPanel.hidden = mode === "reality";
     syncButton.disabled = mode !== "comparison";
+    syncIntervalSelect.disabled = mode !== "comparison" || env.done;
     temperatureSlider.disabled = mode === "reality";
 
     drivingSelect.querySelector('[value="auto-reality"]').disabled = mode === "dream";
@@ -171,8 +177,7 @@ function updateDrivingDescription() {
     const descriptions = {
         manual: "Use the arrow keys to drive.",
         "auto-reality": "The trained Controller drives using Reality's latent state and memory.",
-        "auto-dream": "The trained Controller drives using Imagination's latent state and memory (experimental)."
-    };
+        "auto-dream": "The trained controller drives using the dream world's predicted latent state and memory (experimental)."    };
 
     drivingDescription.textContent = descriptions[driving] +
         (mode === "comparison" ? " Both panels receive the same actions." : "");
@@ -183,6 +188,9 @@ async function resetSimulation(newSeed = seed) {
     seed = newSeed;
     keys.clear();
     env.reset(seed);
+    predictionHorizon = 0;
+    displayedHorizon = 0;
+    syncIntervalSelect.disabled = mode !== "comparison";
     syncButton.disabled = mode !== "comparison";
     observation.render(env);
 
@@ -207,14 +215,19 @@ async function resetSimulation(newSeed = seed) {
     updateMetrics();
 }
 
-async function syncDream() {
+async function syncDream(redraw = true) {
     const reconstruction = await model.reset({
         latent: realZ,
         hidden: realHidden
     });
 
-    drawDream(reconstruction);
-    updateMetrics();
+    predictionHorizon = 0;
+
+    if (redraw) {
+        displayedHorizon = 0;
+        drawDream(reconstruction);
+        updateMetrics();
+    }
 }
 
 // --------------------------------------------------
@@ -335,6 +348,11 @@ drivingSelect.addEventListener("change", event => {
     drivingSelect.blur();
 });
 
+syncIntervalSelect.addEventListener("change", event => {
+    requestCommand("sync-interval", Number(event.target.value));
+    syncIntervalSelect.blur();
+});
+
 temperatureSlider.addEventListener("input", event => {
     const temperature = Number(event.target.value);
     model.setTemperature(temperature);
@@ -359,19 +377,34 @@ async function processCommand() {
         case "restart":
             await resetSimulation(seed);
             break;
+
         case "new-track":
             await resetSimulation(seed + 1);
             break;
+
         case "sync":
+
             if (mode === "comparison" && !env.done) {
                 await syncDream();
             }
+
             break;
+
+        case "sync-interval":
+            syncInterval = command.value;
+
+            if (mode === "comparison" && !env.done) {
+                await syncDream();
+            }
+
+            break;
+
         case "driving":
             driving = command.value;
             updateMode();
             await resetSimulation(seed);
             break;
+
         case "mode":
             mode = command.value;
             updateMode();
@@ -419,10 +452,23 @@ async function simulationStep() {
         drawReality();
     }
 
-    // Imagination: autoregressive neural simulation.
+    // Dream: autoregressive neural simulation.
     if (mode !== "reality") {
         const reconstruction = await model.step(action);
+
+        predictionHorizon++;
+        displayedHorizon = predictionHorizon;
+
         drawDream(reconstruction);
+
+        if (
+            mode === "comparison" &&
+            !env.done &&
+            syncInterval > 0 &&
+            predictionHorizon >= syncInterval
+        ) {
+            await syncDream(false);
+        }
     }
 
     const elapsed = performance.now() - start;
@@ -439,10 +485,11 @@ async function simulationStep() {
 
     if (env.done && mode !== "dream") {
         syncButton.disabled = true;
+        syncIntervalSelect.disabled = true;
 
         if (driving === "auto-dream") {
             status.textContent =
-                "Reality finished — Imagination continues.";
+                "Reality finished — Dream continues.";
         } else {
             setPaused(true);
             status.textContent =

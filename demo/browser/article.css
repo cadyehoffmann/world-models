@@ -781,3 +781,137 @@ th,
     color: #8fbea6;
     font-weight: 600;
 }
+
+.simulation-explanations {
+    margin: 24px 0 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #212120;
+}
+
+.simulation-explanations details {
+    border-bottom: 1px solid var(--border);
+}
+
+.simulation-explanations details:last-child {
+    border-bottom: none;
+}
+
+.simulation-explanations summary {
+    padding: 18px 24px;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.simulation-explanations summary:hover {
+    background: #292927;
+}
+
+.simulation-explanations details[open] summary {
+    background: #292927;
+    color: #9ab9d0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.simulation-explanations details p {
+    padding: 0 24px;
+    font-size: 16px;
+}
+
+.simulation-explanations details p:last-child {
+    margin-bottom: 24px;
+}
+
+h3[id] {
+    scroll-margin-top: 90px;
+}
+
+.mixture-slider-label {
+    width: 100%;
+}
+
+#mixture-temperature-value {
+    color: #ff69b4;
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+#mixture-temperature {
+    width: 100%;
+    accent-color: #ff69b4;
+    cursor: pointer;
+}
+
+#mixture-probabilities {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 20px;
+    background: #191918;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.mixture-probability {
+    display: grid;
+    grid-template-columns:
+        100px 0.7fr 0.7fr 1fr 1.3fr 2.5fr;
+    align-items: center;
+    gap: 16px;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    min-width: 680px;
+}
+
+.mixture-probability > span:first-child {
+    text-align: left;
+}
+
+.mixture-header {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mixture-probability-value {
+    display: grid;
+    grid-template-columns: 1fr 55px;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+}
+
+.temperature-dependent {
+    color: #ff69b4;
+}
+
+#mixture-probabilities {
+    overflow-x: auto;
+}
+
+.mixture-bar-track {
+    height: 10px;
+    background: #343430;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mixture-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.1s ease;
+}
+
+.mixture-probability-value > span {
+    color: #ff69b4;
+}

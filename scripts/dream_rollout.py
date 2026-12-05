@@ -28,7 +28,7 @@ def get_device():
     return torch.device("cpu")
 
 
-def load_models(device):
+def load_models(device, memory_checkpoint):
 
     vae_checkpoint = torch.load(
         "models/vae/best.pt",
@@ -37,7 +37,7 @@ def load_models(device):
     )
 
     rnn_checkpoint = torch.load(
-        "models/mdn_rnn/best.pt",
+        memory_checkpoint,
         map_location="cpu",
         weights_only=False
     )
@@ -187,6 +187,11 @@ def main():
         "--output-dir", default="results/dreams"
     )
 
+    parser.add_argument(
+        "--memory-checkpoint",
+        default="models/mdn_rnn/best.pt"
+    )
+
     args = parser.parse_args()
 
     if args.frames < 2:
@@ -200,7 +205,7 @@ def main():
 
     device = get_device()
 
-    vae, rnn = load_models(device)
+    vae, rnn = load_models(device, args.memory_checkpoint)
 
     with open("data/series/metadata.json") as f:
         metadata = json.load(f)

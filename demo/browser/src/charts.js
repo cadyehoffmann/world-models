@@ -70,12 +70,13 @@ function createLineChart(id, labels, datasets, xLabel, yLabel) {
             plugins: {
                 legend: {
                     position: "top",
-                    align: "start",
+                    align: "center",
                     labels: {
-                        usePointStyle: false,
-                        boxWidth: 28,
-                        boxHeight: 2,
-                        padding: 20,
+                        usePointStyle: true,
+                        pointStyle: "line",
+                        pointStyleWidth: id === "vae-loss-chart" ? 28 : 36,
+                        boxWidth: id === "vae-loss-chart" ? 28 : 36,
+                        padding: id === "vae-loss-chart" ? 10 : 20,
                     },
                 },
 
@@ -274,10 +275,11 @@ function initDatasetChart() {
             responsive: true,
             maintainAspectRatio: false,
 
+
             plugins: {
                 legend: {
                     position: "top",
-                    align: "start",
+                    align: "center",
                 },
             },
 
@@ -286,6 +288,10 @@ function initDatasetChart() {
                     stacked: true,
                     grid: {
                         display: false,
+                    },
+                    title: {
+                        display: true,
+                        text: "Driving Policies"
                     },
                 },
                 y: {
@@ -467,12 +473,12 @@ async function initAutoregressiveChart() {
                 colors.controller
             ),
             lineSeries(
-                "Autoregressive — mixture mean",
+                "AMM",
                 points("mixture_mean", 1),
                 colors.memory
             ),
             lineSeries(
-                "Autoregressive — stochastic (T = 0.8)",
+                "AS (τ = 0.8)",
                 points("stochastic", 0.8),
                 colors.baseline
             ),
@@ -635,7 +641,7 @@ async function initControllerEvaluation() {
             plugins: {
                 legend: {
                     position: "top",
-                    align: "start",
+                    align: "center",
                 },
             },
 

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>World Models — Learning to Drive in Imagination</title>
+    <title>World Models — Learning to Drive in a Dream World</title>
 
     <meta name="description"
           content="An interactive reconstruction and experimental extension of World Models by Ha and Schmidhuber.">
@@ -37,7 +37,7 @@
             Northeastern University · Deep Learning · Fall 2026
         </div>
 
-        <h1>Learning to Drive in Imagination</h1>
+        <h1>Learning to Drive in a Dream World</h1>
 
         <p class="subtitle">
             Reconstructing and Extending World Models
@@ -136,11 +136,18 @@
                 A comparison of baseline and expanded memory
                 models across prediction horizons, sampling
                 temperatures, and latent sampling strategies.
+
+                <p style="margin-top: 1em;">
+                    The <strong>prediction horizon</strong> refers to how far into the
+                    future a prediction extends from the initial observation.
+                    At 50 frames per second, a horizon of 500 prediction
+                    steps corresponds to ten seconds.
+                </p>
             </li>
 
             <li>
                 <strong>Interactive browser inference.</strong>
-                A side-by-side comparison of physical and imagined
+                A side-by-side comparison of physical and generated
                 environments using our trained models, with
                 manual driving and autonomous control running
                 directly in the browser.
@@ -248,34 +255,64 @@
             Parameter counts correspond to our trained models.
         </p>
 
-        <p>
-            The vision and memory models together learn a
-            representation of the environment independently
-            of the controller's reward objective. Once trained,
-            their parameters are frozen while the controller
-            is optimized to maximize cumulative reward.
-        </p>
-
-        <p>
-            This separation allows the controller to contain
-            only 867 trainable parameters, despite operating
-            within a world model containing over 4.7 million
-            parameters.
-        </p>
 
         <div class="wide architecture-container">
             <!-- Interactive architecture demonstration -->
         </div>
+
+
+        <hr style="border: none; border-bottom: 1px solid var(--border);">
+
+        <h3 id="vision-architecture">Vision Model (V)</h3>
+        <p class="figure-caption">
+            <a href="#simulation">↓ Return to Simulation</a>
+        </p>
+
+        <div class="wide architecture-container">
+            <!-- Interactive vision demonstration -->
+        </div>
+
+        <hr style="border: none; border-bottom: 1px solid var(--border);">
+
+        <h3 id="memory-architecture">Memory Model (M)</h3>
+        <p class="figure-caption">
+            <a href="#simulation">↓ Return to Simulation</a>
+        </p>
+
+        <div class="wide architecture-container">
+            <!-- Interactive memory demonstration -->
+        </div>
+
+        <hr style="border: none; border-bottom: 1px solid var(--border);">
+
+        <h3 id="controller-architecture">Controller (C)</h3>
+        <p class="figure-caption">
+            <a href="#simulation">↓ Return to Simulation</a>
+        </p>
+
+        <div class="wide architecture-container">
+            <!-- Interactive controller demonstration -->
+        </div>
+
     </section>
 
         <section id="simulation" class="article-section">
             <div class="section-number">03</div>
-            <h2>Reality vs. Imagination</h2>
+            <h2>Reality vs. Dream World</h2>
 
             <p>
-                Explore the difference between interacting with
-                a physical simulation and interacting with a
-                learned model of that environment.
+                Can a learned model of an environment reproduce
+                the experience of interacting with that environment?
+                Explore this question by driving through two worlds:
+                one governed by simulated physics and another
+                generated entirely by our trained world model
+                after initialization.
+            </p>
+
+            <p>
+                You can drive manually or allow our trained controller
+                to drive autonomously using observations from either
+                the physical environment or the dream world.
             </p>
 
             <div class="wide simulation-container">
@@ -295,13 +332,315 @@
                     allow="fullscreen">
                 </iframe>
             </div>
+            
+            <h3 id="simulation-explanations">Understanding the Simulation</h3>
 
-            <p class="figure-caption wide">
-                Both environments receive actions from the
-                selected driving policy. Imagination generates
-                observations using the trained world model.
-                All model inference runs locally in your browser.
+            <p>
+                Explore the components, driving policies, and prediction
+                settings to understand what is happening in each environment.
             </p>
+
+            <div class="simulation-explanations">
+
+                <details>
+                    <summary>Reality vs. Dream</summary>
+                    <p>
+                        Reality is governed by a physics-based simulation
+                        that determines how the vehicle responds to steering,
+                        acceleration, and braking.
+                    </p>
+                    <p>
+                        Dream instead predicts future latent states using
+                        the trained memory model and reconstructs them as
+                        images using the vision model. Without synchronization,
+                        the dream evolves independently of reality after
+                        initialization.
+                    </p>
+                    <p>
+                        Both environments receive identical actions in
+                        Comparison mode, but accumulated prediction errors
+                        can cause their trajectories to diverge.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Driving Policies</summary>
+                    <p>
+                        <strong>Manual:</strong> You control the driving
+                        actions using your keyboard. This allows you to
+                        explore how both environments respond to your inputs.
+                    </p>
+                    <p>
+                        <strong>Autopilot (Reality):</strong> The controller
+                        selects actions using the latent representation and
+                        recurrent memory derived from the physical environment.
+                    </p>
+                    <p>
+                        <strong>Autopilot (Dream):</strong> The controller
+                        selects actions using the dream's predicted latent
+                        state and recurrent memory.
+                    </p>
+                    <p>
+                        Because our controller was trained in the physical
+                        environment, Dream autopilot provides an experimental
+                        test of whether its learned driving policy transfers
+                        to a generated environment.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Vision Model (V)</summary>
+                    <p>
+                        The vision model compresses each 64 × 64 RGB
+                        observation into a 32-dimensional latent
+                        representation. Its decoder converts latent states
+                        back into visible images.
+                    </p>
+                    <p>
+                        The reduced visual detail in the Dream panel is
+                        partly a consequence of this compression.
+                    </p>
+                    <p>
+                        <a href="#vision-architecture">Model architecture</a>
+                        ·
+                        <a href="#vision-training">Training and reconstruction results</a>
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Memory Model (M)</summary>
+                    <p>
+                        The memory model predicts a probability distribution
+                        over the next latent state, conditioned on the
+                        current latent state, driving action, and recurrent
+                        memory.
+                    </p>
+
+                    \[
+                    \hat{z}_{t+1} \sim
+                    p_\theta(z_{t+1}\mid z_t,a_t,h_t)
+                    \]
+
+                    <p>
+                        During independent dream simulation, predicted latent
+                        states become inputs for subsequent predictions.
+                        This process is known as autoregressive prediction.
+                    </p>
+                    <p>
+                        <a href="#memory-architecture">Model architecture</a>
+                        ·
+                        <a href="#memory-training">Training results</a>
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Controller (C)</summary>
+                    <p>
+                        The controller combines the current 32-dimensional
+                        latent representation with the 256-dimensional
+                        recurrent hidden state to determine steering,
+                        acceleration, and braking.
+                    </p>
+
+                    \[
+                    a_t = g(W[z_t;h_t]+b)
+                    \]
+
+                    <p>
+                        Its 867 parameters were optimized using CMA-ES
+                        to maximize cumulative driving reward.
+                    </p>
+                    <p>
+                        <a href="#training">Explore controller training →</a>
+                    </p>
+                    <p>
+                        <a href="#controller-architecture">Model architecture</a>
+                        ·
+                        <a href="#controller-training">CMA-ES optimization</a>
+                        ·
+                        <a href="#controller-performance">Controller performance</a>
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Synchronization and Prediction Horizon</summary>
+                    <p>
+                        Synchronization replaces the dream's latent state
+                        and recurrent memory with those obtained from
+                        reality.
+                    </p>
+                    <p>
+                        The synchronization interval determines how many
+                        consecutive predictions the dream makes before
+                        receiving another correction from reality.
+                    </p>
+                    <p>
+                        Shorter intervals emphasize short-term prediction
+                        accuracy, while longer intervals reveal how
+                        prediction errors accumulate during autoregressive
+                        simulation.
+                    </p>
+                    <p>
+                        Select Never to allow the dream to evolve
+                        independently without automatic corrections.
+                    </p>
+                   <p>
+                        <a href="#experiment-2">Explore autoregressive prediction results →</a>
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Sampling Temperature</summary>
+                    <p>
+                        Temperature controls the randomness of the memory
+                        model's predictions. Lower temperatures favor more
+                        deterministic predictions, while higher temperatures
+                        allow a greater variety of possible future states.
+                    </p>
+                    <p>
+                        Greater randomness does not necessarily produce
+                        more accurate or more realistic predictions.
+                        Experiment with different temperatures to observe
+                        this trade-off.
+                    </p>
+                    <p>
+                        <a href="#experiment-3">Explore sampling temperature results →</a>
+                    </p>
+                </details>
+
+            </div>
+
+            <h3 id="things-to-try">Things to Try</h3>
+
+            <p>
+                The following experiments explore what our world model
+                has learned, where its predictions break down, and
+                whether a learned environment can support meaningful
+                interaction.
+            </p>
+
+            <div class="simulation-explanations">
+
+                <details>
+                    <summary>1. Explore Short-Term Prediction</summary>
+                    <p>
+                        <strong>Setup:</strong> Comparison · Autopilot
+                        (Reality) · Sync Interval: 1 frame.
+                    </p>
+                    <p>
+                        <strong>Observe:</strong> Compare the road geometry,
+                        vehicle movement, and orientation in both panels.
+                        The dream predicts one step into the future before
+                        its internal state is synchronized with reality.
+                    </p>
+                    <p>
+                        <strong>Takeaway:</strong> This isolates one-step
+                        prediction from accumulated autoregressive error.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>2. Investigate Prediction Error Accumulation</summary>
+                    <p>
+                        <strong>Setup:</strong> Comparison · Autopilot
+                        (Reality). Gradually increase the synchronization
+                        interval from 1 to 500 frames, then select Never.
+                    </p>
+                    <p>
+                        <strong>Observe:</strong> How long do the two
+                        environments remain visually consistent?
+                        Watch for differences in road curvature,
+                        vehicle orientation, and movement.
+                    </p>
+                    <p>
+                        <strong>Takeaway:</strong> Small prediction errors
+                        can compound when the model repeatedly uses its
+                        own predictions as inputs.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>3. Drive Through the Dream World</summary>
+                    <p>
+                        <strong>Setup:</strong> Comparison · Manual ·
+                        Sync Interval: Never.
+                    </p>
+                    <p>
+                        <strong>Observe:</strong> First, drive while watching
+                        Reality. Then restart and drive while watching
+                        only Dream. Notice how the same actions can produce
+                        increasingly different trajectories.
+                    </p>
+                    <p>
+                        <strong>Takeaway:</strong> A learned environment
+                        may support meaningful interaction without
+                        accurately reproducing the physical environment's
+                        exact trajectory.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>4. Evaluate the Trained Controller</summary>
+                    <p>
+                        <strong>Setup:</strong> Reality · Autopilot (Reality).
+                    </p>
+                    <p>
+                        <strong>Observe:</strong> Watch how the controller
+                        navigates turns, regulates speed, and responds to
+                        changes in road geometry. Generate new tracks
+                        and compare its driving performance.
+                    </p>
+                    <p>
+                        <strong>Takeaway:</strong> A controller with only
+                        867 parameters can exhibit complex driving behavior
+                        by leveraging learned visual representations
+                        and recurrent memory.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>5. Can the Controller Navigate a Dream?</summary>
+                    <p>
+                        <strong>Setup:</strong> Dream · Autopilot (Dream).
+                        Try a sampling temperature of 0.8.
+                    </p>
+                    <p>
+                        <strong>Observe:</strong> Can the controller remain
+                        on the generated road without receiving any new
+                        observations from the physical environment?
+                        Repeat the experiment across multiple tracks.
+                    </p>
+                    <p>
+                        <strong>Takeaway:</strong> This investigates whether
+                        a driving policy trained in reality can transfer
+                        to a learned environment. Visually plausible driving
+                        does not necessarily establish physical accuracy.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>6. Explore Sampling Temperature</summary>
+                    <p>
+                        <strong>Setup:</strong> Comparison · Autopilot
+                        (Reality) · Sync Interval: Never.
+                        Experiment with temperatures of 0, 0.5, 0.8,
+                        1.0, and 2.0.
+                    </p>
+                    <p>
+                        <strong>Observe:</strong> Restart on the same track
+                        between trials. Compare the visual coherence,
+                        diversity, and stability of the dream trajectories.
+                    </p>
+                    <p>
+                        <strong>Takeaway:</strong> Sampling temperature
+                        influences the diversity of predicted futures.
+                        Neither deterministic predictions nor greater
+                        randomness guarantees a better world model.
+                    </p>
+                </details>
+
+            </div>
+            
         </section>
 
         <section id="training" class="article-section">
@@ -329,10 +668,271 @@
                     <span>Controller parameters</span>
                 </div>
             </div>
+            
+            <h3>Reconstructing World Models</h3>
 
+            <p>
+                Following the original World Models framework, we trained
+                three separate components: a <strong>vision (V)</strong> model to compress visual
+                observations, a <strong>memory (M)</strong> model to predict future observations,
+                and a <strong>controller (C)</strong> to learn how to drive.
+            </p>
+
+            <p>
+                Using the original World Models architecture and adapting the CarRacing environment used in the paper,
+                we initialized and trained our own models using data that we collected.
+            </p>
             <h3>Environment and Data Collection</h3>
+            <p>
+                To train our own world model, we first needed to collect
+                data describing how the environment looks and how it
+                responds to different driving actions.
+            </p>
 
-            <h3>Vision Model</h3>
+            <p>
+                An <strong>episode</strong> is a single driving session on a newly generated racetrack.
+                We use the track generation algorithm from the original CarRacing environment, which constructs
+                a closed-loop racetrack from 12 checkpoints arranged around a central area, with randomized positions.
+                Each eposide uses a different random seed, allowing us to generate diverse but reproducible racetracks.
+            </p>
+
+            <p>
+                Each eposide lasts a maximum of 1,000 time steps.  An episode may terminate earlier if the car completes
+                the track or travels beyond the environment's boundaries.  At 50 time steps per second, each episode
+                represents up to 20 seconds of simulated driving.
+            </p>
+
+            <p>
+                At each time step \(t\), we record the following:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Observation (\(x_t\)):</strong>
+                    a 64 × 64 RGB image of the environment from
+                    a top-down perspective centered around the car.
+                </li>
+                <li>
+                    <strong>Action (\(a_t\)):</strong>
+                    a three-dimensional vector representing the
+                    driving inputs applied to the car.
+                </li>
+                <li>
+                    <strong>Reward (\(r_t\)):</strong>
+                    the immediate reward received after applying
+                    action \(a_t\).
+                </li>
+                <li>
+                    <strong>Termination indicator (\(d_t\)):</strong>
+                    a Boolean value indicating whether the environment
+                    terminated after the action.
+                </li>
+            </ul>
+
+            <p>
+                The action vector is defined as:
+            </p>
+
+            \[
+            a_t =
+            \begin{bmatrix}
+            s_t \\
+            g_t \\
+            b_t
+            \end{bmatrix}
+            \]
+
+            <ul>
+                <li>
+                    <strong>Steering (\(s_t \in [-1,1]\)):</strong>
+                    -1 represents full left steering, 0 represents
+                    straight steering, and 1 represents full right steering.
+                </li>
+                <li>
+                    <strong>Gas (\(g_t \in [0,1]\)):</strong>
+                    the throttle input, ranging from no throttle
+                    to full throttle.
+                </li>
+                <li>
+                    <strong>Braking (\(b_t \in [0,1]\)):</strong>
+                    the braking input, ranging from no braking
+                    to full braking.
+                </li>
+            </ul>
+
+            <h4>Reward Function</h4>
+
+            <p>
+                The original CarRacing environment rewards the car
+                for visiting previously unvisited road tiles and
+                penalizes the time spent driving. If a racetrack
+                contains \(N\) tiles, each newly visited tile earns
+                a reward of \(\frac{1000}{N}\), while each time step incurs
+                a penalty of 0.1.
+            </p>
+
+            <p>
+                Under normal driving conditions, the immediate
+                reward is:
+            </p>
+
+            \[
+            r_t = \frac{1000}{N}n_t - 0.1
+            \]
+
+            <p>
+                where \(n_t\) is the number of newly visited road
+                tiles during time step \(t\). If the car travels
+                beyond the environment's boundaries, the terminal
+                step reward is instead set to -100.
+            </p>
+
+            <p>
+                The cumulative reward for an episode of length \(T\) is:
+            </p>
+
+            \[
+            R = \sum_{t=0}^{T-1} r_t
+            \]
+
+            <p>
+                For example, a car that completes the entire track
+                in 800 time steps receives a cumulative reward of
+                \(1000 - 0.1(800) = 920\).
+                This reward structure encourages efficient track completion.
+            </p>
+
+            <h4>Driving Policies</h4>
+
+            <p>
+                During data collection, the car is driven automatically
+                by rule-based driving policies that we developed for
+                this project, rather than by a human or a trained
+                neural network.
+            </p>
+
+            <p>
+                Our smooth driving policy uses the track coordinates,
+                vehicle position, heading, and velocity provided by
+                the environment. It selects a target point ahead of
+                the car, adjusts steering according to the heading
+                error, and regulates throttle and braking according
+                to the curvature ahead.
+            </p>
+
+            <p>
+                Unlike these data collection policies, the learned
+                controller does not receive explicit track coordinates.
+                It makes driving decisions using the representations
+                produced by the vision and memory models.
+            </p>
+
+            <p>
+                Rather than collecting exclusively successful driving
+                trajectories, we wanted the world model to observe
+                a diverse range of behaviors, including driving
+                mistakes, departures from the road, and recovery
+                attempts. We therefore implemented five driving policies.
+            </p>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Driving Policy</th>
+                            <th>Description</th>
+                            <th>Initial Dataset</th>
+                            <th>Expanded Dataset</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Smooth</td>
+                            <td>Controlled driving that follows the track</td>
+                            <td>1,207</td>
+                            <td>3,500</td>
+                        </tr>
+                        <tr>
+                            <td>Noisy</td>
+                            <td>Track-following with random action perturbations</td>
+                            <td>493</td>
+                            <td>2,500</td>
+                        </tr>
+                        <tr>
+                            <td>Random</td>
+                            <td>Randomly selected driving actions</td>
+                            <td>300</td>
+                            <td>2,000</td>
+                        </tr>
+                        <tr>
+                            <td>Recovery</td>
+                            <td>Intentional departures followed by recovery attempts</td>
+                            <td>0</td>
+                            <td>1,500</td>
+                        </tr>
+                        <tr>
+                            <td>Extreme</td>
+                            <td>Abrupt steering, braking, and acceleration</td>
+                            <td>0</td>
+                            <td>500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total episodes</strong></td>
+                            <td></td>
+                            <td><strong>2,000</strong></td>
+                            <td><strong>10,000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Dataset Construction</h4>
+
+            <p>
+                We collected our training data in two rounds.
+                The initial collection consisted of 2,000 episodes
+                using smooth, noisy, and random driving policies.
+                All 2,000 episodes lasted 1,000 time steps, producing
+                2 million visual observations.
+            </p>
+
+            <p>
+                After training and evaluating our initial world model,
+                we collected an additional 8,000 episodes, introducing
+                recovery and extreme driving policies while increasing
+                the number of episodes from the original three policies.
+            </p>
+
+            <p>
+                Together, the two collections produced 10,000 episodes
+                containing 9,996,219 visual observations, equivalent
+                to approximately 55.5 hours of simulated driving.
+                The observation count is slightly below 10 million
+                because some episodes terminated before reaching
+                the 1,000-step limit.
+            </p>
+          
+
+            <p>
+                The <strong>vision</strong> model learns from individual images, while
+                the <strong>memory</strong> model learns from ordered sequences of latent
+                representations and their corresponding actions.
+                Preserving the temporal order of observations allows
+                the memory model to learn how the environment changes
+                in response to driving actions.
+            </p>
+
+            <p>
+                The <strong>controller</strong> is optimized separately through additional
+                driving episodes, referred to as rollouts. Unlike the
+                recorded dataset used to train the vision and memory
+                models, these rollouts evaluate how successfully a
+                candidate controller drives.
+            </p>
+            <h3 id="vision-training">Vision Model</h3>
+            <p class="figure-caption">
+                <a href="#simulation">↑ Return to Simulation</a>
+            </p>
 
             <figure class="chart-card">
                 <div class="chart-heading">
@@ -371,7 +971,10 @@
                     remain recognizable.
                 </figcaption>
             </figure>
-            <h3>Memory Model</h3>
+            <h3 id="memory-training">Memory Model</h3>
+            <p class="figure-caption">
+                <a href="#simulation">↑ Return to Simulation</a>
+            </p>
 
             <figure class="chart-card">
                 <div class="chart-heading">
@@ -391,7 +994,101 @@
                 </figcaption>
             </figure>
 
-            <h3>Controller Optimization</h3>
+            <h3 id="controller-training">Controller Optimization</h3>
+            <p class="figure-caption">
+                <a href="#simulation">↑ Return to Simulation</a>
+            </p>
+
+            <p>
+                Following the original World Models methodology,
+                we optimize the controller using the Covariance Matrix
+                Adaptation Evolution Strategy (CMA-ES), a derivative-free
+                optimization algorithm. Rather than using backpropagation,
+                CMA-ES evaluates different sets of controller parameters
+                based on their driving performance.
+            </p>
+
+            <p>
+                Throughout controller optimization, the trained vision
+                and memory models remain frozen. Only the controller's
+                867 parameters are optimized.
+            </p>
+
+            <h4>Optimization Procedure</h4>
+
+            <ul>
+                <li>
+                    <strong>Candidate:</strong> one possible configuration
+                    of the controller's 867 parameters.
+                </li>
+                <li>
+                    <strong>Population:</strong> a collection of 32
+                    candidate controllers evaluated together.
+                </li>
+                <li>
+                    <strong>Rollout:</strong> one driving episode in
+                    which a candidate controller drives autonomously
+                    for up to 1,000 time steps.
+                </li>
+                <li>
+                    <strong>Generation:</strong> one iteration of sampling,
+                    evaluating, and updating the population of candidates.
+                </li>
+            </ul>
+
+            <p>
+                At each generation, CMA-ES samples 32 candidate parameter
+                vectors from a multivariate Gaussian distribution:
+            </p>
+
+            \[
+            \theta_i \sim \mathcal{N}(m,\sigma^2\Sigma),
+            \qquad \theta_i \in \mathbb{R}^{867}
+            \]
+
+            <p>
+                Here, \(m\) is the mean parameter vector,
+                \(\sigma\) controls the overall sampling scale,
+                and \(\Sigma\) describes the covariance structure
+                of the search distribution.
+            </p>
+
+            <p>
+                Each candidate is evaluated on four racetracks.
+                All candidates within a generation drive on the same
+                four tracks to ensure a fair comparison, while new
+                track seeds are sampled for each subsequent generation.
+            </p>
+
+            <p>
+                A candidate's fitness is defined as its average
+                cumulative reward across the four rollouts:
+            </p>
+
+            \[
+            F(\theta_i) =
+            \frac{1}{4}
+            \sum_{j=1}^{4}
+            \sum_{t=0}^{T_j-1} r_t^{(i,j)}
+            \]
+
+            <p>
+                CMA-ES uses the relative performance of the candidates
+                to update its sampling distribution, increasing the
+                likelihood of sampling more effective controller
+                parameters in subsequent generations.
+            </p>
+
+            <p>
+                We performed 100 generations of optimization,
+                resulting in 3,200 candidate evaluations and a
+                total of:
+            </p>
+
+            \[
+            100 \times 32 \times 4 = 12{,}800
+            \text{ rollouts}
+            \]
 
             <figure class="chart-card">
                 <div class="chart-heading">
@@ -407,12 +1104,16 @@
                 </div>
 
                 <figcaption>
-                    Controller optimization over 12,800 rollouts.
-                    The vision and memory models remain frozen
-                    throughout optimization. Best observed reward
-                    represents the running maximum of candidate
-                    fitness during training, not independent
-                    evaluation performance.
+                    Controller optimization across 100 generations.
+                    Population mean reward represents the average fitness
+                    of all 32 candidates within a generation.
+                    Generation best represents the highest candidate
+                    fitness within that generation.
+                    Best observed reward represents the highest candidate
+                    fitness encountered across all generations so far.
+
+                    These values measure performance during optimization,
+                    rather than independent evaluation performance.
                 </figcaption>
             </figure>
         </section>
@@ -421,7 +1122,28 @@
             <div class="section-number">05</div>
             <h2>Experiments and Results</h2>
 
-            <h3>Experiment 1: Expanding the Training Distribution</h3>
+            <h3 id="experiment-1">Experiment 1: Expanding the Training Distribution</h3>
+            <p class="figure-caption">
+                <a href="#simulation">↑ Return to Simulation</a>
+            </p>
+
+            <p>
+                Our initial memory model was trained on 2,000 driving
+                episodes. We wanted to investigate whether increasing
+                the size and diversity of the training dataset could
+                improve autoregressive prediction accuracy (i.e. how closely
+                predictions match actual observations when the model
+                recursively uses its own predictions as inputs), particularly
+                when encountering unfamiliar driving behavior.
+            </p>
+
+            <p>
+                We collected 8,000 additional episodes, increasing
+                the representation of existing driving policies and
+                introducing two new policies designed to capture
+                recovery maneuvers and extreme driving behavior.
+            </p>
+
             <figure class="chart-card">
                 <div class="chart-heading">
                     <h4>Training Distribution Expansion</h4>
@@ -429,20 +1151,19 @@
                 </div>
 
                 <div class="chart-body">
-                    <canvas id="dataset-chart"></canvas>
+                    <canvas id ="dataset-chart"></canvas>
                 </div>
 
                 <figcaption>
                     Expansion of the original dataset through increased
-                    driving diversity and the introduction of recovery
-                    and extreme-action policies.
+                    driving diversity and the introduction of additional driving policies.
                 </figcaption>
             </figure>
 
             <figure class="chart-card">
                 <div class="chart-heading">
                     <h4>Driving Policy Trajectories</h4>
-                    <span>Behavioral diversity in the expanded dataset</span>
+                    <span>Example driving episodes from each of the five driving policies.</span>
                 </div>
 
                 <img
@@ -450,7 +1171,69 @@
                     alt="Example trajectories from different driving policies"
                     loading="lazy"
                 >
+                <figcaption>
+                    Two recorded driving episodes from each of the five
+                    data collection policies. Each row represents a single
+                    episode, with ten approximately evenly spaced visual
+                    observations spanning its duration.
+
+                    The percentages indicate normalized episode progress,
+                    from the initial observation (0%) to the final recorded
+                    observation (100%).
+
+                    The seed identifies the reproducible racetrack, and
+                    \(R\) denotes the cumulative reward received during
+                    the episode.
+                </figcaption>
             </figure>
+
+            <h4>Experimental Setup</h4>
+
+            <p>
+                Both memory models share the same VAE, architecture,
+                and training hyperparameters. We evaluate them on
+                the same 50 validation episodes using identical
+                recorded action sequences and prediction horizons.
+            </p>
+
+            <p>
+                This comparison measures the combined effects of
+                increased dataset size, driving diversity, and
+                training updates rather than isolating these
+                factors independently.
+            </p>
+
+            <h4>Evaluation Metrics</h4>
+
+            <p>
+                We evaluate prediction accuracy using three complementary
+                metrics:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Pixel RMSE:</strong> Root mean squared error
+                    between predicted and recorded image pixel values.
+                    Lower is better.
+                </li>
+                <li>
+                    <strong>SSIM:</strong> Structural Similarity Index,
+                    which measures agreement in luminance, contrast,
+                    and image structure. Higher is better.
+                </li>
+                <li>
+                    <strong>Latent RMSE:</strong> Root mean squared error
+                    between the predicted latent vector and the VAE's
+                    posterior mean for the recorded observation.
+                    Lower is better.
+                </li>
+            </ul>
+
+            <p>
+                Pixel RMSE and SSIM evaluate predictions in image space,
+                while latent RMSE evaluates predictions directly in
+                the representation space of the memory model.
+            </p>
 
             <figure class="chart-card">
                 <div class="chart-heading">
@@ -495,8 +1278,85 @@
                 </figcaption>
             </figure>
 
-            <h3>Experiment 2: Autoregressive Prediction</h3>
-            
+            <h4>Results and Interpretation</h4>
+
+            <p>
+                Expanding the training dataset improved short- and
+                intermediate-horizon prediction accuracy. At a sampling
+                temperature of 0.8 and a prediction horizon of one second,
+                pixel RMSE decreased from 0.0372 to 0.0316, an improvement
+                of approximately 15.1%, while SSIM increased from
+                0.8628 to 0.8844.
+            </p>
+
+            <p>
+                However, these improvements did not consistently extend
+                to longer prediction horizons. At ten seconds, pixel
+                RMSE increased from 0.0776 to 0.0811 under the same
+                sampling strategy.
+            </p>
+
+            <p>
+                These results suggest that expanding the training
+                distribution improves shorter-term predictive accuracy
+                but does not eliminate the challenges associated with
+                long-term autoregressive prediction.
+            </p>
+
+            <h3 id="experiment-2">Experiment 2: Autoregressive Prediction</h3>
+            <p class="figure-caption">
+                <a href="#simulation">↑ Return to Simulation</a>
+            </p>
+
+            <p>
+                While Experiment 1 examined the effect of expanding
+                the training distribution, this experiment investigates
+                how prediction accuracy changes as the memory model
+                recursively relies on its own predictions rather than
+                actual observations.
+            </p>
+
+            <h4>Prediction Strategies</h4>
+
+            <p>
+                Using the expanded memory model, we compare five
+                prediction strategies and reference methods:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Persistence:</strong> Reuses the initial
+                    observation as the prediction for every future step.
+                </li>
+                <li>
+                    <strong>VAE Reconstruction:</strong> Encodes and
+                    reconstructs the actual observation at each
+                    prediction horizon without using the memory model.
+                </li>
+                <li>
+                    <strong>Teacher-Forced Prediction:</strong> Predicts
+                    the next latent vector using the actual latent
+                    observation at each step.
+                </li>
+                <li>
+                    <strong>Autoregressive Mixture Mean (AMM):</strong>
+                    Recursively predicts using the probability-weighted
+                    mean of the Gaussian mixture for each latent dimension.
+                </li>
+                <li>
+                    <strong>Autoregressive Stochastic (AS):</strong>
+                    Recursively predicts by sampling from the Gaussian
+                    mixtures at a temperature of 0.8.
+                </li>
+            </ul>
+
+            <p>
+                Persistence provides a simple baseline, VAE reconstruction
+                helps characterize reconstruction error, and teacher-forced
+                prediction allows us to examine predictive accuracy without
+                the accumulation of errors from previously predicted inputs.
+            </p>
+
             <figure class="chart-card">
                 <div class="chart-heading">
                     <h4>Prediction Error Accumulation</h4>
@@ -526,10 +1386,42 @@
                 </figcaption>
             </figure>
 
+            <h4>Results and Interpretation</h4>
+
+            <p>
+                Persistence performs well at very short prediction
+                horizons because consecutive observations are visually
+                similar. Its accuracy declines as the environment changes
+                and the initial observation becomes less representative
+                of the current state.
+            </p>
+
+            <p>
+                VAE reconstruction provides a reference for the error
+                introduced by encoding and decoding actual observations.
+                Teacher-forced predictions maintain comparable accuracy
+                because they receive actual latent observations at
+                every step.
+            </p>
+
+            <p>
+                Both autoregressive strategies exhibit increasing error
+                as the prediction horizon grows. At one second, AMM
+                achieves a lower pixel RMSE than AS (0.0282 versus 0.0316).
+                However, at ten seconds, both strategies exhibit similar
+                errors (0.0816 and 0.0811, respectively).
+            </p>
+
+            <p>
+                These results suggest that deterministic mixture-mean
+                predictions offer an advantage in shorter-term accuracy,
+                but neither strategy prevents long-term error accumulation.
+            </p>
+
             <figure class="chart-card">
                 <div class="chart-heading">
                     <h4>Visualizing Prediction Divergence</h4>
-                    <span>Recorded observations vs. imagined trajectories</span>
+                    <span>Recorded observations vs. Dream trajectories</span>
                 </div>
 
                 <img
@@ -544,9 +1436,118 @@
                 </figcaption>
             </figure>
                         
+            <p>
+                Divergence from recorded observations does not
+                necessarily imply an unrealistic prediction.
+                A generated trajectory may remain visually plausible
+                while differing substantially from the actual trajectory.
+                Pixel-level accuracy and visual plausibility therefore
+                capture different aspects of world model performance.
+            </p>
+            <h3 id="experiment-3">Experiment 3: Sampling Temperature</h3>
+            <p class="figure-caption">
+                <a href="#simulation">↑ Return to Simulation</a>
+            </p>
+            <p>
+                The memory model predicts a mixture of five Gaussian
+                distributions for each latent dimension. Sampling
+                temperature \(\tau\) controls randomness in both
+                component selection and Gaussian sampling:
+            </p>
 
-            <h3>Experiment 3: Sampling Temperature</h3>
+            \[
+            \pi_k(\tau) =
+            \frac{\exp(\ell_k/\tau)}
+            {\sum_{j=1}^{5}\exp(\ell_j/\tau)}
+            \]
 
+            \[
+            k \sim \operatorname{Categorical}(\pi(\tau)),
+            \qquad
+            z_{t+1}^{(i)} \mid k
+            \sim \mathcal{N}(\mu_k,\tau\sigma_k^2)
+            \]
+
+            <p>
+                Lower temperatures favor the most probable components
+                and reduce their variance. Higher temperatures
+                produce more uniform mixture probabilities and
+                greater sampling diversity.
+            </p>
+
+            <p>
+                At \(\tau=0\), our implementation instead returns
+                the mean of the most probable component for each
+                latent dimension:
+            </p>
+
+            \[
+            \hat{z}_{t+1}^{(i)} = \mu_{i,k_i^*},
+            \qquad
+            k_i^* = \arg\max_k \ell_{i,k}
+            \]
+
+            <p>
+                Neither deterministic predictions nor increased
+                sampling diversity guarantee more accurate or
+                realistic trajectories.
+            </p>
+
+            <figure class="chart-card wide">
+
+            <div class="chart-heading">
+                <h4>Understanding Sampling Temperature</h4>
+                <span>Interactive Gaussian mixture</span>
+            </div>
+
+            <div class="chart-controls">
+                <label class="mixture-slider-label">
+                    Temperature:
+                    <span id="mixture-temperature-value">1.00</span>
+
+                    <input
+                        type="range"
+                        id="mixture-temperature"
+                        min="0"
+                        max="2"
+                        step="0.05"
+                        value="1"
+                    >
+                </label>
+            </div>
+
+            <div class="chart-body">
+                <canvas id="mixture-chart"></canvas>
+            </div>
+
+            <div id="mixture-probabilities"></div>
+
+            <figcaption>
+                Adjust the temperature to observe changes in
+                component selection probabilities and Gaussian
+                variance. The five Gaussian components illustrate
+                a single latent dimension using synthetic
+                parameters rather than trained model outputs.
+                At zero temperature, the model returns the mean
+                of the most probable component.
+            </figcaption>
+
+        </figure>
+
+            <h4>Experimental Setup</h4>
+
+            <p>
+                We evaluate the expanded memory model at five sampling
+                temperatures (\(\tau = 0.1, 0.5, 0.8, 1.0, 2.0\))
+                across the same 50 validation episodes. Each stochastic
+                configuration is evaluated three times per episode to
+                account for sampling variability.
+            </p>
+
+            <p>
+                We also include mixture-mean and component-mean
+                predictions as deterministic reference methods.
+            </p>
             <figure class="chart-card">
                 <div class="chart-heading">
                     <h4>Effect of Sampling Temperature</h4>
@@ -588,13 +1589,36 @@
                     as fixed reference values. Stochastic results are
                     averaged across three sampling trials per episode.
                     Lower prediction error does not necessarily indicate
-                    more realistic imagined trajectories.
+                    more realistic dream trajectories.
                 </figcaption>
             </figure>
+            
+            <h4>Results and Interpretation</h4>
+
+            <p>
+                Lower sampling temperatures generally produce more
+                accurate short-term predictions. At a one-second
+                prediction horizon, pixel RMSE increases from 0.0291
+                at \(\tau=0.1\) to 0.0356 at \(\tau=2.0\).
+            </p>
+
+            <p>
+                At longer prediction horizons, the differences in
+                pixel RMSE between sampling temperatures become
+                substantially smaller, suggesting that accumulated
+                prediction errors become more influential.
+            </p>
+
+            <p>
+                However, prediction accuracy alone does not establish
+                which temperature produces the most realistic generated
+                environments. The following visual comparison allows
+                us to examine this distinction qualitatively.
+            </p>
 
             <figure class="chart-card">
                 <div class="chart-heading">
-                    <h4>Imagining at Different Temperatures</h4>
+                    <h4>Dreaming at Different Temperatures</h4>
                     <span>Same recorded action sequence · Three sampling temperatures</span>
                 </div>
 
@@ -616,44 +1640,134 @@
 
                 <div class="dream-video-grid">
                     <div class="dream-video reality-video">
-                        <h4>Ground Truth</h4>
+                        <h4>Reality (ground truth)</h4>
                         <video muted playsinline preload="metadata"
                             src="./videos/reality.mp4">
                         </video>
                     </div>
 
                     <div class="dream-video">
-                        <h4>Temperature = 0.5</h4>
+                        <h4>Dream 1 (\(\tau = 0.5\))</h4>
                         <video muted playsinline preload="metadata"
                             src="./videos/dream_0.50.mp4">
                         </video>
                     </div>
 
                     <div class="dream-video">
-                        <h4>Temperature = 0.8</h4>
+                        <h4>Dream 2 (\(\tau = 0.8\))</h4>
                         <video muted playsinline preload="metadata"
                             src="./videos/dream_0.80.mp4">
                         </video>
                     </div>
 
                     <div class="dream-video">
-                        <h4>Temperature = 1.0</h4>
+                        <h4>Dream 3 (\(\tau = 1.0\))</h4>
                         <video muted playsinline preload="metadata"
                             src="./videos/dream_1.00.mp4">
                         </video>
                     </div>
                 </div>
 
-                <figcaption>
-                    Recorded rollouts using identical initial conditions
-                    and action sequences. Differences emerge through
-                    stochastic latent predictions and their recursive
-                    propagation through the memory model.
-                </figcaption>
+              <figcaption>
+                Comparison of ground truth and three autoregressive
+                rollouts from the expanded memory model using the first
+                episode in our held-out validation split, collected
+                under the smooth track-following policy. All four
+                trajectories follow the same recorded action sequence.
+                The three dream rollouts use a shared random seed and
+                begin with a one-second warmup, followed by approximately
+                nine seconds of unrestricted autoregressive prediction.
+            </figcaption>
             </figure>
 
-            <h3>Controller Performance</h3>
-                <figure class="chart-card">
+            <p>
+                At all three sampling temperatures, the generated
+                environments maintain recognizable road structure
+                throughout the rollout. Although the dream trajectories
+                tend to follow the boundary between the road and the grass,
+                all three successfully navigate the first turn before 
+                veering off the road at the second turn.  In contrast, 
+                the ground truth successfully navigates all three turns. 
+            </p>
+
+            <p>
+                Despite the differences in sampling temperature, the three
+                dream trajectories exhibit nearly identical driving behavior,
+                with no substantial visible differences in their paths or 
+                eventual departure from the road.  This suggests that, for this 
+                particular episode, long-term prediction errors may be influenced
+                more by shared limitations in the learned dynamics than by the 
+                choice of sampling temperature.  While this example demonstrates the 
+                model's ability to preserve meaningful environmental structure over 
+                extended prediction horizons, it also illustrates the difficulty 
+                of maintaining accurate long-term predictions.
+            </p>
+
+            <h3 id="controller-performance">Controller Performance</h3>
+            <p class="figure-caption">
+                <a href="#simulation">↑ Return to Simulation</a>
+            </p>
+
+           <h4>Evaluation Procedure</h4>
+
+            <p>
+                Throughout training, we evaluated a total of 3,200 candidate
+                controllers. To determine which set of controller weights
+                to use in our simulation, we compared two checkpoints:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Best Training Candidate:</strong> The individual
+                    controller that achieved the highest average reward
+                    during training.
+                </li>
+                <li>
+                    <strong>Final CMA-ES Mean:</strong> The controller defined
+                    by the final mean of the learned parameter distribution,
+                    which was progressively updated using the highest-performing
+                    candidates in each generation.
+                </li>
+            </ul>
+
+            <p>
+                We evaluated both controllers on the same 100 previously
+                unseen tracks, allowing a maximum of 1,000 steps per episode,
+                and compared their cumulative rewards.
+            </p>
+
+            \[
+                R = \sum_{t=0}^{T-1} r_t,
+                \qquad
+                r_t =
+                \begin{cases}
+                    -100 & \text{if out of bounds} \\
+                    \frac{1000}{N}n_t - 0.1 & \text{otherwise}
+                \end{cases}
+            \]
+
+            <p>
+                where \(T\) is the episode length, \(N\) is the total
+                number of track tiles, and \(n_t\) is the number of
+                newly visited tiles at step \(t\).
+            </p>
+
+            <p>
+                Since the controllers encountered different tracks throughout
+                training, we wanted to determine which would perform better
+                on unfamiliar tracks. We evaluated both controllers on the
+                same 100 previously unseen tracks, allowing a maximum of
+                1,000 steps per episode, and compared their cumulative rewards.
+            </p>
+
+            <p>
+                The original CarRacing benchmark considers the environment
+                solved when a controller achieves an average cumulative
+                reward of 900 across 100 episodes. We therefore also
+                report the number of individual episodes in which each
+                controller reaches this threshold.
+            </p>
+        <figure class="chart-card">
         <div class="chart-heading">
             <h4>Controller Reward Distribution</h4>
             <span>100 shared validation tracks · 1,000 steps maximum per episode</span>
@@ -732,6 +1846,32 @@
             constitute an independent test set.
         </figcaption>
     </figure>
+
+    <h4>Results and Interpretation</h4>
+
+    <p>
+        The final CMA-ES mean achieved a higher average reward
+        of 787.27, compared to 761.91 for the best training
+        candidate. It also achieved a substantially higher median
+        reward and completed twice as many episodes with rewards
+        above 900 (26 compared to 13).
+    </p>
+
+    <p>
+        The highest reward observed during training did not
+        translate into better overall performance on unseen tracks.
+        Based on these results, we selected the final CMA-ES mean
+        for deployment in our interactive simulation.
+    </p>
+
+    <p>
+        Neither controller reaches the original CarRacing benchmark
+        of 900 in average reward, which the authors successfully
+        surpassed with an average reward of 906. However, our
+        controller was trained using substantially fewer driving
+        episodes. Further controller optimization may improve
+        performance and generalization across unfamiliar tracks.
+    </p>
         </section>
 
         <section id="discussion" class="article-section">

@@ -1,6 +1,7 @@
 import "katex/dist/katex.min.css";
 import renderMathInElement from "katex/contrib/auto-render";
 import "./charts.js";
+import { initTemperatureVisualization } from "./temperature.js";
 
 renderMathInElement(document.querySelector("main"), {
     delimiters: [
@@ -47,3 +48,5 @@ document.getElementById("dream-speed")
             video.playbackRate = Number(event.target.value);
         });
     });
+
+    initTemperatureVisualization();

@@ -92,7 +92,16 @@ def plot_trajectories():
                     labelpad=12
                 )
 
-    fig.tight_layout(pad=1.2)
+    fig.suptitle(
+        "Normalized Episode Progress (%)",
+        fontsize=14,
+        y=0.99
+    )
+
+    fig.tight_layout(
+        pad=1.2,
+        rect=[0, 0, 1, 0.96]
+    )
 
     destination = OUTPUT / "dataset/mixed_trajectories.png"
     destination.parent.mkdir(parents=True, exist_ok=True)
