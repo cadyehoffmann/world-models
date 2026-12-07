@@ -2,7 +2,7 @@
 
 A modern PyTorch reconstruction and experimental extension of David Ha and Jürgen Schmidhuber's [*World Models* (2018)](https://arxiv.org/abs/1803.10122), developed for a graduate Deep Learning project at Northeastern University.
 
-**[Interactive website](https://cadyehoffmann.github.io/world-models/)** · **[Trained models](https://huggingface.co/cadyehoffmann/world-models-carracing)** · **[Original interactive article](https://worldmodels.github.io/)**
+**[Interactive website](https://cadyehoffmann.github.io/world-models/)** · **[Trained models](https://huggingface.co/our-world-models/world-models-carracing)** · **[Original interactive article](https://worldmodels.github.io/)**
 
 ## Overview
 
@@ -33,7 +33,7 @@ Our [browser demonstration](https://cadyehoffmann.github.io/world-models/) combi
 
 The article includes training histories, model visualizations, prediction errors across time, sampling-temperature charts and synchronized rollout videos, and Controller evaluation results. The newest article updates and videos are under final review and may not yet appear on the published site.
 
-Models execute in the browser using **ONNX Runtime Web** without a dedicated model-inference server. Exported assets are hosted on [Hugging Face](https://huggingface.co/cadyehoffmann/world-models-carracing) and loaded using the pinned revision in `demo/browser/src/model-config.js`.
+Models execute in the browser using **ONNX Runtime Web** without a dedicated model-inference server. Exported assets are hosted on [Hugging Face](https://huggingface.co/our-world-models/world-models-carracing) and loaded using the pinned revision in `demo/browser/src/model-config.js`.
 
 ## Experiments and results
 

@@ -1,5 +1,5 @@
 export const MODEL_REPOSITORY =
-    "cadyehoffmann/world-models-carracing";
+    "our-world-models/world-models-carracing";
 
 export const MODEL_REVISION =
     "0549c9ad38d7153fd0328865f55135e644160ab5";
