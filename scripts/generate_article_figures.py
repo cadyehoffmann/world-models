@@ -15,8 +15,8 @@ plt.rcParams.update({
     "axes.labelcolor": "#dedbd3",
     "xtick.color": "#a09e96",
     "ytick.color": "#a09e96",
-    "font.family": "DejaVu Sans",
-    "font.size": 10,
+    "font.family": "Georgia",
+    "font.size": 12,
 })
 
 POLICY_COLORS = {
@@ -76,7 +76,7 @@ def plot_trajectories():
             if row == 0:
                 ax.set_title(
                     f"{col / 9:.0%}",
-                    fontsize=10
+                    fontsize=13
                 )
 
             if col == 0:
@@ -85,16 +85,17 @@ def plot_trajectories():
                     f"Seed {seed}\n"
                     f"R = {reward:.1f}",
                     rotation=0,
-                    ha="right",
+                    ha="center",
                     va="center",
-                    fontsize=9,
+                    multialignment="center",
+                    fontsize=12,
                     color=POLICY_COLORS[policy],
-                    labelpad=12
+                    labelpad=40
                 )
 
     fig.suptitle(
         "Normalized Episode Progress (%)",
-        fontsize=14,
+        fontsize=16,
         y=0.99
     )
 
@@ -185,7 +186,7 @@ def plot_vae_reconstructions():
         axes[0, col].imshow(originals[col])
         axes[1, col].imshow(reconstructions[col])
 
-        axes[0, col].set_title(f"Sample {col + 1}")
+        axes[0, col].set_title(f"Sample {col + 1}", fontsize=13)
 
         for row in range(2):
             ax = axes[row, col]
@@ -202,7 +203,7 @@ def plot_vae_reconstructions():
             ha="right",
             va="center",
             labelpad=12,
-            fontsize=10
+            fontsize=12
         )
 
     fig.tight_layout(pad=1.2)
@@ -218,7 +219,7 @@ def plot_vae_reconstructions():
     plt.close(fig)
     print(f"Saved: {destination}")
 
-def plot_prediction_comparison():
+def plot_prediction_comparison(episode_id=None, save_to_article=False):
     import json
     import sys
 
@@ -250,16 +251,41 @@ def plot_prediction_comparison():
 
     assert list(data["names"]) == config["episode_files"]
 
+    example_index = 0
+
+    if episode_id is not None:
+        episode_name = f"episode_{episode_id:08d}.npz"
+        example_index = list(data["names"]).index(episode_name)
+
+    print("Selected episode:", data["names"][example_index])
+    print("Driving policy:", data["policies"][example_index])
+
     _, examples = evaluate(
         model,
         data,
         config["warmup"],
         config["temperatures"],
         config["trials"],
-        config["seed"]
+        config["seed"],
+        example_index=example_index
     )
 
-    labels = list(examples[HORIZONS[0]].keys())
+
+    display_labels = {
+        "Reality": "Ground Truth",
+        "Persistence": "Persistence",
+        "VAE": "VAE Reconstruction",
+        "One-step": "Teacher-Forced\n(One-Step)",
+        "mixture_mean": "AMM\n(τ = 1.0)",
+        "component_mean": "ACM\n(AS, τ = 0)",
+        "Dream T=0.1": "AS\nτ = 0.1",
+        "Dream T=0.5": "AS\nτ = 0.5",
+        "Dream T=0.8": "AS\nτ = 0.8",
+        "Dream T=1.0": "AS\nτ = 1.0",
+        "Dream T=2.0": "AS\nτ = 2.0"
+    }
+
+    labels = list(display_labels.keys())
 
     fig, axes = plt.subplots(
         len(labels),
@@ -281,24 +307,32 @@ def plot_prediction_comparison():
 
             if row == 0:
                 ax.set_title(
-                    f"{horizon} frames\n"
+                    f"{horizon} {'frame' if horizon == 1 else 'frames'}\n"
                     f"{horizon / 50:.2f}s",
-                    fontsize=10
+                    fontsize=13
                 )
 
             if col == 0:
                 ax.set_ylabel(
-                    label,
-                    fontsize=10,
+                    display_labels[label],
+                    fontsize=12,
                     rotation=0,
                     ha="right",
                     va="center",
+                    multialignment="center",
                     labelpad=12
                 )
 
     fig.tight_layout(pad=1.2)
 
-    destination = OUTPUT / "dynamics/visual_comparison.png"
+
+    if episode_id is None or save_to_article:
+        destination = OUTPUT / "dynamics/visual_comparison.png"
+    else:
+        candidate_dir = ROOT / "results/temperature_comparison/candidates"
+        candidate_dir.mkdir(parents=True, exist_ok=True)
+
+        destination = candidate_dir / f"episode_{episode_id:08d}.png"
 
     fig.savefig(
         destination,
@@ -310,4 +344,6 @@ def plot_prediction_comparison():
     print(f"Saved: {destination}")
 
 if __name__ == "__main__":
-    plot_prediction_comparison()
+    plot_trajectories()
+    plot_vae_reconstructions()
+    plot_prediction_comparison(10111, save_to_article=True)

@@ -196,7 +196,10 @@ def evaluate(
     warmup,
     temperatures,
     trials,
-    seed
+    seed,
+    capture_episodes=None, 
+    capture_dir=None,
+    example_index=0
 ):
 
     device = model.device
@@ -230,6 +233,17 @@ def evaluate(
 
     rows = []
     examples = {}
+
+    capture_episodes = set(capture_episodes or [])
+
+    capture_indices = [
+        i for i, name in enumerate(names)
+        if name in capture_episodes
+    ]
+
+    if capture_indices:
+        capture_dir = Path(capture_dir)
+        capture_dir.mkdir(parents=True, exist_ok=True)
 
     hidden = model.rnn.initial_state(
         batch_size
@@ -298,14 +312,14 @@ def evaluate(
             horizon, {}
         )
 
-        examples[horizon]["Reality"] = actual[0]
+        examples[horizon]["Reality"] = actual[example_index]
 
         examples[horizon]["Persistence"] = (
-            persistence[0]
+            persistence[example_index]
         )
 
         examples[horizon]["VAE"] = (
-            reconstruction[0]
+            reconstruction[example_index]
         )
 
     # Teacher-forced one-step predictions.
@@ -357,7 +371,7 @@ def evaluate(
         )
 
         examples[step]["One-step"] = (
-            predicted[0]
+            predicted[example_index]
         )
 
     # Autoregressive evaluation configurations.
@@ -386,6 +400,15 @@ def evaluate(
 
         z = initial_z.clone()
 
+        capture = bool(capture_indices) and trial == 0
+
+        trajectory = []
+
+        if capture:
+            trajectory.append(
+                z[capture_indices].cpu().numpy().copy()
+            )
+
         hidden = tuple(
             state.clone()
             for state in initial_hidden
@@ -412,6 +435,11 @@ def evaluate(
                 temperature=temperature,
                 method=method
             )
+
+            if capture:
+                trajectory.append(
+                    z[capture_indices].cpu().numpy().copy()
+                )
 
             if step not in HORIZONS:
                 continue
@@ -450,9 +478,34 @@ def evaluate(
                     example_label = method
 
                 examples[step][example_label] = (
-                    predicted[0]
+                    predicted[example_index]
+                )
+        if capture:
+            captured_z = np.stack(trajectory, axis=0)
+
+            for j, i in enumerate(capture_indices):
+
+                output_path = capture_dir / (
+                    f"{Path(names[i]).stem}"
+                    f"_{method}"
+                    f"_temp_{temperature:.2f}"
+                    f"_trial_{trial}.npz"
                 )
 
+                np.savez_compressed(
+                    output_path,
+                    z=captured_z[:, j],
+                    observations=observations[
+                        i, warmup:warmup + max(HORIZONS) + 1
+                    ],
+                    episode=names[i],
+                    policy=policies[i],
+                    method=method,
+                    temperature=temperature,
+                    trial=trial,
+                    warmup=warmup,
+                    seed=seed
+                )    
     return rows, examples
 
 

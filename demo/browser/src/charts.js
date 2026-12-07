@@ -14,9 +14,27 @@ const colors = {
 
 Chart.defaults.color = colors.muted;
 Chart.defaults.borderColor = colors.grid;
-Chart.defaults.font.family =
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-Chart.defaults.font.size = 12;
+Chart.defaults.font.family = "Georgia, serif";
+Chart.defaults.font.size = 14;
+
+Chart.defaults.scale.title.font = {
+    size: 15,
+    weight: "normal",
+};
+
+Chart.defaults.scale.title.color = colors.text;
+
+Chart.defaults.scale.ticks.font = {
+    size: 13,
+};
+
+Chart.defaults.scale.ticks.color = colors.muted;
+
+Chart.defaults.plugins.legend.labels.font = {
+    size: 14,
+};
+
+Chart.defaults.plugins.legend.labels.color = colors.text;
 
 async function loadJSON(path) {
     const response = await fetch(
@@ -174,23 +192,23 @@ async function initTrainingCharts() {
         baseline.map(row => row.epoch),
         [
             lineSeries(
-                "Baseline — training",
+                "Baseline (Training)",
                 baseline.map(row => row.train.loss),
                 colors.baseline
             ),
             lineSeries(
-                "Baseline — validation",
+                "Baseline (Validation)",
                 baseline.map(row => row.val.loss),
                 colors.baseline,
                 true
             ),
             lineSeries(
-                "Expanded — training",
+                "Expanded (Training)",
                 expanded.map(row => row.train.loss),
                 colors.expanded
             ),
             lineSeries(
-                "Expanded — validation",
+                "Expanded (Validation)",
                 expanded.map(row => row.val.loss),
                 colors.expanded,
                 true
@@ -213,7 +231,7 @@ async function initControllerChart() {
         history.map(row => row.generation),
         [
             lineSeries(
-                "Population mean",
+                "Population mean reward",
                 history.map(row => row.mean_reward),
                 colors.controller
             ),
@@ -478,6 +496,11 @@ async function initAutoregressiveChart() {
                 colors.memory
             ),
             lineSeries(
+                "ACM (AS, τ = 0)",
+                points("component_mean", 1),
+                "#df9555"
+            ),
+            lineSeries(
                 "AS (τ = 0.8)",
                 points("stochastic", 0.8),
                 colors.baseline
@@ -517,7 +540,7 @@ async function initTemperatureChart() {
         "temperature-chart",
         [],
         [],
-        "Sampling temperature",
+        "Sampling temperature (τ)",
         metricLabels[metric.value]
     );
 

@@ -1,96 +1,111 @@
 # World Models — Learning to Drive in Imagination
 
-A modern PyTorch implementation and experimental extension of Ha and Schmidhuber's [World Models (2018)](https://arxiv.org/abs/1803.10122).
+A modern PyTorch reconstruction and experimental extension of David Ha and Jürgen Schmidhuber's [*World Models* (2018)](https://arxiv.org/abs/1803.10122), developed for a graduate Deep Learning project at Northeastern University.
 
-Developed as a graduate Deep Learning project at Northeastern University.
+**[Interactive website](https://cadyehoffmann.github.io/world-models/)** · **[Trained models](https://huggingface.co/cadyehoffmann/world-models-carracing)** · **[Original interactive article](https://worldmodels.github.io/)**
 
 ## Overview
 
-Can an agent learn a compressed representation of its environment, predict future states, and use those predictions to make decisions?
+Can an agent learn a compact representation of its environment, predict what happens next, and use that learned representation to drive?
 
-This project explores that question through CarRacing using three independently trained components:
+We reconstructed CarRacing with three separately optimized components:
 
 | Component | Architecture | Parameters |
 |---|---|---:|
-| Vision (V) | Convolutional VAE | 4,348,547 |
-| Memory (M) | MDN-LSTM | 423,392 |
-| Controller (C) | Linear policy optimized with CMA-ES | 867 |
+| **Vision (V)** | Convolutional variational autoencoder | 4,348,547 |
+| **Memory (M)** | Mixture-density LSTM (MDN-RNN) | 423,392 |
+| **Controller (C)** | Linear policy optimized using CMA-ES | 867 |
 
-The implementation includes an interactive browser simulation that allows users to drive in both a physics-based environment and a learned neural environment.
+V compresses 64 × 64 RGB observations into a 32-dimensional latent representation. M predicts the distribution of future latent states from the current state and driving action. C maps the latent and recurrent state to steering, acceleration and braking. V and M are trained with backpropagation; C is optimized by reward-driven evolutionary search with V and M frozen.
 
-## Interactive Demonstration
+The goal is to reproduce the original methodology, not exactly replicate its published benchmark scores. Our extension investigates how training distribution, prediction horizon, and sampling strategy affect learned dynamics.
 
-- **Reality:** Drive in the physics-based CarRacing environment.
-- **Imagination:** Drive entirely within the learned world model.
-- **Comparison:** Observe both environments receiving identical actions.
-- **Autopilot:** Allow the trained Controller to drive using either environment's latent representation and recurrent memory.
-- **Temperature:** Adjust stochasticity during imagined rollouts.
+## Interactive website
 
-All browser inference runs locally using ONNX Runtime Web, without a dedicated inference server.
+Our [browser demonstration](https://cadyehoffmann.github.io/world-models/) combines a playable CarRacing simulation with a research article and experimental visualizations:
 
-Trained inference assets are hosted on
-[Hugging Face](https://huggingface.co/cadyehoffmann/world-models-carracing).
+- **Reality:** Drive in a physics-based CarRacing environment.
+- **Dream:** Drive inside the learned autoregressive neural environment.
+- **Comparison:** See both environments receiving the same driving actions.
+- **Manual and Autopilot:** Drive yourself or use our trained Controller.
+- **Synchronization:** Choose how often predictions are reset to Reality—from one frame to 500 frames (ten seconds), or never.
+- **Temperature:** Change the sampling behavior of the MDN-RNN.
 
-The public demonstration link will be added upon deployment.
+The article includes training histories, model visualizations, prediction errors across time, sampling-temperature charts and synchronized rollout videos, and Controller evaluation results. The newest article updates and videos are under final review and may not yet appear on the published site.
 
-## Experiments and Results
+Models execute in the browser using **ONNX Runtime Web** without a dedicated model-inference server. Exported assets are hosted on [Hugging Face](https://huggingface.co/cadyehoffmann/world-models-carracing) and loaded using the pinned revision in `demo/browser/src/model-config.js`.
 
-We collected 10,000 episodes containing approximately 10 million observations and investigated how training-data coverage affects learned temporal dynamics.
+## Experiments and results
 
-| Metric | Baseline | Expanded Memory |
+We collected **10,000 driving episodes (9,996,219 observations)** using smooth, noisy, random, recovery and extreme driving policies. The initial 2,000 episodes were expanded by a further 8,000; we trained the VAE once and independently trained two Memory checkpoints using the same frozen VAE.
+
+### 1. Expanded training distribution
+
+| Metric | Baseline Memory | Expanded Memory |
 |---|---:|---:|
-| Training episodes for M | 1,800 | 9,800 |
-| Validation NLL | 0.9354 | 0.9231 |
-| One-second dream RMSE (T = 0.8) | 0.0372 | 0.0316 |
-| One-second dream SSIM (T = 0.8) | 0.8628 | 0.8844 |
-| Ten-second dream RMSE (T = 0.8) | 0.0776 | 0.0811 |
+| Training episodes | 1,800 | 9,800 |
+| Best validation NLL | 0.9354 | 0.9231 |
+| One-second prediction RMSE (AS, τ = 0.8) | 0.0372 | 0.0316 |
+| One-second prediction SSIM (AS, τ = 0.8) | 0.8628 | 0.8844 |
+| Ten-second prediction RMSE (AS, τ = 0.8) | 0.0776 | 0.0811 |
 
-Expanded training improved short-horizon prediction fidelity, although long-horizon improvements were not consistent. Dataset size, policy diversity, and optimization budget were not independently controlled.
+Expanded training improves short-horizon prediction fidelity but does not consistently improve long-horizon performance. The dataset size, policy diversity and training-update budget changed together, so these results do not isolate a single causal factor.
 
-The selected Controller achieved a mean reward of **787.27 ± 155.62** across 100 previously unseen evaluation tracks (mean ± standard deviation). These tracks were also used for checkpoint selection.
+### 2. Prediction horizon and sampling strategies
 
-![Expanded Memory prediction error](results/dynamics/expanded/mean_rmse.png)
+We compare static persistence, VAE reconstruction, teacher-forced one-step prediction, autoregressive mixture mean (AMM), autoregressive component mean (ACM) and autoregressive sampling (AS). We evaluate horizons from one frame to 500 frames at 50 frames per second using pixel RMSE, SSIM and latent RMSE. Errors generally accumulate during autoregressive generation, even when an individual generated scene remains visually plausible.
 
-Detailed methodology, training configurations, evaluation protocols, and limitations are available in [PROJECT_NOTES.md](PROJECT_NOTES.md).
+### 3. Sampling-temperature sensitivity
 
-## Repository Structure
+We evaluate stochastic AS at temperatures **0.1, 0.5, 0.8, 1.0 and 2.0**, together with deterministic AMM (τ = 1) and ACM (AS, τ = 0) references. Temperature sensitivity measures how prediction error varies across temperatures, not how visually different generated trajectories appear. The article includes interactive charts and synchronized ground-truth/prediction videos for five selected, illustrative validation episodes.
 
-| Directory | Description |
+### Controller performance
+
+The selected Controller is the final CMA-ES **parameter mean**, which outperformed the highest-scoring individual training candidate on 100 shared, previously unseen checkpoint-selection tracks:
+
+| Metric | Best training candidate | Final CMA-ES mean |
+|---|---:|---:|
+| Average reward | 761.91 | **787.27** |
+| Median reward | 791.25 | **860.07** |
+| Episodes with reward ≥ 900 | 13 / 100 | **26 / 100** |
+
+The selected Controller's standard deviation was 155.62. Because these 100 tracks were used for checkpoint selection, the results are **not an independent final test**. Our adapted environment and training budget also prevent a strictly like-for-like comparison with the original paper's score.
+
+See [PROJECT_NOTES.md](PROJECT_NOTES.md) for architectures, training configurations, data provenance, evaluation details, figures, limitations and deployment notes.
+
+## Repository structure
+
+| Path | Contents |
 |---|---|
-| `src/` | Python models, environment, policies, and inference |
-| `scripts/` | Data collection, training, evaluation, and model export |
-| `demo/browser/` | Interactive JavaScript simulation |
-| `results/` | Experimental metrics, visualizations, and recordings |
-| `licenses/` | Third-party license notices |
+| `src/` | Python environment, networks, controllers and inference |
+| `scripts/` | Data collection, training, evaluation, figure and video generation, and exports |
+| `demo/browser/` | Vite site, interactive article, JavaScript physics and ONNX inference |
+| `results/` | Saved evaluation metrics, figures and diagnostics |
+| `licenses/` | Retained third-party license texts |
+| `THIRD_PARTY_NOTICES.md` | Attribution and adaptation notices |
 
-Training datasets and local model checkpoints are excluded from version control.
+Large datasets and training checkpoints are excluded from Git. Selected browser inference assets are hosted on Hugging Face.
 
 ## Installation
 
-The development environment uses Python 3.12, PyTorch, and Node.js 24.
+The project uses Python 3.12, PyTorch and Node.js 24. Training was performed on Apple Silicon using MPS and CPU.
+
+From the repository root:
 
 ```bash
 conda env create -f environment.yml
 conda activate worldmodels
 ```
 
-Training was performed on Apple Silicon using MPS and CPU execution.
+## Run locally
 
-## Running Locally
-
-### Physics environment
-
-From the repository root:
+**Python CarRacing game:**
 
 ```bash
 python scripts/play_game.py
 ```
 
-### Browser demonstration
-
-Inference assets are automatically downloaded from Hugging Face
-using a pinned repository revision. No local model files or
-authentication tokens are required.
+**Browser demonstration and article:**
 
 ```bash
 cd demo/browser
@@ -98,40 +113,31 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local URL printed by Vite. The browser automatically requests its pinned model assets from Hugging Face; no local model checkpoints or authentication tokens are needed for the public models.
 
-### Training and Evaluation
+For a production build:
 
-The `scripts/` directory contains the complete implementation pipeline:
+```bash
+npm run build
+npm run preview
+```
 
-1. Collect environment rollouts.
-2. Train the convolutional VAE.
-3. Encode observations into latent distributions.
-4. Train the MDN-RNN.
-5. Optimize the Controller using CMA-ES.
-6. Evaluate prediction fidelity and Controller performance.
-7. Export trained models for browser inference.
-
-See [PROJECT_NOTES.md](PROJECT_NOTES.md) for experimental configurations and implementation details.
+The main training workflow consists of rollout collection, VAE training, latent encoding, baseline/expanded MDN-RNN training, CMA-ES Controller optimization, prediction evaluation and ONNX export. See [PROJECT_NOTES.md](PROJECT_NOTES.md) and `scripts/` for configurations.
 
 ## Limitations
 
-- Autoregressive prediction errors accumulate over time.
-- Pixel similarity does not necessarily measure the physical plausibility of imagined trajectories.
-- The Controller was trained in Reality, not Imagination.
-- The adapted environment and renderer differ from the original implementation, limiting direct benchmark comparisons.
+- Autoregressive prediction error accumulates, especially over long horizons.
+- Pixel error alone does not establish whether a generated road is navigable or physically plausible.
+- The Controller was optimized in Reality; dream-guided driving introduces predicted states it did not experience during optimization.
+- The expanded-data experiment is not a controlled ablation of dataset size versus diversity.
+- Checkpoint-selection tracks are not an independent Controller test set.
+- Python/browser rendering and the adapted Gym-v0 environment differ from the original implementation; exact parity has not been established.
 
-## References
+## References and attribution
 
-- Ha, D., & Schmidhuber, J. (2018). [World Models](https://arxiv.org/abs/1803.10122).
-- Ha, D., & Schmidhuber, J. (2018). [Recurrent World Models Facilitate Policy Evolution](https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution).
-- [Original World Models interactive article](https://worldmodels.github.io/).
-- [Original World Models implementation](https://github.com/hardmaru/WorldModelsExperiments).
+- Ha, D., & Schmidhuber, J. (2018). [*World Models*](https://arxiv.org/abs/1803.10122).
+- Ha, D., & Schmidhuber, J. (2018). [*Recurrent World Models Facilitate Policy Evolution*](https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution).
+- [Original World Models experiments](https://github.com/hardmaru/WorldModelsExperiments) and [interactive article](https://worldmodels.github.io/).
+- [OpenAI Gym 0.9.4](https://pypi.org/project/gym/0.9.4/) and [Gymnasium](https://gymnasium.farama.org/).
 
-Additional references are provided in [references.bib](references.bib).
-
-## Attribution and Licensing
-
-The CarRacing environment is adapted from OpenAI Gym 0.9.4, originally implemented by Oleg Klimov.
-
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and applicable third-party licenses.
+CarRacing is adapted from OpenAI Gym 0.9.4, originally implemented by Oleg Klimov. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for source attribution, modified files and retained license information. Additional research citations are in [references.bib](references.bib).

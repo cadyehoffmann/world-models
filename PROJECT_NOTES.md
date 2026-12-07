@@ -1,11 +1,11 @@
 # World Models — Living Project Notes
 
-**Last updated:** December 4, 2026  
-**Status:** Vision, expanded Memory and Controller trained and evaluated; browser demo operational locally. Documentation, cleanup, hosting and deployment remain.
+**Last updated:** December 6, 2026  
+**Status:** Vision, baseline and expanded Memory models, and Controller trained and evaluated. An initial version of the interactive website is publicly deployed on GitHub Pages; the browser loads pinned model artifacts from Hugging Face. Expanded article experiments, interactive visualizations, and documentation have been developed locally and require final review, integration, and a new deployment.
 
 ## 1. Objective
 
-Reimplement Ha and Schmidhuber's World Models [[1](https://arxiv.org/abs/1803.10122), [2](https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution)] using modern PyTorch, train our own models, and build an interactive CarRacing demonstration. The goal is methodological fidelity rather than exact numerical replication. Users can drive manually or autonomously in the physics environment and learned dream; local diagnostics also expose VAE reconstructions and teacher-forced predictions. The extension investigates broader training coverage, prediction-horizon limitations and browser-based interactive comparison.
+Reimplement Ha and Schmidhuber's World Models [[1](https://arxiv.org/abs/1803.10122), [2](https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution)] using modern PyTorch, train our own models, and build an interactive CarRacing demonstration. The goal is methodological fidelity rather than exact numerical replication. Users can drive manually or autonomously in the physics environment and learned dream. The website presents VAE reconstructions, training histories, prediction-strategy comparisons, sampling-temperature analyses, synchronized prediction videos and Controller performance. The extension investigates broader training coverage, prediction-horizon limitations, sampling effects and browser-based interactive comparison.
 
 ## 2. Environment and implementation
 
@@ -119,7 +119,7 @@ $$L_M=-\operatorname{mean}_{b,t,j}\log\sum_{k=1}^{5}\pi_{btjk}\mathcal N(z_{b,t+
 
 Mixture likelihood is evaluated with log-softmax and logsumexp for stability.
 
-Dream generation: initialize from a recorded initial latent distribution, then repeatedly predict/sample z_next and decode it using V. The original temperature scheme divides mixture logits by temperature and multiplies standard deviations by sqrt(temperature) [[3](https://github.com/hardmaru/WorldModelsExperiments/tree/master/carracing)]. No physics engine is required during dream generation.
+Dream generation: initialize from a recorded initial latent distribution, then repeatedly predict/sample the next latent vector and decode it using V. For positive sampling temperature τ, the original scheme divides mixture logits by τ and scales standard deviations by √τ [[3](https://github.com/hardmaru/WorldModelsExperiments/tree/master/carracing)]. Our browser additionally provides autoregressive mixture mean (AMM, τ = 1), autoregressive component mean (ACM, equivalent to the deterministic AS, τ = 0 mode), and autoregressive sampling (AS, τ > 0). The deterministic strategies are implementation/evaluation alternatives, not additional trained models. No physics engine is required during dream generation.
 
 ### 4.3 Controller (C) — implemented
 
@@ -236,7 +236,7 @@ For each latent coordinate, temperature-adjusted mixture probabilities are softm
 | Component mean | Mean of the highest-weight component |
 | Mixture mean | Probability-weighted mean of all components |
 
-Both mean methods are deterministic for fixed inputs; the component-mean method is invariant to positive temperature changes. Mixture means can average incompatible outcomes. In a single repeated-prediction sanity test, stochastic predictions differed by mean absolute latent difference 0.8501, while both deterministic methods matched exactly.
+Both mean methods are deterministic for fixed inputs; the component-mean method is invariant to positive temperature changes. Mixture means can average incompatible outcomes. In the website, teacher-forced mixture mean uses the actual observed latent at each step, whereas autoregressive methods feed predicted latents back into M. In a single repeated-prediction sanity test, stochastic predictions differed by mean absolute latent difference 0.8501, while both deterministic methods matched exactly.
 
 Manual tests showed recognizable but blurred VAE and one-step outputs, while free-running dreams often lost road coherence and exhibited unrealistic spinning. Changing temperature or using deterministic inference did not visibly resolve the problem. Identical driving actions do not guarantee identical trajectories once states diverge; plausible divergence is distinct from visually incoherent degradation.
 
@@ -365,7 +365,7 @@ At T=0.8, one-second RMSE improves from 0.0372 to 0.0316 (15.1% reduction), and 
 
 ![Expanded visual comparison](results/dynamics/expanded/visual_comparison.png)
 
-Manual diagnostics showed that steering according to the dream itself rather than the diverged real track improves the qualitative experience. This is not a measured improvement in physical fidelity. Select the expanded model for the final demonstration based on validation likelihood and short-horizon improvements, not universal superiority. No additional V/M retraining or formal action-sensitivity experiment was completed.
+Manual diagnostics indicated that steering according to the dream itself rather than the diverged real track can improve the qualitative experience. This is not a measured improvement in physical fidelity. Select the expanded model for the final demonstration based on validation likelihood and short-horizon improvements, not universal superiority. The website visualizes the selected smooth-driving validation episode 10111 across prediction strategies and horizons. No additional V/M retraining or formal action-sensitivity intervention was completed.
 
 ## 10. Controller training and evaluation
 
@@ -407,7 +407,7 @@ Generation 1 mean reward: -34.80; generation 100 mean: 735.96; generation 100 be
 | Maximum | 922.30 | 919.40 |
 | Scores >= 900 | 13/100 | 26/100 |
 
-Select `models/controller/latest.npz` for deployment. The 100-track set was used for checkpoint selection, so these are held-out selection results, not an independent final test. The historical 900 average-reward threshold was not achieved. See `results/controller/history.json`, `config.json` and `evaluation.json` for recorded results.
+Select `models/controller/latest.npz` for deployment: the Controller defined by the final CMA-ES **parameter** mean. The population mean reward plotted over training is a different quantity: the average reward of the 32 candidates within a generation. The 100-track set was used for checkpoint selection, so these are held-out selection results, not an independent final test. The threshold count uses **reward ≥ 900** (13 versus 26 episodes); neither checkpoint achieved a mean reward of 900. See `results/controller/history.json`, `config.json` and `evaluation.json` for recorded results.
 
 ## 11. Browser implementation and interactive demonstration
 
@@ -429,23 +429,23 @@ Total before Controller JSON: approximately 21.02 MB. ONNX checker passed. Pytho
 
 The Vite application lives in `demo/browser/`. `src/physics/car-dynamics.js` and `car-racing.js` port the original v0 dynamics and track generation to JavaScript using Planck.js. `renderer.js` uses Canvas 2D, with a 96 x 96 observation renderer resized to 64 x 64 CHW normalized RGB and a separate 480 x 480 supersampled display. Physics runs at 50 Hz. The JavaScript RNG and Canvas rasterization differ from the Python implementation; equal numeric seeds do not imply identical tracks across runtimes. Exact physics and pixel parity have not been established.
 
-`src/world-model.js` loads ONNX Runtime Web WASM sessions (one thread), encodes observations, advances recurrent memory and decodes predicted latents. `src/sampling.js` implements posterior reparameterization and factored MDN sampling. Positive temperature divides mixture logits and scales standard deviations by its square root. T=0 is a special deterministic highest-weight component-mean mode. `src/controller.js` evaluates the linear policy. Model assets currently load locally from `demo/browser/public/models/`.
+`src/world-model.js` loads ONNX Runtime Web WASM sessions (one thread), encodes observations, advances recurrent memory and decodes predicted latents. `src/sampling.js` implements posterior reparameterization and factored MDN sampling. Positive temperature divides mixture logits and scales standard deviations by its square root. T=0 is a special deterministic highest-weight component-mean mode. `src/controller.js` evaluates the linear policy. Model assets are fetched from the [Hugging Face model repository](https://huggingface.co/cadyehoffmann/world-models-carracing), pinned in `demo/browser/src/model-config.js` to revision `0549c9ad38d7153fd0328865f55135e644160ab5`. The public static site runs ONNX inference in the browser; it does not require a model-inference server.
 
 ### 11.3 User controls and state flow
 
 | Environment | Behavior |
 |---|---|
 | Reality | Physics simulation only |
-| Imagination | Neural autoregression only after initialization from a real observation |
+| Dream | Neural autoregression only after initialization from a real observation |
 | Comparison | Both environments, initially synchronized, receiving identical actions |
 
 | Driving Policy | Action source |
 |---|---|
 | Manual | Arrow keys |
 | Autopilot — Reality | C receives freshly sampled real VAE latent and real recurrent memory |
-| Autopilot — Imagination | C receives predicted latent and dream recurrent memory |
+| Autopilot — Dream | C receives predicted latent and dream recurrent memory |
 
-Incompatible policy/environment combinations are disabled. Reality-guided Autopilot samples the posterior to match training; manual and dream-guided initialization use posterior means. Both panels start from the same encoded observation and zero recurrent states. Reality memory advances using the current actual latent and action before physics advances; dream memory and latent advance autoregressively. Resync copies Reality's current latent and recurrent states into the dream. Restart preserves the track seed, New Track increments it, and changing environment or policy resets the episode paused. The original zoom-in sequence is retained.
+Incompatible policy/environment combinations are disabled. Reality-guided Autopilot samples the posterior to match training; manual and dream-guided initialization use posterior means. Both panels start from the same encoded observation and zero recurrent states. Reality memory advances using the current actual latent and action before physics advances; dream memory and latent advance autoregressively. Synchronization copies Reality's current latent and recurrent states into the dream. In the browser comparison, a selectable synchronization interval (from one frame through 500 frames or never) controls how long autoregressive prediction runs before the next reset. Restart preserves the track seed, New Track increments it, and changing environment or policy resets the episode paused. The original zoom-in sequence is retained.
 
 Comparison originally stopped both simulations when Reality terminated. The revised logic freezes Reality and permits dream-guided Autopilot to continue, disables resync after Reality termination, and restores resync on restart. This continuation branch still needs explicit verification on a run that reaches the playfield boundary. Browser episodes do not currently enforce the Python evaluation's 1,000-frame cap. Dream has no reward or termination head; display dream age rather than inventing a dream score. Window blur pauses playback.
 
@@ -459,9 +459,44 @@ Comparison originally stopped both simulations when Reality terminated. The revi
 
 C was trained in Reality and can encounter unfamiliar predicted states in Imagination. Autoregressive errors and deterministic mode collapse are plausible contributors to failures, but no causal isolation was performed. Stochastic sampling can produce more coherent trajectories in some runs without guaranteeing navigation. Browser trials are qualitative and unseeded at the sampling level; no aggregate dream-driving success rate is claimed. Keep experimental dream Autopilot as a demonstration of both capabilities and limitations. No steering-action smoothing or Controller retraining was performed.
 
-### 11.5 Deployment plan
+### 11.5 Deployment status
 
-Local browser integration is operational. Planned public deployment: GitHub Pages for the static Vite build and Hugging Face Hub for model assets. Still to verify: model URLs/revision pinning, CORS, Vite base path, production WASM asset loading, public repository contents, upstream licenses and cross-browser behavior. No public deployment has been completed yet.
+An initial browser implementation is publicly accessible at [World Models — Interactive Website](https://cadyehoffmann.github.io/world-models/), served from GitHub Pages using the static Vite build. The source is in [cadyehoffmann/world-models](https://github.com/cadyehoffmann/world-models); exported inference assets are hosted on [Hugging Face](https://huggingface.co/cadyehoffmann/world-models-carracing). The deployment workflow is `.github/workflows/deploy.yml` and builds `demo/browser/` for the repository-specific base path.
+
+The public deployment establishes basic site hosting, model retrieval and browser inference. **The substantially expanded article, training graphics, interactive prediction charts, temperature videos, and recent styling/citation edits are local work and are not yet confirmed deployed.** Before the next release: run `npm run build`, review generated assets, commit and push the intended source and public files, confirm the GitHub Actions result, and test the updated public URL. Cross-browser behavior, accessibility, attribution completeness and independent dream continuation after Reality termination remain verification items.
+
+### 11.6 Interactive research article and results presentation
+
+The site is structured as a research article with an embedded playable simulation. It includes Introduction, Related Work, Methods (architecture and training), Experiments & Results, Conclusion and References, plus a navigation bar with section and subsection dropdown menus. The Abstract, Introduction, Related Work, Conclusion and architecture-explainer integration remain joint writing/integration work.
+
+Interactive and static result components developed locally include:
+
+- **Training pipeline:** SVG showing initial data collection, VAE training, expanded collection, baseline and expanded Memory training, and Controller optimization. Solid arrows indicate the training workflow; dashed arrows indicate reuse of frozen components.
+- **Training histories:** VAE losses, baseline/expanded Memory validation and training NLL, and Controller CMA-ES generation rewards.
+- **Experiment 1 — Training Distribution Expansion:** policy-distribution chart and policy driving trajectories, plus quantitative comparisons of baseline versus expanded Memory.
+- **Experiment 2 — Prediction Horizon:** selectable RMSE, SSIM and latent RMSE across prediction horizons, comparison of persistence, VAE reconstruction, one-step teacher forcing, AMM, ACM and AS, and a visual grid for validation episode 10111.
+- **Experiment 3 — Sampling Temperature:** interactive Gaussian-mixture explanation; temperature-versus-error plots; a temperature-sensitivity analysis; and synchronized ground-truth and autoregressive videos.
+- **Controller Performance:** distribution and summary table from the 100 shared checkpoint-selection tracks.
+
+The browser article source is `demo/browser/index.html`; related scripts include `demo/browser/src/charts.js`, `temperature.js`, `temperature-videos.js`, `navigation.js`, and `scripts/generate_article_figures.py`. Many graphics and videos live under `demo/browser/public/figures/` and `demo/browser/public/videos/`. Figure design, citations and final consistency checks remain in progress.
+
+### 11.7 Temperature sensitivity and synchronized video evaluation
+
+Sampling-temperature analysis uses the expanded Memory checkpoint, the same validation episodes and a 100-frame teacher-forced warmup before autoregressive prediction. The five stochastic AS settings are τ ∈ {0.1, 0.5, 0.8, 1.0, 2.0}; AMM (τ = 1) and ACM (AS, τ = 0) serve as deterministic references. Sampling temperature affects mixture-component probabilities and Gaussian variance, but lower temperature does not guarantee better accuracy or more plausible imagery.
+
+For each episode and horizon, the temperature-sensitivity statistic is the maximum minus the minimum **mean prediction RMSE across the five stochastic temperatures**, where means are averaged over three trials. It measures variation in quantitative error, not how visually different the trajectories appear. The analysis selects five *illustrative*, contrasting validation episodes rather than a representative or random sample:
+
+| Episode | Collection policy | Illustrative selection |
+|---|---|---|
+| 11357 | Smooth | High sensitivity at five seconds |
+| 11580 | Noisy | High sensitivity at five seconds |
+| 10476 | Random | High sensitivity at ten seconds |
+| 10563 | Random | Low sensitivity at five seconds |
+| 11285 | Smooth | High smooth-policy sensitivity at one second |
+
+The browser shows eight synchronized videos for each episode: ground truth, AMM, ACM and five stochastic temperatures, for **40 videos total**. All autoregressive predictions start from the same states and receive the same recorded action sequence within an episode. The video playback interface supports episode selection, play/pause/restart, playback speed and timeline scrubbing. `scripts/analyze_temperature.py`, `scripts/capture_trajectories.py`, and `scripts/render_temperature_videos.py` implement analysis, capture and rendering; the browser player is `demo/browser/src/temperature-videos.js`.
+
+These examples are qualitative, and one displayed trial per setting does not establish statistical robustness. Predicted trajectories may remain visually recognizable even as pixel error rises, or achieve relatively low pixel error through static and visually simple scenes.
 
 ## 12. Original benchmarks (not our results)
 
@@ -481,11 +516,16 @@ The original paper reports CarRacing scores over 100 trials [[1](https://arxiv.o
 - [x] Build and locally test browser physics, neural inference and driving modes.
 - [x] Document current results and limitations.
 - [ ] Review repository contents and preserve baseline/final results and licenses.
-- [ ] Host model assets on Hugging Face Hub.
-- [ ] Polish website and integrate group presentation content.
-- [ ] Deploy to GitHub Pages and test production build, including independent dream continuation after Reality termination.
+- [x] Host model assets on Hugging Face Hub with pinned browser revision.
+- [x] Deploy an initial website to GitHub Pages and load hosted ONNX models.
+- [x] Implement interactive training, prediction-horizon, temperature and Controller result visualizations locally.
+- [x] Render selected-episode temperature comparison videos and add synchronized browser controls locally.
+- [ ] Finish collaborative article writing and architecture-explainer integration.
+- [ ] Finalize inline citations, reference backlinks, attribution and browser styling.
+- [ ] Audit repository assets, run a clean production build and deploy the latest local changes.
+- [ ] Test the updated public release, responsive layouts, browser playback and independent dream continuation.
 
-Deferred: formal action-sensitivity experiments, controlled dataset ablations, independent final Controller test, dream-only Controller training and further optimization. These are limitations or future work, not completed experiments.
+Deferred: formal action-sensitivity experiments, controlled dataset ablations, independent final Controller test, dream-only Controller training and further optimization. These are limitations or future work, not completed experiments. The temperature comparison is a sampled-rollout sensitivity analysis, not a controlled causal proof of the impact of temperature on physical driving performance.
 
 ## 14. References and provenance
 
@@ -507,4 +547,4 @@ Deferred: formal action-sensitivity experiments, controlled dataset ablations, i
 
 ### Attribution maintenance
 
-Keep original copyright/license notices for adapted Gym code and any reused code. Record exact upstream commits and installed package versions before release. The original World Models implementation requests the conference citation [[2](https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution)]; both article and conference BibTeX entries are retained in `references.bib`. Cite external sources inline and distinguish our measurements from published results. Update this document after each milestone; detailed raw results remain in `results/`.
+Keep original copyright/license notices for adapted Gym code and any reused code. The consulted upstream repository commits are recorded in `THIRD_PARTY_NOTICES.md`; verify installed package versions and third-party licensing before the next release. The original World Models implementation requests the conference citation [[2](https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution)]; both article and conference BibTeX entries are retained in `references.bib`. Cite external sources inline and distinguish our measurements from published results. Update this document after each milestone; detailed raw results remain in `results/`.

@@ -25,3 +25,11 @@ checkpoints/
 # JavaScript dependencies and builds
 node_modules/
 dist/
+
+# Intermediate experimental artifacts
+/results/dreams/browser_crops/
+/results/dreams_expanded/
+/results/temperature_comparison/candidates/
+/results/temperature_comparison/trajectories/
+/results/temperature_comparison/videos/
+/results/temperature_comparison/preview.html
