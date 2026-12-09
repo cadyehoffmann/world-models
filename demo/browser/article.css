@@ -227,8 +227,137 @@ main {
     margin-top: 32px;
 }
 
-.architecture-container:empty {
-    display: none;
+.architecture-figure {
+    margin: 0 0 24px;
+}
+
+.architecture-scroll,
+.architecture-diagram {
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.architecture-scroll {
+    overflow-x: auto;
+}
+
+.architecture-overview,
+.architecture-diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font-ui);
+}
+
+.architecture-overview {
+    min-width: 640px;
+}
+
+.architecture-edge {
+    fill: none;
+    stroke: #94a0af;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    marker-end: url(#architecture-arrow);
+}
+
+.architecture-edge.secondary {
+    stroke-dasharray: 5 5;
+}
+
+.architecture-edge.selected {
+    stroke: #344f83;
+    stroke-width: 2.2;
+    marker-end: url(#architecture-arrow-active);
+}
+
+.architecture-tag,
+.architecture-node text {
+    text-anchor: middle;
+}
+
+.architecture-tag {
+    font-size: 13px;
+    font-weight: 550;
+    fill: #59677b;
+}
+
+.architecture-node {
+    cursor: pointer;
+}
+
+.architecture-node .frame {
+    stroke-width: 1.3;
+}
+
+.architecture-node:hover .frame,
+.architecture-node:focus-visible .frame,
+.architecture-node[aria-expanded="true"] .frame {
+    stroke-width: 3;
+}
+
+.architecture-node:focus-visible .frame {
+    stroke-dasharray: 4 2;
+}
+
+.architecture-node .letter {
+    font-size: 31px;
+    font-weight: 680;
+}
+
+.architecture-node .name {
+    font-size: 14px;
+    font-weight: 650;
+    fill: #243247;
+}
+
+.architecture-node .sub,
+.architecture-node .hint {
+    font-size: 12px;
+    fill: #546378;
+}
+
+.architecture-node .hint {
+    font-size: 10px;
+}
+
+.architecture-module {
+    border-top: 1px solid var(--border);
+}
+
+.architecture-module > summary {
+    padding: 12px 4px;
+    cursor: pointer;
+}
+
+.architecture-module > summary h4 {
+    display: inline;
+    margin: 0;
+    font-size: 22px;
+}
+
+.architecture-module-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    padding: 8px 0 24px;
+}
+
+.architecture-return {
+    font-size: 15px;
+}
+
+@media (max-width: 760px) {
+    .architecture-module-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .architecture-diagram {
+        max-width: 520px;
+    }
 }
 
 /* Simulation */

@@ -660,42 +660,324 @@
         </p>
 
 
-        <div class="wide architecture-container">
-            <!-- Interactive architecture demonstration -->
-        </div>
+        <div class="wide architecture-container" id="architecture-explorer">
+            <figure class="architecture-figure">
+                <div id="architecture-overview" class="architecture-scroll" tabindex="0" role="region" aria-label="World model overview">
+                    <svg class="architecture-overview" viewBox="0 0 880 378" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="World Models architecture: an observation enters the vision model. The latent representation and recurrent memory inform the controller. Its action affects the environment and memory.">
+                        <defs>
+                          <marker id="architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#94a0af"/></marker>
+                          <marker id="architecture-arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#344f83"/></marker>
+                          <clipPath id="architecture-scene"><rect x="49" y="141" width="98" height="65" rx="5"/></clipPath>
+                        </defs>
 
+                        <rect x="209" y="75" width="423" height="212" rx="14" fill="#f7faff" stroke="#c1d3ea" stroke-dasharray="5 4"/>
+                        <rect x="353" y="65" width="135" height="20" rx="4" fill="#fff"/>
+                        <text x="420.5" y="79" text-anchor="middle" font-size="11" letter-spacing=".06em" font-weight="700" fill="#54759e">WORLD MODEL</text>
 
-        <hr style="border: none; border-bottom: 1px solid var(--border);">
+                        <path class="architecture-edge" data-related="V" d="M170 190H239"/><text class="architecture-tag" x="204" y="179">xₜ</text>
+                        <path class="architecture-edge" data-related="V M" d="M385 190H459"/><text class="architecture-tag" x="421" y="179">zₜ</text>
+                        <path class="architecture-edge" data-related="M C" d="M605 190H690"/><text class="architecture-tag" x="647" y="179">hₜ</text>
+                        <path class="architecture-edge" data-related="V C" d="M312 122V37H765V122"/>
+                        <rect x="474" y="23" width="130" height="26" rx="6" fill="white"/>
+                        <text class="architecture-tag" x="539" y="40">zₜ · current view</text>
+                        <path class="architecture-edge" data-related="C" d="M765 258V334H98V258"/>
+                        <rect x="372" y="321" width="135" height="26" rx="6" fill="white"/>
+                        <text class="architecture-tag" x="439" y="338">aₜ · action</text>
+                        <path class="architecture-edge secondary" data-related="M C" d="M532 334V258"/><text x="544" y="310" font-size="11" fill="#738194">aₜ</text>
 
-        <h4 id="vision-architecture">Vision Model (V)</h4>
-        <p class="figure-caption">
-            <a href="#simulation">↑ Return to Simulation</a>
-        </p>
+                        <g aria-label="Environment">
+                          <rect x="26" y="122" width="144" height="136" rx="11" fill="#f8fafc" stroke="#d5dde7" stroke-width="1.3"/>
+                          <g clip-path="url(#architecture-scene)">
+                            <rect x="49" y="141" width="98" height="65" fill="#8caf87"/>
+                            <path d="M89 141C76 156 118 166 95 183S66 199 74 206" fill="none" stroke="#e7e9ec" stroke-width="29"/>
+                            <path d="M89 141C76 156 118 166 95 183S66 199 74 206" fill="none" stroke="#59636e" stroke-width="24"/>
+                            <path d="M89 141C76 156 118 166 95 183S66 199 74 206" fill="none" stroke="#d4d8dc" stroke-dasharray="4 5" stroke-width="1"/>
+                            <g transform="translate(95 177) rotate(37)"><rect x="-5" y="-10" width="10" height="20" rx="3" fill="#b8483e" stroke="#8c3029"/><rect x="-3" y="-4" width="6" height="5" rx="1" fill="#dbe8f0"/></g>
+                          </g>
+                          <text x="98" y="229" text-anchor="middle" font-size="14" font-weight="650" fill="#344255">Environment</text>
+                          <text x="98" y="244" text-anchor="middle" font-size="11" fill="#738194">Observation</text>
+                        </g>
 
-        <div class="wide architecture-container">
-            <!-- Interactive vision demonstration -->
-        </div>
+                        <g class="architecture-node" data-module="V" aria-controls="vision-architecture" tabindex="0" role="button" aria-label="Vision model" aria-expanded="false">
+                          <rect class="frame" x="239" y="122" width="146" height="136" rx="11" fill="#eaf2ff" stroke="#85a9e3"/>
+                          <text class="letter" x="312" y="169" fill="#3568b7">V</text>
+                          <text class="name" x="312" y="197">Vision</text>
+                          <text class="sub" x="312" y="216">Compress images</text>
+                          <text class="hint" x="312" y="241">VAE</text>
+                        </g>
 
-        <hr style="border: none; border-bottom: 1px solid var(--border);">
+                        <g class="architecture-node" data-module="M" aria-controls="memory-architecture" tabindex="0" role="button" aria-label="Memory model" aria-expanded="false">
+                          <rect class="frame" x="459" y="122" width="146" height="136" rx="11" fill="#f1ecfa" stroke="#b5a0d8"/>
+                          <text class="letter" x="532" y="169" fill="#7950b1">M</text>
+                          <text class="name" x="532" y="197">Memory</text>
+                          <text class="sub" x="532" y="216">Predict the future</text>
+                          <text class="hint" x="532" y="241">MDN-RNN</text>
+                        </g>
 
-        <h4 id="memory-architecture">Memory Model (M)</h4>
-        <p class="figure-caption">
-            <a href="#simulation">↑ Return to Simulation</a>
-        </p>
+                        <g class="architecture-node" data-module="C" aria-controls="controller-architecture" tabindex="0" role="button" aria-label="Controller" aria-expanded="false">
+                          <rect class="frame" x="690" y="122" width="150" height="136" rx="11" fill="#e9f6f2" stroke="#83bcaa"/>
+                          <text class="letter" x="765" y="169" fill="#257d68">C</text>
+                          <text class="name" x="765" y="197">Controller</text>
+                          <text class="sub" x="765" y="216">Choose an action</text>
+                          <text class="hint" x="765" y="241">Linear policy</text>
+                        </g>
+                    </svg>
+                </div>
+                <figcaption class="figure-caption">Select Vision, Memory, or Controller to explore how it works.</figcaption>
+            </figure>
 
-        <div class="wide architecture-container">
-            <!-- Interactive memory demonstration -->
-        </div>
+            <details class="architecture-module" id="vision-architecture" name="architecture-module">
+                <summary><h4>Vision Model (V)</h4></summary>
+                <div class="architecture-module-content">
+                    <div>
+                        <p>
+                            We use a variational autoencoder (VAE) to compress each
+                            high-dimensional observation into a small latent vector <var>z</var>.
+                            The encoder produces the latent vector, and during training the
+                            decoder learns to reconstruct the original image from it.
+                        </p>
+                        <p>
+                            After training, the encoder passes <var>z</var> directly to the
+                            memory model and controller. In the browser simulation, the
+                            decoder also turns predicted latent vectors into dream frames.
+                        </p>
+                        <a class="architecture-return" href="#architecture-overview">↑ Return to Diagram</a>
+                    </div>
+                    <svg class="architecture-diagram" viewBox="0 0 420 320"
+                         role="img" aria-label="The encoder CNN uses convolutions to compress the original frame into a latent code. The decoder CNN uses transposed convolutions to reconstruct the frame, illustrated as a blurred version of the input.">
+                        <defs>
+                          <marker id="architecture-vision-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5f738f"/></marker>
+                          <clipPath id="architecture-vision-frame">
+                            <rect width="64" height="64" rx="6"/>
+                          </clipPath>
+                          <filter id="architecture-vision-blur" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2.2"/>
+                          </filter>
+                          <g id="architecture-vision-track">
+                            <rect width="64" height="64" fill="#abc39a"/>
+                            <path d="M18 0C5 14 46 20 32 37S12 53 22 64" fill="none" stroke="#f3f4f6" stroke-width="17"/>
+                            <path d="M18 0C5 14 46 20 32 37S12 53 22 64" fill="none" stroke="#5f6872" stroke-width="13"/>
+                            <g transform="translate(33 34) rotate(36)">
+                              <rect x="-4" y="-8" width="8" height="16" rx="2.5" fill="#b8483e"/>
+                              <rect x="-2.2" y="-3" width="4.5" height="4" rx="1" fill="#dbe8f0"/>
+                            </g>
+                          </g>
+                          <g id="architecture-vision-cnn">
+                            <rect width="132" height="92" rx="12" fill="#eaf2ff" stroke="#85a9e3"/>
+                            <g transform="translate(42 43)" fill="#c9dcfa" stroke="#507ab9">
+                              <rect width="24" height="24" rx="2"/>
+                              <rect x="15" y="3" width="18" height="18" rx="2"/>
+                              <rect x="28" y="5" width="14" height="14" rx="2"/>
+                              <rect x="38" y="7" width="10" height="10" rx="2"/>
+                            </g>
+                          </g>
+                        </defs>
 
-        <hr style="border: none; border-bottom: 1px solid var(--border);">
+                        <text x="18" y="24" font-size="12" font-weight="700" fill="#738194">ENCODING</text>
+                        <g transform="translate(30 56)" clip-path="url(#architecture-vision-frame)">
+                          <use href="#architecture-vision-track"/>
+                        </g>
+                        <rect x="30" y="56" width="64" height="64" rx="6" fill="none" stroke="#8aa07e"/>
+                        <text x="62" y="139" text-anchor="middle" font-size="12" fill="#627185">Original frame xₜ</text>
 
-        <h4 id="controller-architecture">Controller (C)</h4>
-        <p class="figure-caption">
-            <a href="#simulation">↑ Return to Simulation</a>
-        </p>
+                        <g fill="none" stroke="#5f738f" stroke-width="2" marker-end="url(#architecture-vision-arrow)">
+                          <path d="M94 88H145"/>
+                          <path d="M278 88H316"/>
+                        </g>
+                        <use href="#architecture-vision-cnn" x="146" y="42"/>
+                        <text x="212" y="73" text-anchor="middle" font-size="16" font-weight="700" fill="#3568b7">Encoder CNN</text>
 
-        <div class="wide architecture-container">
-            <!-- Interactive controller demonstration -->
+                        <ellipse cx="357" cy="88" rx="40" ry="33" fill="#fff" stroke="#85a9e3" stroke-width="1.5"/>
+                        <text x="357" y="84" text-anchor="middle" font-size="17" font-weight="700" fill="#3568b7">zₜ</text>
+                        <text x="357" y="103" text-anchor="middle" font-size="11" fill="#627185">Latent code</text>
+
+                        <line x1="18" y1="160" x2="329" y2="160" stroke="#d9e1eb"/>
+                        <text x="18" y="182" font-size="12" font-weight="700" fill="#738194">DECODING</text>
+                        <g fill="none" stroke="#5f738f" stroke-width="2" marker-end="url(#architecture-vision-arrow)">
+                          <path d="M357 121V243H279"/>
+                          <path d="M146 243H95"/>
+                        </g>
+                        <use href="#architecture-vision-cnn" x="146" y="197"/>
+                        <text x="212" y="228" text-anchor="middle" font-size="16" font-weight="700" fill="#3568b7">Decoder CNN</text>
+
+                        <g transform="translate(30 211)" clip-path="url(#architecture-vision-frame)">
+                          <use href="#architecture-vision-track" filter="url(#architecture-vision-blur)"/>
+                        </g>
+                        <rect x="30" y="211" width="64" height="64" rx="6" fill="none" stroke="#8aa07e"/>
+                        <text x="62" y="295" text-anchor="middle" font-size="12" fill="#627185">Reconstruction x̂ₜ</text>
+                    </svg>
+                </div>
+            </details>
+
+            <details class="architecture-module" id="memory-architecture" name="architecture-module">
+                <summary><h4>Memory Model (M)</h4></summary>
+                <div class="architecture-module-content">
+                    <div>
+                        <p>
+                            We use a recurrent neural network with a mixture density output
+                            layer (MDN-RNN). The recurrent network, an LSTM, processes latent
+                            vectors and actions over time to build a hidden state <var>h</var>
+                            that represents the history.
+                        </p>
+                        <p>
+                            During training, the mixture density layer learns to predict a
+                            Gaussian mixture distribution for the next latent vector, given
+                            the current latent vector, the action taken, and the recurrent state.
+                            After training, the controller receives <var>h</var> from the memory
+                            model and the current latent vector <var>z</var> from the vision model.
+                        </p>
+                        <a class="architecture-return" href="#architecture-overview">↑ Return to Diagram</a>
+                    </div>
+                    <svg class="architecture-diagram" viewBox="0 0 520 252"
+                         role="img" aria-label="The same LSTM block runs at three consecutive time steps. Each block receives the current latent vector and action, and passes its hidden and cell states to the next block. The middle step's hidden state also feeds the MDN head, which predicts the next latent distribution.">
+                        <defs>
+                          <marker id="architecture-memory-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62547e"/></marker>
+                        </defs>
+
+                        <g fill="none" stroke="#62547e" stroke-width="1.8" marker-end="url(#architecture-memory-arrow)">
+                          <path d="M95 53V89"/>
+                          <path d="M260 53V89"/>
+                          <path d="M425 53V89"/>
+                          <path d="M139 121H215"/>
+                          <path d="M304 121H380"/>
+                          <path d="M260 151V189"/>
+                          <path d="M313 214H351"/>
+                        </g>
+                        <g text-anchor="middle" fill="#554770" font-size="16">
+                          <text x="95" y="41">zₜ₋₁, aₜ₋₁</text>
+                          <text x="260" y="41">zₜ, aₜ</text>
+                          <text x="425" y="41">zₜ₊₁, aₜ₊₁</text>
+                          <text x="177" y="109" font-size="14">hₜ, cₜ</text>
+                          <text x="342" y="109" font-size="14">hₜ₊₁, cₜ₊₁</text>
+                          <text x="286" y="176" font-size="14">hₜ₊₁</text>
+                        </g>
+
+                        <g stroke="#b5a0d8">
+                          <rect x="51" y="90" width="88" height="61" rx="10" fill="#f1ecfa"/>
+                          <rect x="216" y="90" width="88" height="61" rx="10" fill="#e7ddf5" stroke="#9577bd" stroke-width="1.5"/>
+                          <rect x="381" y="90" width="88" height="61" rx="10" fill="#f1ecfa"/>
+                        </g>
+                        <g text-anchor="middle" fill="#63448b" font-size="17" font-weight="700">
+                          <text x="95" y="119">LSTM</text>
+                          <text x="260" y="119">LSTM</text>
+                          <text x="425" y="119">LSTM</text>
+                        </g>
+                        <g text-anchor="middle" fill="#554770" font-size="13">
+                          <text x="95" y="139">t − 1</text>
+                          <text x="260" y="139">t</text>
+                          <text x="425" y="139">t + 1</text>
+                        </g>
+
+                        <rect x="207" y="190" width="106" height="48" rx="9" fill="#f1ecfa" stroke="#b5a0d8"/>
+                        <rect x="352" y="190" width="146" height="48" rx="9" fill="#fff" stroke="#c4b5db"/>
+                        <g text-anchor="middle">
+                          <text x="260" y="211" font-size="15" font-weight="700" fill="#63448b">MDN head</text>
+                          <text x="260" y="228" font-size="13" fill="#554770">π, μ, σ</text>
+                          <text x="425" y="211" font-size="15" font-weight="700" fill="#63448b">Next latent zₜ₊₁</text>
+                          <text x="425" y="228" font-size="13" fill="#554770">Predicted distribution</text>
+                        </g>
+                    </svg>
+                </div>
+            </details>
+
+            <details class="architecture-module" id="controller-architecture" name="architecture-module">
+                <summary><h4>Controller (C)</h4></summary>
+                <div class="architecture-module-content">
+                    <div>
+                        <p>
+                            We use a single linear layer so that most of the complexity
+                            resides in the vision and memory models. At each time step, the
+                            controller combines the current latent vector <var>z</var> and
+                            hidden state <var>h</var>, then scales and bounds its outputs to
+                            produce a valid driving action <var>a</var> for the environment.
+                        </p>
+                        <p>
+                            We train the controller with the Covariance Matrix Adaptation
+                            Evolution Strategy (CMA-ES). It searches for weights and biases
+                            that maximize expected cumulative reward over environment rollouts.
+                        </p>
+                        <a class="architecture-return" href="#architecture-overview">↑ Return to Diagram</a>
+                    </div>
+                    <svg class="architecture-diagram" viewBox="0 0 488 325"
+                         role="img" aria-label="The latent vector z and the hidden state h are concatenated into one column vector. Each input connects to all three outputs of a single linear layer, labeled Steer, Accelerate, and Brake. CMA-ES tunes the layer using cumulative reward.">
+                        <defs>
+                          <marker id="architecture-controller-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5f738f"/></marker>
+                        </defs>
+                        <text x="18" y="24" font-size="12" font-weight="700" fill="#738194">ACTION SELECTION</text>
+
+                        <g text-anchor="middle">
+                          <text x="98" y="48" font-size="14" font-weight="700" fill="#344255">Concatenated input</text>
+                          <rect x="57" y="59" width="80" height="88" rx="6" fill="#eaf2ff"/>
+                          <rect x="57" y="151" width="80" height="94" rx="6" fill="#f1ecfa"/>
+                          <path d="M55 59H48V245H55 M139 59H146V245H139" fill="none" stroke="#53657b" stroke-width="1.8"/>
+                          <g fill="#3568b7" font-size="14">
+                            <text x="27" y="108" font-size="16" font-weight="700">zₜ</text>
+                            <text x="97" y="82">z₁</text>
+                            <text x="97" y="103">z₂</text>
+                            <text x="97" y="120">⋮</text>
+                            <text x="97" y="138">zₙ</text>
+                          </g>
+                          <g fill="#7950b1" font-size="14">
+                            <text x="27" y="203" font-size="16" font-weight="700">hₜ</text>
+                            <text x="97" y="176">h₁</text>
+                            <text x="97" y="197">h₂</text>
+                            <text x="97" y="214">⋮</text>
+                            <text x="97" y="235">hₘ</text>
+                          </g>
+                        </g>
+
+                        <text x="255" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#257d68">Linear layer</text>
+                        <rect x="163" y="59" width="184" height="186" rx="10" fill="#f0f9f5" stroke="#d9eae4"/>
+                        <path d="M146 77H177 M146 98H177 M146 133H177 M146 171H177 M146 192H177 M146 230H177"
+                              fill="none" stroke="#a1adba" stroke-width="1.2"/>
+                        <path d="M177 77L331 102 M177 77L331 153 M177 77L331 204
+                                 M177 98L331 102 M177 98L331 153 M177 98L331 204
+                                 M177 133L331 102 M177 133L331 153 M177 133L331 204
+                                 M177 171L331 102 M177 171L331 153 M177 171L331 204
+                                 M177 192L331 102 M177 192L331 153 M177 192L331 204
+                                 M177 230L331 102 M177 230L331 153 M177 230L331 204"
+                              fill="none" stroke="#81958d" stroke-width="1.2" opacity=".72"/>
+                        <g fill="#eaf2ff" stroke="#3568b7" stroke-width="1.6">
+                          <circle cx="177" cy="77" r="5.5"/>
+                          <circle cx="177" cy="98" r="5.5"/>
+                          <circle cx="177" cy="133" r="5.5"/>
+                        </g>
+                        <g fill="#f1ecfa" stroke="#7950b1" stroke-width="1.6">
+                          <circle cx="177" cy="171" r="5.5"/>
+                          <circle cx="177" cy="192" r="5.5"/>
+                          <circle cx="177" cy="230" r="5.5"/>
+                        </g>
+                        <g fill="#d4eee4" stroke="#257d68" stroke-width="1.8">
+                          <circle cx="331" cy="102" r="7"/>
+                          <circle cx="331" cy="153" r="7"/>
+                          <circle cx="331" cy="204" r="7"/>
+                        </g>
+
+                        <text x="410" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#344255">Action aₜ</text>
+                        <g fill="none" stroke="#5f738f" stroke-width="1.6" marker-end="url(#architecture-controller-arrow)">
+                          <path d="M338 102H373"/>
+                          <path d="M338 153H373"/>
+                          <path d="M338 204H373"/>
+                        </g>
+                        <g font-size="14" fill="#425b51">
+                          <text x="380" y="107">Steer</text>
+                          <text x="380" y="158">Accelerate</text>
+                          <text x="380" y="209">Brake</text>
+                        </g>
+
+                        <line x1="24" y1="264" x2="464" y2="264" stroke="#dceee8" stroke-width="1"/>
+                        <text x="18" y="298" font-size="12" font-weight="700" fill="#738194">TRAINING</text>
+                        <rect x="96" y="278" width="172" height="32" rx="10" fill="#fff" stroke="#d9eae4"/>
+                        <text x="182" y="298" text-anchor="middle" font-size="12" fill="#627185">Cumulative reward = fitness</text>
+                        <g fill="none" stroke="#7da99a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#architecture-controller-arrow)">
+                          <path d="M331 278V246"/>
+                          <path d="M268 294H290"/>
+                        </g>
+                        <rect x="290" y="278" width="82" height="32" rx="10" fill="#fff" stroke="#d9eae4"/>
+                        <text x="331" y="298" text-anchor="middle" font-size="12" fill="#627185">CMA-ES</text>
+                    </svg>
+                </div>
+            </details>
         </div>
 
     <hr style="border: none; border-bottom: 1px solid var(--border);">
