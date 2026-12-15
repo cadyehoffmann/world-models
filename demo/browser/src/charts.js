@@ -256,6 +256,44 @@ initControllerChart().catch(error => {
     console.error("Controller chart initialization failed:", error);
 });
 
+async function initDreamControllerChart() {
+    const history = await loadJSON(
+        "controller_dream/history.json"
+    );
+
+    createLineChart(
+        "dream-controller-training-chart",
+        history.map(row => row.generation),
+        [
+            lineSeries(
+                "Population mean reward",
+                history.map(row => row.mean_dream_reward),
+                "#4995a3"
+            ),
+            lineSeries(
+                "Generation best",
+                history.map(row => row.generation_best_dream),
+                "#8ed8df"
+            ),
+            lineSeries(
+                "Best observed reward",
+                history.map(row => row.best_dream_reward),
+                "#b5dadd",
+                true
+            ),
+        ],
+        "Generation",
+        "Estimated cumulative reward"
+    );
+}
+
+initDreamControllerChart().catch(error => {
+    console.error(
+        "Dream controller chart initialization failed:",
+        error
+    );
+});
+
 function initDatasetChart() {
     const canvas = document.getElementById("dataset-chart");
 
@@ -612,10 +650,15 @@ initTemperatureChart().catch(error => {
 });
 
 async function initControllerEvaluation() {
-    const data = await loadJSON("controller/evaluation.json");
+    const [reality, dream] = await Promise.all([
+        loadJSON("controller/evaluation.json"),
+        loadJSON("controller_dream/evaluation.json")
+    ]);
 
-    const best = data.controllers.best;
-    const latest = data.controllers.latest;
+    const realityBest = reality.controllers.best;
+    const realityLatest = reality.controllers.latest;
+    const dreamBest = dream.controllers.best;
+    const dreamLatest = dream.controllers.latest;
 
     const canvas = document.getElementById(
         "controller-evaluation-chart"
@@ -643,15 +686,27 @@ async function initControllerEvaluation() {
 
             datasets: [
                 {
-                    label: "Best training candidate",
-                    data: histogram(best.rewards),
-                    backgroundColor: colors.baseline,
+                    label: "Reality — Best Candidate",
+                    data: histogram(realityBest.rewards),
+                    backgroundColor: "#71717a",
                     borderRadius: 3,
                 },
                 {
-                    label: "Final CMA-ES mean",
-                    data: histogram(latest.rewards),
-                    backgroundColor: colors.controller,
+                    label: "Reality — Final Mean",
+                    data: histogram(realityLatest.rewards),
+                    backgroundColor: "#c4c4cc",
+                    borderRadius: 3,
+                },
+                {
+                    label: "Dream — Best Candidate",
+                    data: histogram(dreamBest.rewards),
+                    backgroundColor: "#4995a3",
+                    borderRadius: 3,
+                },
+                {
+                    label: "Dream — Final Mean",
+                    data: histogram(dreamLatest.rewards),
+                    backgroundColor: "#8ed8df",
                     borderRadius: 3,
                 },
             ],

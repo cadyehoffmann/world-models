@@ -400,11 +400,11 @@
 
         #temperature {
             width: min(420px, 100%);
-            accent-color: var(--dream);
+            accent-color: #ff69b4;
         }
 
         #temperature-value {
-            color: var(--dream);
+            color: #ff69b4;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
         }
@@ -523,6 +523,15 @@
                     <option value="auto-dream">Autopilot (Dream)</option>
                 </select>
             </div>
+
+            <div class="control-field">
+                <label for="controller">Controller</label>
+                <select id="controller" disabled>
+                    <option value="reality" selected>Reality-trained</option>
+                    <option value="dream">Dream-trained</option>
+                </select>
+            </div>
+
             <div class="control-field">
                 <label for="sync-interval">Sync Interval</label>
                 <select id="sync-interval" disabled>

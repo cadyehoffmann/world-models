@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" role="img" aria-labelledby="title desc">
+<title id="title">Controller Training: Reality vs. Dream</title><desc id="desc">CMA-ES optimizes controllers using actual simulator rewards or learned rewards from latent rollouts.</desc>
+<defs>
+<marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#71717a"/></marker>
+<marker id="d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#287d8e"/></marker>
+<style>text{font-family:system-ui,-apple-system,sans-serif;fill:#263548;text-anchor:middle}.heading{font-size:22px;font-weight:600}.label{font-size:14px;font-weight:500}.small{font-size:11px;fill:#627185}.r{fill:#ededf0;stroke:#71717a;stroke-width:1.3;rx:6}.d{fill:#e0f1f3;stroke:#287d8e;stroke-width:1.3;rx:6}.ra,.da{fill:none;stroke-width:1.6}.ra{stroke:#71717a;marker-end:url(#r)}.da{stroke:#287d8e;marker-end:url(#d)}.dash{stroke-dasharray:5 4}</style></defs>
+<rect x="8" y="8" width="444" height="604" rx="10" fill="#f7f7f8" stroke="#d4d4d8"/>
+<text x="230" y="39" class="heading" style="fill:#71717a">Reality</text>
+<text x="230" y="59" class="small">Physics-based reward optimization</text>
+<rect x="110" y="75" width="240" height="44" class="r"/>
+<text x="230" y="93" class="label">CMA-ES</text>
+<text x="230" y="109" class="small">Generate candidate parameters</text>
+<path d="M230 119 V137" transform="translate(0 0)" class="ra "/>
+<rect x="110" y="137" width="240" height="48" class="r"/>
+<text x="230" y="156" class="label">Controller (C)</text>
+<text x="230" y="173" class="small">867 parameters · input [zₜ; hₜ]</text>
+<path d="M230 185 V203" transform="translate(0 0)" class="ra "/>
+<rect x="110" y="203" width="240" height="36" class="r"/>
+<text x="230" y="226" class="label">Action aₜ</text>
+<path d="M230 239 V254 H125 V270" transform="translate(0 0)" class="ra "/>
+<path d="M230 254 H335 V270" transform="translate(0 0)" class="ra "/>
+<rect x="40" y="270" width="170" height="48" class="r"/>
+<text x="125" y="289" class="label">Box2D Physics</text>
+<text x="125" y="306" class="small">Environment transition</text>
+<rect x="250" y="270" width="170" height="48" class="r"/>
+<text x="335" y="289" class="label">Frozen MDN-RNN</text>
+<text x="335" y="306" class="small">Update recurrent memory</text>
+<path d="M125 318 V338" transform="translate(0 0)" class="ra "/>
+<rect x="40" y="338" width="170" height="48" class="r"/>
+<text x="125" y="357" class="label">Next observation</text>
+<text x="125" y="374" class="small">Frozen VAE encoder</text>
+<path d="M335 318 V338" transform="translate(0 0)" class="ra "/>
+<rect x="250" y="338" width="170" height="48" class="r"/>
+<text x="335" y="357" class="label">Updated memory</text>
+<text x="335" y="374" class="small">hₜ₊₁, cₜ₊₁</text>
+<path d="M40 362 H25 V161 H110" transform="translate(0 0)" class="ra dash"/>
+<path d="M420 362 H438 V161 H350" transform="translate(0 0)" class="ra dash"/>
+<path d="M125 318 V327 H230 V407" transform="translate(0 0)" class="ra "/>
+<rect x="110" y="407" width="240" height="48" class="r"/>
+<text x="230" y="426" class="label">Actual environment reward</text>
+<text x="230" y="443" class="small">CarRacing reward function</text>
+<path d="M230 455 V473" transform="translate(0 0)" class="ra "/>
+<rect x="110" y="473" width="240" height="48" class="r"/>
+<text x="230" y="492" class="label">Cumulative rollout reward</text>
+<text x="230" y="509" class="small">Mean across rollouts</text>
+<path d="M230 521 V539" transform="translate(0 0)" class="ra "/>
+<rect x="110" y="539" width="240" height="38" class="r"/>
+<text x="230" y="563" class="label">Candidate fitness</text>
+<path d="M110 558 H15 V97 H110" transform="translate(0 0)" class="ra "/>
+<text x="230" y="596" class="small">Only controller parameters are optimized.</text>
+<rect x="468" y="8" width="444" height="604" rx="10" fill="#f3fafb" stroke="#b5dadd"/>
+<text x="690" y="39" class="heading" style="fill:#287d8e">Dream</text>
+<text x="690" y="59" class="small">Learned reward optimization</text>
+<rect x="570" y="75" width="240" height="44" class="d"/>
+<text x="690" y="93" class="label">CMA-ES</text>
+<text x="690" y="109" class="small">Generate candidate parameters</text>
+<path d="M230 119 V137" transform="translate(460 0)" class="da "/>
+<rect x="570" y="137" width="240" height="48" class="d"/>
+<text x="690" y="156" class="label">Controller (C)</text>
+<text x="690" y="173" class="small">867 parameters · input [zₜ; hₜ]</text>
+<path d="M230 185 V203" transform="translate(460 0)" class="da "/>
+<rect x="570" y="203" width="240" height="36" class="d"/>
+<text x="690" y="226" class="label">Action aₜ</text>
+<path d="M230 239 V259" transform="translate(460 0)" class="da "/>
+<rect x="570" y="259" width="240" height="48" class="d"/>
+<text x="690" y="278" class="label">Frozen MDN-RNN (M)</text>
+<text x="690" y="295" class="small">Input: zₜ, aₜ, hₜ, cₜ</text>
+<path d="M230 307 V322 H125 V338" transform="translate(460 0)" class="da "/>
+<path d="M230 322 H335 V338" transform="translate(460 0)" class="da "/>
+<rect x="500" y="338" width="170" height="48" class="d"/>
+<text x="585" y="357" class="label">Predicted latent</text>
+<text x="585" y="374" class="small">Sample zₜ₊₁ from MDN</text>
+<rect x="710" y="338" width="170" height="48" class="d"/>
+<text x="795" y="357" class="label">Updated memory</text>
+<text x="795" y="374" class="small">hₜ₊₁, cₜ₊₁</text>
+<path d="M40 362 H25 V161 H110" transform="translate(460 0)" class="da dash"/>
+<path d="M420 362 H438 V161 H350" transform="translate(460 0)" class="da dash"/>
+<path d="M335 386 V396 H230 V407" transform="translate(460 0)" class="da "/>
+<rect x="570" y="407" width="240" height="48" class="d"/>
+<text x="690" y="426" class="label">Frozen reward model</text>
+<text x="690" y="443" class="small">Input: zₜ, aₜ, hₜ₊₁</text>
+<path d="M350 221 H428 V400 H350 V420" transform="translate(460 0)" class="da dash"/>
+<path d="M230 455 V473" transform="translate(460 0)" class="da "/>
+<rect x="570" y="473" width="240" height="48" class="d"/>
+<text x="690" y="492" class="label">Cumulative rollout reward</text>
+<text x="690" y="509" class="small">Mean across rollouts</text>
+<path d="M230 521 V539" transform="translate(460 0)" class="da "/>
+<rect x="570" y="539" width="240" height="38" class="d"/>
+<text x="690" y="563" class="label">Candidate fitness</text>
+<path d="M110 558 H15 V97 H110" transform="translate(460 0)" class="da "/>
+<text x="690" y="596" class="small">Only controller parameters are optimized.</text>
+</svg>

@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 920 620"
+     role="img"
+     aria-labelledby="title description">
+
+    <title id="title">Controller Data Flow: Reality vs. Dream</title>
+    <desc id="description">
+        Comparison of controller inference in a physics-based
+        environment and an autoregressive learned environment.
+    </desc>
+
+    <defs>
+        <marker id="blue-arrow" markerWidth="8" markerHeight="8"
+                refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#71717a"/>
+        </marker>
+
+        <marker id="purple-arrow" markerWidth="8" markerHeight="8"
+                refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#287d8e"/>
+        </marker>
+
+        <style>
+            text {
+                font-family: system-ui, -apple-system, sans-serif;
+                fill: #263548;
+                text-anchor: middle;
+            }
+
+            .heading { font-size: 22px; font-weight: 600; }
+            .subtitle { font-size: 12px; fill: #627185; }
+            .label { font-size: 14px; font-weight: 500; }
+            .small { font-size: 11px; fill: #627185; }
+
+            .real-box {
+                fill: #ededf0;
+                stroke: #71717a;
+                stroke-width: 1.3;
+                rx: 6;
+            }
+
+            .dream-box {
+                fill: #e0f1f3;
+                stroke: #287d8e;
+                stroke-width: 1.3;
+                rx: 6;
+            }
+
+            .real-arrow {
+                fill: none;
+                stroke: #71717a;
+                stroke-width: 1.6;
+                marker-end: url(#blue-arrow);
+            }
+
+            .dream-arrow {
+                fill: none;
+                stroke: #287d8e;
+                stroke-width: 1.6;
+                marker-end: url(#purple-arrow);
+            }
+
+            .dashed { stroke-dasharray: 5 4; }
+        </style>
+    </defs>
+
+    <!-- Panel backgrounds -->
+    <rect x="8" y="8" width="444" height="604"
+          rx="10" fill="#f7f7f8" stroke="#d4d4d8"/>
+
+    <rect x="468" y="8" width="444" height="604"
+          rx="10" fill="#f3fafb" stroke="#b5dadd"/>
+
+    <!-- Panel headings -->
+    <text x="230" y="39" class="heading"
+          style="fill:#71717a">Reality</text>
+    <text x="230" y="59" class="subtitle">
+        Physics-based state transitions
+    </text>
+
+    <text x="690" y="39" class="heading"
+          style="fill:#287d8e">Dream</text>
+    <text x="690" y="59" class="subtitle">
+        Learned autoregressive state transitions
+    </text>
+
+    <!-- REALITY: current observation -->
+    <rect x="110" y="80" width="240" height="40" class="real-box"/>
+    <text x="230" y="105" class="label">Observation xₜ</text>
+
+    <path d="M230 120 V140" class="real-arrow"/>
+
+    <rect x="110" y="140" width="240" height="40" class="real-box"/>
+    <text x="230" y="165" class="label">VAE Encoder (V)</text>
+
+    <path d="M230 180 V200" class="real-arrow"/>
+
+    <rect x="110" y="200" width="240" height="48" class="real-box"/>
+    <text x="230" y="219" class="label">Current state</text>
+    <text x="230" y="236" class="small">zₜ, hₜ, cₜ</text>
+
+    <path d="M230 248 V268" class="real-arrow"/>
+
+    <rect x="110" y="268" width="240" height="48" class="real-box"/>
+    <text x="230" y="287" class="label">Controller (C)</text>
+    <text x="230" y="304" class="small">Input: [zₜ; hₜ]</text>
+
+    <path d="M230 316 V336" class="real-arrow"/>
+
+    <rect x="110" y="336" width="240" height="40" class="real-box"/>
+    <text x="230" y="361" class="label">Action aₜ</text>
+
+    <!-- Reality branches -->
+    <path d="M230 376 V396 H125 V416" class="real-arrow"/>
+    <path d="M230 396 H335 V416" class="real-arrow"/>
+
+    <!-- Physics branch -->
+    <rect x="40" y="416" width="170" height="54" class="real-box"/>
+    <text x="125" y="438" class="label">Box2D Physics</text>
+    <text x="125" y="456" class="small">Environment transition</text>
+
+    <path d="M125 470 V490" class="real-arrow"/>
+
+    <rect x="40" y="490" width="170" height="44" class="real-box"/>
+    <text x="125" y="517" class="label">Observation xₜ₊₁</text>
+
+    <!-- Memory branch -->
+    <rect x="250" y="416" width="170" height="54" class="real-box"/>
+    <text x="335" y="438" class="label">MDN-RNN (M)</text>
+    <text x="335" y="456" class="small">zₜ, aₜ, hₜ, cₜ</text>
+
+    <path d="M350 214 H430 V443 H420"
+          class="real-arrow dashed"/>
+
+    <path d="M335 470 V490" class="real-arrow"/>
+
+    <rect x="250" y="490" width="170" height="44" class="real-box"/>
+    <text x="335" y="517" class="label">Memory hₜ₊₁, cₜ₊₁</text>
+
+    <!-- Reality feedback -->
+    <path d="M40 512 H22 V100 H110" class="real-arrow"/>
+    <path d="M420 512 H443 V238 H350"
+          class="real-arrow dashed"/>
+
+    <text x="230" y="562" class="small">
+        M's predicted latent is discarded.
+    </text>
+    <text x="230" y="580" class="small">
+        The next latent comes from the new observation.
+    </text>
+
+    <!-- DREAM: current state -->
+    <rect x="570" y="80" width="240" height="40" class="dream-box"/>
+    <text x="690" y="105" class="label">Initial or predicted latent</text>
+
+    <path d="M690 120 V140" class="dream-arrow"/>
+
+    <rect x="570" y="140" width="240" height="48" class="dream-box"/>
+    <text x="690" y="159" class="label">Current state</text>
+    <text x="690" y="176" class="small">zₜ, hₜ, cₜ</text>
+
+    <path d="M690 188 V208" class="dream-arrow"/>
+
+    <rect x="570" y="208" width="240" height="48" class="dream-box"/>
+    <text x="690" y="227" class="label">Controller (C)</text>
+    <text x="690" y="244" class="small">Input: [zₜ; hₜ]</text>
+
+    <path d="M690 256 V276" class="dream-arrow"/>
+
+    <rect x="570" y="276" width="240" height="40" class="dream-box"/>
+    <text x="690" y="301" class="label">Action aₜ</text>
+
+    <path d="M690 316 V336" class="dream-arrow"/>
+
+    <rect x="570" y="336" width="240" height="48" class="dream-box"/>
+    <text x="690" y="355" class="label">MDN-RNN (M)</text>
+    <text x="690" y="372" class="small">zₜ, aₜ, hₜ, cₜ</text>
+
+    <path d="M810 154 H885 V360 H810"
+          class="dream-arrow dashed"/>
+
+    <!-- Dream prediction branches -->
+    <path d="M690 384 V398 H585 V416" class="dream-arrow"/>
+    <path d="M690 398 H795 V416" class="dream-arrow"/>
+
+    <rect x="500" y="416" width="170" height="44" class="dream-box"/>
+    <text x="585" y="434" class="label">Predicted latent</text>
+    <text x="585" y="451" class="small">zₜ₊₁ from MDN</text>
+
+    <rect x="710" y="416" width="170" height="44" class="dream-box"/>
+    <text x="795" y="434" class="label">Updated memory</text>
+    <text x="795" y="451" class="small">hₜ₊₁, cₜ₊₁</text>
+
+    <!-- Autoregressive feedback -->
+    <path d="M500 438 H482 V100 H570" class="dream-arrow"/>
+    <path d="M880 438 H900 V178 H810"
+          class="dream-arrow dashed"/>
+
+    <!-- Visualization branch -->
+    <path d="M585 460 V480" class="dream-arrow dashed"/>
+
+    <rect x="500" y="480" width="170" height="40"
+          class="dream-box" stroke-dasharray="5 4"/>
+    <text x="585" y="505" class="label">VAE Decoder (V)</text>
+
+    <path d="M585 520 V540" class="dream-arrow dashed"/>
+
+    <rect x="500" y="540" width="170" height="40"
+          class="dream-box" stroke-dasharray="5 4"/>
+    <text x="585" y="565" class="label">Generated image</text>
+
+    <text x="795" y="552" class="small">Visualization only.</text>
+    <text x="795" y="570" class="small">Not a controller input.</text>
+
+</svg>

@@ -1,0 +1,112 @@
+[
+  {
+    "epoch": 1,
+    "train": {
+      "progress_mse": 1.2625220400549206,
+      "crash_bce": 0.04708503424621159,
+      "frames": 9796219,
+      "crashes": 10,
+      "predicted_crashes": 359895.07222652435,
+      "loss": 1.3096070743011323
+    },
+    "val": {
+      "progress_mse": 1.310326396484375,
+      "crash_bce": 0.00023464410066604614,
+      "frames": 200000,
+      "crashes": 0,
+      "predicted_crashes": 46.916924238204956,
+      "loss": 1.310561040585041,
+      "episode_return_mae": 38.77238068819046,
+      "episode_return_pearson": 0.9763074767513575
+    },
+    "seconds": 18.758284499985166
+  },
+  {
+    "epoch": 2,
+    "train": {
+      "progress_mse": 1.1136000132965977,
+      "crash_bce": 0.0001770345672202587,
+      "frames": 9796219,
+      "crashes": 10,
+      "predicted_crashes": 1641.9647960662842,
+      "loss": 1.113777047863818
+    },
+    "val": {
+      "progress_mse": 1.22087498046875,
+      "crash_bce": 0.00012696183443069458,
+      "frames": 200000,
+      "crashes": 0,
+      "predicted_crashes": 25.3893221616745,
+      "loss": 1.2210019423031806,
+      "episode_return_mae": 42.01029781103134,
+      "episode_return_pearson": 0.9720618014679951
+    },
+    "seconds": 17.317708625021623
+  },
+  {
+    "epoch": 3,
+    "train": {
+      "progress_mse": 1.0686703471967767,
+      "crash_bce": 0.0001227177634216389,
+      "frames": 9796219,
+      "crashes": 10,
+      "predicted_crashes": 1107.747179210186,
+      "loss": 1.0687930649601982
+    },
+    "val": {
+      "progress_mse": 1.1838617578125,
+      "crash_bce": 0.00010387577056884765,
+      "frames": 200000,
+      "crashes": 0,
+      "predicted_crashes": 20.77327835559845,
+      "loss": 1.1839656335830688,
+      "episode_return_mae": 59.041264657974246,
+      "episode_return_pearson": 0.9792659117831255
+    },
+    "seconds": 17.488631209009327
+  },
+  {
+    "epoch": 4,
+    "train": {
+      "progress_mse": 1.045285277096732,
+      "crash_bce": 9.786761372785714e-05,
+      "frames": 9796219,
+      "crashes": 10,
+      "predicted_crashes": 860.534668803215,
+      "loss": 1.0453831447104598
+    },
+    "val": {
+      "progress_mse": 1.1596958056640625,
+      "crash_bce": 8.101753950119018e-05,
+      "frames": 200000,
+      "crashes": 0,
+      "predicted_crashes": 16.202691912651062,
+      "loss": 1.1597768232035637,
+      "episode_return_mae": 34.353662791252134,
+      "episode_return_pearson": 0.9781778341046358
+    },
+    "seconds": 17.21010887500597
+  },
+  {
+    "epoch": 5,
+    "train": {
+      "progress_mse": 1.0288185174210311,
+      "crash_bce": 7.27746131978842e-05,
+      "frames": 9796219,
+      "crashes": 10,
+      "predicted_crashes": 612.2977794408798,
+      "loss": 1.028891292034229
+    },
+    "val": {
+      "progress_mse": 1.141581591796875,
+      "crash_bce": 6.138442516326905e-05,
+      "frames": 200000,
+      "crashes": 0,
+      "predicted_crashes": 12.276053369045258,
+      "loss": 1.1416429762220384,
+      "episode_return_mae": 36.6239230298996,
+      "episode_return_pearson": 0.9788283805845244
+    },
+    "seconds": 17.03617887501605
+  }
+]
