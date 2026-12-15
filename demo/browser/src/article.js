@@ -5,6 +5,7 @@ import { initTemperatureVisualization } from "./temperature.js";
 import { initTemperatureVideos } from "./temperature-videos.js";
 import "./navigation.js";
 import "./architecture.js";
+import "./controller-flow.js";
 
 renderMathInElement(document.querySelector("main"), {
     delimiters: [

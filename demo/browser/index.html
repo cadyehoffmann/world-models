@@ -56,7 +56,24 @@
 
     <section id="abstract" class="article-abstract">
         <h2>Abstract</h2>
-        <!-- Abstract to be added -->
+
+        <p>
+            We reproduce the World Models framework in the CarRacing
+            environment and systematically evaluate the predictive
+            capabilities of the learned world model. Our experiments
+            demonstrate that expanding the training distribution
+            improves short-term prediction accuracy. We find similar
+            improvements with deterministic prediction strategies
+            and lower sampling temperatures. However, long-term
+            prediction remains challenging across all autoregressive
+            strategies. Our reality-trained and dream-trained
+            controllers achieve mean rewards of 787.27 and 687.83,
+            respectively, demonstrating dream-to-reality policy
+            transfer. We additionally provide an interactive
+            browser-based simulation for exploring the learned
+            world model, comparing trained controllers, and
+            visualizing our experimental results.
+        </p>
     </section>
 
    <nav class="section-nav" aria-label="Article sections">
@@ -70,6 +87,7 @@
             <div class="nav-menu">
                 <a href="#simulation">Reality vs. Dream World</a>
                 <a href="#simulation-explanations">Understanding the Simulation</a>
+                <a href="#controller-flow">Inference and Training Diagrams</a>
                 <a href="#things-to-try">Things to Try</a>
             </div>
         </div>
@@ -101,6 +119,9 @@
                 <a href="#vision-training" class="nav-subitem">Vision Model Training</a>
                 <a href="#memory-training" class="nav-subitem">Memory Model Training</a>
                 <a href="#controller-training" class="nav-subitem">Controller Optimization</a>
+                <a href="#reality-training" class="nav-subitem">Reality-Based Optimization</a>
+                <a href="#dream-training" class="nav-subitem">Dream-Based Optimization</a>
+                <a href="#reward-model" class="nav-subitem">Learned Reward Model</a>
             </div>
         </div>
 
@@ -130,9 +151,9 @@
     </nav>
 
     <main>
-        
 
-       
+
+
     <section id="introduction" class="article-section">
         <h2>Introduction</h2>
          <!-- Intro to be added -->
@@ -143,7 +164,7 @@
             in an environment, but also how to imagine it?
         </p>
 
-        
+
 
         <h3>Our Project</h3>
 
@@ -162,6 +183,9 @@
             of learning an interactive environment, particularly
             the relationship between training data diversity,
             prediction accuracy, and long-horizon stability.
+            We additionally investigate whether a controller
+            optimized entirely within the learned world model
+            can transfer to the physical environment.
         </p>
 
         <p>Our contributions include:</p>
@@ -198,11 +222,21 @@
             </li>
 
             <li>
+                <strong>Dream-to-reality policy transfer.</strong>
+                A learned reward model that enables controller
+                optimization entirely within the world model,
+                together with a comparative evaluation of
+                reality-trained and dream-trained controllers
+                on 100 previously unseen racetracks.
+            </li>
+
+            <li>
                 <strong>Interactive browser inference.</strong>
-                A side-by-side comparison of physical and generated
-                environments using our trained models, with
-                manual driving and autonomous control running
-                directly in the browser.
+                    A side-by-side comparison of physical and generated
+                    environments using our trained models, with manual
+                    driving and autonomous control using either the
+                    reality-trained or dream-trained controller directly
+                    in the browser.
             </li>
         </ul>
 
@@ -210,7 +244,8 @@
             Our objective is not simply to reproduce the original
             benchmark results, but to investigate how learned
             representations behave when they are used to generate
-            an interactive world.
+            an interactive world and whether that world can
+            support effective policy learning.
         </p>
     </section>
 
@@ -230,9 +265,11 @@
             </p>
 
             <p>
-                You can drive manually or allow our trained controller
-                to drive autonomously using observations from either
-                the physical environment or the dream world.
+                You can drive manually or select one of two trained
+                controllers: one optimized in the physical environment
+                and another optimized entirely within the learned dream
+                world. Both controllers can operate using observations
+                from either environment.
             </p>
 
             <div class="wide simulation-container">
@@ -252,7 +289,7 @@
                     allow="fullscreen">
                 </iframe>
             </div>
-            
+
             <h3 id="simulation-explanations">Understanding the Simulation</h3>
 
             <p>
@@ -285,29 +322,139 @@
 
                 <details>
                     <summary>Driving Policies</summary>
+
                     <p>
                         <strong>Manual:</strong> You control the driving
-                        actions using your keyboard. This allows you to
-                        explore how both environments respond to your inputs.
+                        actions using your keyboard. Neither trained
+                        controller is used.
                     </p>
+
                     <p>
-                        <strong>Autopilot (Reality):</strong> The controller
-                        selects actions using the latent representation and
-                        recurrent memory derived from the physical environment.
+                        <strong>Autopilot (Reality):</strong> The selected
+                        controller determines actions using the latent
+                        representation and recurrent memory derived from
+                        the physical environment.
                     </p>
+
                     <p>
-                        <strong>Autopilot (Dream):</strong> The controller
-                        selects actions using the dream's predicted latent
-                        state and recurrent memory.
+                        <strong>Autopilot (Dream):</strong> The selected
+                        controller determines actions using the dream's
+                        predicted latent state and recurrent memory.
                     </p>
+
                     <p>
-                        Because our controller was trained in the physical
-                        environment, Dream autopilot provides an experimental
-                        test of whether its learned driving policy transfers
-                        to a generated environment.
+                        Two independently optimized controllers are available:
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Reality-trained:</strong> Optimized
+                            using rewards obtained directly from the
+                            physics simulator.
+                        </li>
+                        <li>
+                            <strong>Dream-trained:</strong> Optimized
+                            entirely within the learned environment using
+                            rewards estimated by a separate neural network.
+                        </li>
+                    </ul>
+
+                    <p>
+                        The training environment and the environment used
+                        for inference are independent. Either controller
+                        can drive in Reality or Dream without retraining.
+                        In Comparison mode, both environments receive
+                        identical actions from the selected driving policy.
+                    </p>
+
+                    <p>
+                        <a href="#controller-training">
+                            Explore controller optimization →
+                        </a>
                     </p>
                 </details>
+                <details id="controller-flow">
+                    <summary>Reality vs. Dream: Inference and Training</summary>
 
+                    <p>
+                        Although both environments use the same controller
+                        architecture, they differ in how the next latent
+                        state is obtained.
+                    </p>
+
+                    <div class="controller-view-toggle">
+                        <button type="button"
+                                data-controller-view="inference"
+                                aria-pressed="true">
+                            Inference
+                        </button>
+                        <button type="button"
+                                data-controller-view="training"
+                                aria-pressed="false">
+                            Training
+                        </button>
+                    </div>
+
+                    <figure class="controller-flow-figure"
+                            id="controller-inference-view">
+                        <img
+                            src="./controller-data-flow.svg"
+                            alt="Comparison of controller inference in Reality and Dream."
+                            loading="lazy"
+                        >
+                        <figcaption>
+                            In Reality, the memory model updates the recurrent
+                            state, while the next latent representation is
+                            obtained by encoding the new physical observation.
+                            In Dream, the memory model generates both the
+                            next latent state and recurrent memory. The decoder
+                            is used for visualization only.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="controller-flow-figure"
+                            id="controller-training-view" hidden>
+                        <img
+                            src="./controller-training-flow.svg"
+                            alt="Comparison of controller optimization in Reality and Dream."
+                            loading="lazy"
+                        >
+                        <figcaption>
+                            Both controllers are optimized using CMA-ES.
+                            Reality-based optimization uses rewards from the
+                            physical simulator, while dream-based optimization
+                            uses a learned reward model and autoregressive
+                            latent predictions. The world model and reward
+                            model remain frozen during controller optimization.
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                        Either the reality-trained or dream-trained controller
+                        can operate within these inference pipelines. The
+                        difference between the two controllers lies in how
+                        their parameters were optimized, not in their
+                        inference architecture.
+                    </p>
+
+                    <p>
+                        <a href="#reality-training">
+                            Explore reality-based optimization →
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="#dream-training">
+                            Explore dream-based optimization →
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="#reward-model">
+                            Explore the learned reward model →
+                        </a>
+                    </p>
+                </details>
                 <details>
                     <summary>Vision Model (V)</summary>
                     <p>
@@ -367,8 +514,20 @@
                     \]
 
                     <p>
-                        Its 867 parameters were optimized using CMA-ES
-                        to maximize cumulative driving reward.
+                        Each controller contains 867 parameters optimized
+                        using CMA-ES to maximize cumulative driving reward.
+                        Both controllers share the same architecture but
+                        contain different learned parameters resulting
+                        from their respective training environments.
+                    </p>
+
+                    <p>
+                        During dream-based optimization, the memory model
+                        predicts future latent states, while a separate
+                        reward model estimates track progress and crash
+                        probability. These predictions provide the fitness
+                        signal used to optimize the controller without
+                        interacting with the physics simulator.
                     </p>
                     <p>
                         <a href="#training">Explore controller training →</a>
@@ -445,7 +604,7 @@
                     <summary>1. Explore Short-Term Prediction</summary>
                     <p>
                         <strong>Setup:</strong> Comparison · Autopilot
-                        (Reality) · Sync Interval: 1 frame.
+                        (Reality) · Controller: Reality-trained · Sync Interval: 1 frame.
                     </p>
                     <p>
                         <strong>Observe:</strong> Compare the road geometry,
@@ -463,7 +622,10 @@
                     <summary>2. Investigate Prediction Error Accumulation</summary>
                     <p>
                         <strong>Setup:</strong> Comparison · Autopilot
-                        (Reality). Gradually increase the synchronization
+                        (Reality) · Controller: Reality-trained.
+                    </p>
+                    <p>
+                        <strong>Try:</strong>  Gradually increase the synchronization
                         interval from 1 to 500 frames, then select Never.
                     </p>
                     <p>
@@ -502,14 +664,17 @@
                 <details>
                     <summary>4. Evaluate the Trained Controller</summary>
                     <p>
-                        <strong>Setup:</strong> Reality · Autopilot (Reality).
+                        <strong>Setup:</strong> Reality · Autopilot (Reality) · Controller: Reality-trained.
+                    </p>
+                    <p>
+                        <strong>Try:</strong> Generate new tracks and compare its driving performance.
                     </p>
                     <p>
                         <strong>Observe:</strong> Watch how the controller
                         navigates turns, regulates speed, and responds to
-                        changes in road geometry. Generate new tracks
-                        and compare its driving performance.
+                        changes in road geometry.
                     </p>
+
                     <p>
                         <strong>Takeaway:</strong> A controller with only
                         867 parameters can exhibit complex driving behavior
@@ -521,8 +686,10 @@
                 <details>
                     <summary>5. Can the Controller Navigate a Dream?</summary>
                     <p>
-                        <strong>Setup:</strong> Dream · Autopilot (Dream).
-                        Try a sampling temperature of 0.8.
+                        <strong>Setup:</strong> Dream · Autopilot (Dream) · Controller: Reality-trained.
+                    </p>
+                    <p>
+                        <strong>Try:</strong> Set the sampling temperature to 0.8.
                     </p>
                     <p>
                         <strong>Observe:</strong> Can the controller remain
@@ -542,8 +709,10 @@
                     <summary>6. Explore Sampling Temperature</summary>
                     <p>
                         <strong>Setup:</strong> Comparison · Autopilot
-                        (Reality) · Sync Interval: Never.
-                        Experiment with temperatures of 0, 0.5, 0.8,
+                        (Reality) · Controller: Reality-trained · Sync Interval: Never.
+                    </p>
+                    <p>
+                        <strong>Try:</strong> Experiment with temperatures of 0, 0.5, 0.8,
                         1.0, and 2.0.
                     </p>
                     <p>
@@ -558,14 +727,121 @@
                         randomness guarantees a better world model.
                     </p>
                 </details>
+                <details>
+                    <summary>7. From Dream to Reality</summary>
+
+                    <p>
+                        <strong>Setup:</strong> Reality · Autopilot
+                        (Reality) · Controller: Dream-trained.
+                    </p>
+
+                    <p>
+                        <strong>Observe:</strong> Watch a controller
+                        optimized entirely within the learned environment
+                        navigate a physical track. Restart on the same
+                        track using the reality-trained controller and
+                        compare their driving behavior and cumulative
+                        rewards.
+                    </p>
+
+                    <p>
+                        <strong>Takeaway:</strong> A driving policy can
+                        acquire useful behavior through interaction with
+                        a learned environment and transfer that behavior
+                        to the physical simulator.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>8. Compare Controllers in the Dream</summary>
+
+                    <p>
+                        <strong>Setup:</strong> Dream · Autopilot
+                        (Dream) · Sampling Temperature: 1.0.
+                    </p>
+                    <p>
+                        <strong>Try:</strong> Alternate between the reality-trained and
+                        dream-trained controllers.
+                    </p>
+
+                    <p>
+                        <strong>Observe:</strong> Compare how the two
+                        controllers navigate generated road geometry.
+                        Repeat across multiple tracks and sampling
+                        temperatures.
+                    </p>
+
+                    <p>
+                        <strong>Takeaway:</strong> Optimizing a controller
+                        within a learned environment may produce behavior
+                        that differs from a policy optimized using
+                        physical dynamics. Successful navigation within
+                        the dream does not necessarily imply successful
+                        transfer to reality.
+                    </p>
+                </details>
 
             </div>
-            
+
         </section>
     <section id="related-work" class="article-section">
         <h2>Related Work</h2>
 
-        <!-- Related work to be added -->
+        <p>
+            Model-based reinforcement learning (RL) aims to improve
+            decision-making by learning a representation of an
+            environment's dynamics. An early example is PILCO
+            <a href="#ref-7">[7]</a>, which uses Gaussian processes
+            to model system dynamics and optimize control policies.
+            Although effective for low-dimensional control problems,
+            Gaussian-process approaches become difficult to scale
+            to high-dimensional visual observations.
+        </p>
+
+        <p>
+            Learning dynamics directly from pixels presents an
+            additional challenge. Earlier approaches investigated
+            predicting observations from visual inputs
+            <a href="#ref-8">[8]</a>, while subsequent work
+            learned compressed visual representations through
+            autoencoders and modeled dynamics in the resulting
+            latent space <a href="#ref-9">[9]</a>,
+            <a href="#ref-10">[10]</a>.
+            This motivates our use of a variational autoencoder
+            to represent CarRacing observations with compact
+            latent vectors rather than full-resolution images.
+        </p>
+
+        <p>
+            Recurrent models provide a mechanism for representing
+            temporal dependencies across sequences of observations
+            and actions. Early work by Schmidhuber
+            <a href="#ref-11">[11]</a> explored recurrent neural
+            networks for learning environmental dynamics and
+            supporting control. Later work investigated recurrent
+            environment simulators <a href="#ref-12">[12]</a>.
+            The World Models architecture
+            <a href="#ref-1">[1]</a> builds on these ideas by
+            combining a visual encoder, a recurrent dynamics model,
+            and a compact controller that can be optimized
+            independently of the world model.
+        </p>
+
+        <p>
+            More recent research investigates replacing recurrent
+            dynamics models with Transformers. TransDreamer
+            <a href="#ref-13">[13]</a> introduces a Transformer-based
+            world model for reinforcement learning, while IRIS
+            <a href="#ref-14">[14]</a> combines a discrete autoencoder
+            with an autoregressive Transformer to train agents
+            within imagined environments. TWM
+            <a href="#ref-15">[15]</a> uses Transformer-based sequence
+            modeling to generate experience for policy learning.
+            These methods extend the same general principle
+            explored in our project: learning compact representations
+            of environmental dynamics and using them to support
+            decision-making.
+        </p>
     </section>
     <section id="methods" class="article-section">
         <h2>Methods</h2>
@@ -1000,12 +1276,12 @@
                     <span>Latent dimensions</span>
                 </div>
 
-                <div class="stat"> 
+                <div class="stat">
                     <strong>867</strong>
                     <span>Controller parameters</span>
                 </div>
             </div>
-            
+
             <h4>Reconstructing World Models</h4>
 
             <p>
@@ -1171,8 +1447,8 @@
 
             <p>
                 Our smooth driving policy uses the track coordinates,
-                vehicle position, heading (i.e. the direction the car 
-                is facing, which may differ from its direction of motion), 
+                vehicle position, heading (i.e. the direction the car
+                is facing, which may differ from its direction of motion),
                 and velocity provided by the environment. It selects a target point
                 ahead of the car and adjusts steering, throttle, and braking
                 based on the vehicle's orientation relative to that target
@@ -1195,7 +1471,7 @@
             </p>
 
             <div class="table-scroll">
-                <table>
+                <table class="driving-policy-table">
                     <thead>
                         <tr>
                             <th>Driving Policy</th>
@@ -1271,13 +1547,13 @@
                 because some episodes terminated before reaching
                 the 1,000-step limit.
             </p>
-          
+
 
             <p>
-                The <strong>vision</strong> model learns from individual 
-                recorded frames, while the <strong>memory</strong> model 
-                learns from ordered sequences of latent representations 
-                and corresponding actions.  The <strong>controller</strong> 
+                The <strong>vision</strong> model learns from individual
+                recorded frames, while the <strong>memory</strong> model
+                learns from ordered sequences of latent representations
+                and corresponding actions.  The <strong>controller</strong>
                 is optimized separately through additional driving episodes.
             </p>
 
@@ -1325,7 +1601,7 @@
                 Once trained, the vision model was frozen and reused
                 throughout memory training and controller optimization.
             </p>
-    
+
 
             <figure class="chart-card">
                 <div class="chart-heading">
@@ -1349,7 +1625,7 @@
                 from 13.72 to 9.49, a 30.9% reduction, while the KL penalty
                 remained near its prescribed minimum of 16. Training and
                 validation losses closely aligned in later epochs, with
-                no evident overfitting. For the vision model, we retained 
+                no evident overfitting. For the vision model, we retained
                 the VAE weights from epoch 10, when the total validation loss was lowest.
             </p>
 
@@ -1459,8 +1735,23 @@
                 Throughout controller optimization, the trained vision
                 model and expanded memory model remain frozen, restricting
                 optimization to the controller's 867 parameters.
-                Candidate controllers are evaluated based on their driving 
-                performance in the actual CarRacing environment.
+                We investigate two approaches to controller optimization:
+                reality-based optimization, in which candidate controllers
+                are evaluated in the actual CarRacing environment, and
+                dream-based optimization, in which candidate fitness
+                is evaluated entirely within the learned latent environment.
+            </p>
+
+            <p>
+                Both approaches use the same controller architecture
+                and optimization algorithm, but differ in how environment
+                transitions and rewards are obtained.
+            </p>
+
+            <p>
+                Both approaches use the same controller architecture
+                and optimization algorithm, but differ in how environment
+                transitions and rewards are obtained.
             </p>
 
             <h5>Optimization Procedure</h5>
@@ -1471,8 +1762,10 @@
                     of the controller's 867 parameters.
                 </li>
                 <li>
-                    <strong>Population:</strong> a collection of 32
-                    candidate controllers evaluated together.
+                    <strong>Population:</strong> a collection of
+                    candidate controllers evaluated together
+                    (32 for reality-based optimization and
+                    64 for dream-based optimization).
                 </li>
                 <li>
                     <strong>Rollout:</strong> one driving episode in
@@ -1486,8 +1779,9 @@
             </ul>
 
             <p>
-                At each generation, CMA-ES samples 32 candidate parameter
-                vectors from a multivariate Gaussian distribution:
+                At each generation, CMA-ES samples candidate parameter
+                vectors (32 in Reality and 64 in Dream)
+                from a multivariate Gaussian distribution:
             </p>
 
             \[
@@ -1496,28 +1790,27 @@
             \]
 
             <p>
-                Here, \(m\) is the mean parameter vector,
-                \(\sigma\) controls the overall sampling scale,
-                and \(\Sigma\) describes the covariance structure
-                of the search distribution.
+                Here, \(K\) denotes the number of rollouts per candidate
+                (\(K=4\) in Reality and \(K=16\) in Dream),
+                \(T_j\) denotes the length of rollout \(j\), and
+                \(r_t^{(i,j)}\) represents the reward at time step \(t\)
+                for candidate \(i\) during rollout \(j\).
+                In Reality, rewards are obtained directly from the
+                physical simulator. In Dream, the cumulative reward
+                is estimated using the learned reward model and
+                survival probabilities.
             </p>
 
-            <p>
-                Each candidate is evaluated on four racetracks.
-                All candidates within a generation drive on the same
-                four tracks to ensure a fair comparison, while new
-                track seeds are sampled for each subsequent generation.
-            </p>
-
-            <p>
-                A candidate's fitness is defined as its average
-                cumulative reward across the four rollouts:
+           <p>
+                Each candidate is evaluated across multiple driving
+                rollouts. Its fitness is defined as the average
+                cumulative reward across \(K\) rollouts:
             </p>
 
             \[
             F(\theta_i) =
-            \frac{1}{4}
-            \sum_{j=1}^{4}
+            \frac{1}{K}
+            \sum_{j=1}^{K}
             \sum_{t=0}^{T_j-1} r_t^{(i,j)}
             \]
 
@@ -1528,6 +1821,24 @@
                 parameters in subsequent generations.
             </p>
 
+            <h5 id="reality-training">Reality-Based Optimization</h5>
+
+            <p>
+                In reality-based optimization, candidate controllers
+                interact directly with the CarRacing environment.
+                The physical simulator determines environment transitions
+                and provides the actual reward at each time step.
+                The frozen vision and memory models provide the latent
+                representation and recurrent memory used by the controller.
+            </p>
+
+            <p>
+                We use a population of 32 candidates and evaluate each
+                candidate on four racetracks per generation (\(K=4\)).
+                All candidates within a generation drive on the same
+                four tracks to ensure a fair comparison, while new
+                track seeds are sampled for each subsequent generation.
+            </p>
             <p>
                 We performed 100 generations of optimization,
                 resulting in 3,200 candidate evaluations and a
@@ -1541,7 +1852,7 @@
 
             <figure class="chart-card">
                 <div class="chart-heading">
-                    <h4>CMA-ES Optimization History</h4>
+                    <h4>Reality-Based CMA-ES Optimization History</h4>
                     <span>
                         100 generations · 32 candidates per generation
                         · 4 rollouts per candidate
@@ -1573,6 +1884,267 @@
                 as it outperformed the best individual candidate
                 across 100 unseen racetracks. We explore these results
                 further in the
+                <a href="#controller-performance">Controller Performance</a>
+                section.
+            </p>
+            <h5 id="dream-training">Dream-Based Optimization</h5>
+
+            <p>
+                Unlike reality-based optimization, dream-based
+                optimization does not require candidate controllers
+                to interact with the physical simulator. Instead,
+                the frozen memory model generates autoregressive
+                latent trajectories in response to the controller's
+                actions.
+            </p>
+
+            <p>
+                However, our MDN-RNN predicts latent state transitions
+                rather than environment rewards. To enable controller
+                optimization entirely within the learned environment,
+                we introduce a separate neural network that estimates
+                the reward associated with each transition.
+            </p>
+            <h6 id="reward-model">Learned Reward Model</h6>
+
+            <p>
+                The CarRacing reward function combines positive rewards
+                for visiting previously unvisited track tiles, a penalty
+                of 0.1 at each time step, and a penalty of 100 for
+                leaving the playfield.
+            </p>
+
+            <p>
+                Rather than directly predicting a single scalar reward,
+                we decompose reward prediction into two components:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Progress:</strong> the positive reward
+                    associated with visiting new track tiles.
+                </li>
+                <li>
+                    <strong>Crash probability:</strong> the probability
+                    of leaving the playfield and terminating the episode.
+                </li>
+            </ul>
+
+            <p>
+                The reward model receives the current latent state,
+                the controller's action, and the updated hidden state
+                of the MDN-RNN:
+            </p>
+
+            \[
+            u_t = [z_t; a_t; h_{t+1}]
+            \]
+
+            <p>
+                The resulting input vector has dimensionality
+            </p>
+
+            \[
+            32 + 3 + 256 = 291.
+            \]
+
+            <p>
+                We use a multilayer perceptron (MLP) with two hidden
+                layers of 128 units, ReLU activation functions,
+                and two output units:
+            </p>
+
+            \[
+            291 \rightarrow 128 \rightarrow 128 \rightarrow 2
+            \]
+
+            <p>
+                The network contains 54,146 trainable parameters
+                and produces a progress estimate \(\hat{g}_t\)
+                and a crash logit \(\ell_t\):
+            </p>
+
+            \[
+            (\hat{g}_t,\ell_t) = f_\phi(u_t)
+            \]
+
+            <p>
+                The crash logit is converted into a probability
+                using the sigmoid function:
+            </p>
+
+            \[
+            \hat{p}_t = \sigma(\ell_t)
+            \]
+            <h6>Reward Model Training</h6>
+
+            <p>
+                The reward model is trained using the expanded dataset
+                of 10,000 driving episodes, with 9,800 episodes used
+                for training and 200 reserved for validation.
+                The memory model remains frozen throughout training,
+                providing recurrent hidden states through teacher forcing.
+            </p>
+
+            <p>
+                We combine two loss functions to train the reward model:
+                mean squared error (MSE) for progress prediction and
+                binary cross-entropy (BCE) for crash prediction.
+            </p>
+
+            \[
+            \mathcal{L}_{R}
+            =
+            \mathcal{L}_{\text{progress}}
+            +
+            \lambda \mathcal{L}_{\text{crash}}
+            \]
+
+            <p>
+                The progress loss is evaluated only on non-crash
+                transitions, preventing the large termination penalty
+                from interfering with progress prediction.
+                We use a crash loss weight of \(\lambda=1\).
+            </p>
+
+            <p>
+                The reward model is trained for five epochs using
+                Adam with a learning rate of \(10^{-3}\) and a
+                batch size of 32 episodes.
+                Once trained, its parameters remain frozen throughout
+                dream-based controller optimization.
+            </p>
+            <h6>Expected Cumulative Reward</h6>
+
+            <p>
+                During dream rollouts, the reward model's predictions
+                are combined with the known structure of the CarRacing
+                reward function to estimate the expected immediate reward:
+            </p>
+
+            \[
+            \hat{r}_t =
+            (1-\hat{p}_t)
+            \left(\max(0,\hat{g}_t)-0.1\right)
+            -100\hat{p}_t
+            \]
+
+            <p>
+                The predicted progress is constrained to be nonnegative.
+                The non-crash reward is weighted by the probability
+                of remaining within the playfield, while the termination
+                penalty is weighted by the predicted crash probability.
+            </p>
+
+            <p>
+                Rather than sampling a binary termination event,
+                we maintain a survival probability \(S_t\), representing
+                the estimated probability that the episode remains
+                active at time step \(t\):
+            </p>
+
+            \[
+            S_0 = 1
+            \]
+
+            \[
+            S_{t+1} = S_t(1-\hat{p}_t)
+            \]
+
+            <p>
+                The estimated cumulative reward of a dream rollout
+                is then computed as:
+            </p>
+
+            \[
+            \hat{R} =
+            \sum_{t=0}^{T-1} S_t \hat{r}_t
+            \]
+
+            <p>
+                This formulation reduces the contribution of future
+                rewards as the estimated probability of termination
+                increases, without requiring discrete crash sampling.
+                The resulting survival-weighted cumulative reward
+                provides the fitness signal for CMA-ES.
+            </p>
+            <h6>Dream Training Configuration</h6>
+
+            <p>
+                For dream-based optimization, we increase the
+                population size to 64 candidates and evaluate each
+                candidate across 16 dream rollouts per generation
+                (\(K=16\)).
+                Each rollout begins from a sampled initial latent
+                state and proceeds autoregressively for 1,000 time
+                steps using a sampling temperature of \(\tau=1.0\).
+            </p>
+
+            <p>
+                Since dream rollouts operate entirely in latent space,
+                they can be evaluated in parallel without rendering
+                images or executing the physical simulator.
+                This allows us to evaluate all 1,024 rollouts within
+                each generation as a single batch.
+            </p>
+
+            \[
+            64 \times 16 = 1{,}024
+            \]
+
+            <p>
+                Across 100 generations, this results in 6,400
+                candidate evaluations and a total of:
+            </p>
+
+            \[
+            100 \times 64 \times 16 = 102{,}400
+            \text{ dream rollouts}
+            \]
+
+            <p>
+                Every ten generations, we additionally evaluate
+                the current CMA-ES mean controller in the physical
+                CarRacing environment to monitor its ability to
+                transfer to Reality. These evaluations are used
+                exclusively for diagnostic purposes and do not
+                influence the CMA-ES optimization process.
+            </p>
+            <figure class="chart-card">
+                <div class="chart-heading">
+                    <h4>Dream-Based CMA-ES Optimization History</h4>
+                    <span>
+                        100 generations · 64 candidates per generation
+                        · 16 rollouts per candidate
+                    </span>
+                </div>
+
+                <div class="chart-body">
+                    <canvas id="dream-controller-training-chart"></canvas>
+                </div>
+
+                <figcaption>
+                    Controller optimization within the learned latent
+                    environment across 100 generations. Population mean
+                    reward represents the average estimated fitness of
+                    all 64 candidates within a generation. Generation
+                    best represents the highest candidate fitness within
+                    that generation, while best observed reward represents
+                    the highest candidate fitness encountered across all
+                    generations so far.
+
+                    These values represent estimated dream rewards rather
+                    than actual rewards obtained in the physical simulator.
+                </figcaption>
+            </figure>
+
+            <p>
+                Over 100 generations, the average population reward
+                increased from -35.86 to 831.72, with the best
+                candidate achieving an estimated dream reward of 892.71.
+                Whether these improvements translate to driving
+                performance in the physical environment is examined
+                in the
                 <a href="#controller-performance">Controller Performance</a>
                 section.
             </p>
@@ -1799,7 +2371,7 @@
                     prediction horizon without using the memory model.
                 </li>
                 <li>
-                    <strong>Teacher-Forced Prediction (One-Step):</strong> 
+                    <strong>Teacher-Forced Prediction (One-Step):</strong>
                     Predicts the next latent vector using the probability-weighted
                     mean of the Gaussian mixture, conditioned on the actual latent
                     observation at each step rather than its previous prediction.
@@ -1927,14 +2499,14 @@
                 >
 
                 <figcaption>
-                    Qualitative comparison of prediction strategies at 
+                    Qualitative comparison of prediction strategies at
                     selected time points over a 10-second prediction window
-                    for smooth driving episode 10111. All autoregressive 
-                    strategies begin from the same latent and recurrent states 
+                    for smooth driving episode 10111. All autoregressive
+                    strategies begin from the same latent and recurrent states
                     and receive identical recorded driving actions.
                 </figcaption>
             </figure>
-                        
+
             <p>
                 Divergence from recorded observations does not
                 necessarily imply an unrealistic prediction.
@@ -2103,7 +2675,7 @@
                     more realistic dream trajectories.
                 </figcaption>
             </figure>
-            
+
             <h4>Results and Interpretation</h4>
 
             <p>
@@ -2310,7 +2882,7 @@
                 appropriate sampling temperature may therefore depend
                 on the intended application of the world model.
             </p>
-            
+
 
             <h3 id="controller-performance">Controller Performance</h3>
             <p class="figure-caption">
@@ -2320,24 +2892,27 @@
            <h4>Evaluation Procedure</h4>
 
             <p>
-                Throughout training, we evaluated a total of 3,200 candidate
-                controllers. To determine which set of controller weights
-                to use in our simulation, we compared two checkpoints:
+                For each training environment, we compare two controller
+                checkpoints to determine which weights to deploy in our
+                interactive simulation:
             </p>
 
             <ul>
                 <li>
                     <strong>Best Training Candidate:</strong> The individual
                     controller that achieved the highest average reward
-                    during training.
+                    in its respective training environment.
                 </li>
                 <li>
                     <strong>Final CMA-ES Mean:</strong> The controller defined
-                    by the final mean of the learned parameter distribution,
-                    which was progressively updated using the highest-performing
-                    candidates in each generation.
+                    by the final mean of the learned parameter distribution.
                 </li>
             </ul>
+
+            <p>
+                All four checkpoints are evaluated in Reality using
+                the original CarRacing reward function:
+            </p>
 
             \[
                 R = \sum_{t=0}^{T-1} r_t,
@@ -2356,11 +2931,17 @@
             </p>
 
             <p>
-                Since the controllers encountered different tracks throughout
-                training, we wanted to determine which would perform better
-                on unfamiliar tracks. We evaluated both controllers on the
-                same 100 previously unseen tracks, allowing a maximum of
-                1,000 steps per episode, and compared their cumulative rewards.
+                This reward function follows the original
+                CarRacing-v0 environment implemented by
+                Oleg Klimov <a href="#ref-16">[16]</a>.
+            </p>
+
+            <p>
+                All four checkpoints are evaluated on the same 100
+                previously unseen racetracks, with a maximum of 1,000
+                time steps per episode. This allows us to directly
+                compare controller performance and assess the transfer
+                of dream-trained policies to the physical environment.
             </p>
 
             <p>
@@ -2381,9 +2962,10 @@
         </div>
 
         <figcaption>
-            Reward distributions for the highest-scoring training
-            candidate and the controller defined by the final 
-            CMA-ES parameter mean.
+            Cumulative reward distributions for the best training
+            candidate and final CMA-ES parameter mean from each
+            training environment. All four controllers are evaluated
+            in Reality on the same 100 validation tracks.
         </figcaption>
     </figure>
 
@@ -2397,9 +2979,15 @@
             <table class="results-table">
                 <thead>
                     <tr>
-                        <th>Metric</th>
-                        <th>Best Training Candidate</th>
-                        <th>Final CMA-ES Mean</th>
+                        <th rowspan="2">Metric</th>
+                        <th colspan="2">Reality-Trained</th>
+                        <th colspan="2">Dream-Trained</th>
+                    </tr>
+                    <tr>
+                        <th>Best Candidate</th>
+                        <th>Final Mean</th>
+                        <th>Best Candidate</th>
+                        <th>Final Mean</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -2407,73 +2995,94 @@
                         <td>Mean reward</td>
                         <td>761.91</td>
                         <td class="selected-result">787.27</td>
+                        <td class="selected-result">687.83</td>
+                        <td>586.34</td>
                     </tr>
                     <tr>
                         <td>Standard deviation</td>
                         <td>148.90</td>
                         <td>155.62</td>
+                        <td>170.86</td>
+                        <td>199.52</td>
                     </tr>
                     <tr>
                         <td>Median reward</td>
                         <td>791.25</td>
-                        <td class="selected-result">860.07</td>
+                        <td>860.07</td>
+                        <td>708.28</td>
+                        <td>580.28</td>
                     </tr>
                     <tr>
                         <td>Minimum reward</td>
                         <td>255.17</td>
-                        <td class="selected-result">301.25</td>
+                        <td>301.25</td>
+                        <td>274.03</td>
+                        <td>201.20</td>
                     </tr>
                     <tr>
                         <td>Maximum reward</td>
                         <td>922.30</td>
                         <td>919.40</td>
+                        <td>921.20</td>
+                        <td>908.60</td>
                     </tr>
                     <tr>
                         <td>Episodes with reward ≥ 900</td>
                         <td>13 / 100</td>
-                        <td class="selected-result">26 / 100</td>
+                        <td>26 / 100</td>
+                        <td>7 / 100</td>
+                        <td>1 / 100</td>
                     </tr>
                     <tr>
                         <td>Selected for deployment</td>
                         <td>—</td>
                         <td class="selected-result">Yes</td>
+                        <td class="selected-result">Yes</td>
+                        <td>—</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
         <figcaption>
-            The final CMA-ES mean was selected for browser deployment
-            based on its higher mean validation reward. These tracks
-            were used for checkpoint selection and therefore do not
-            constitute an independent test set.
+            The final reality-trained CMA-ES mean and the best
+            dream-trained candidate were selected for browser
+            deployment based on their mean validation rewards.
+            Because these tracks were used for checkpoint selection,
+            they do not constitute an independent test set.
         </figcaption>
     </figure>
 
     <h4>Results and Interpretation</h4>
 
     <p>
-        The final CMA-ES mean achieved a higher average reward
-        of 787.27, compared to 761.91 for the best training
-        candidate. It also achieved a substantially higher median
-        reward and achieved a reward of at least 900 in  twice as 
-        many episodes (26 compared to 13).
+        For reality-based training, the final CMA-ES parameter
+        mean achieves higher average and median rewards than
+        the best individual candidate encountered during
+        optimization. It also achieves a reward of at least
+        900 in twice as many episodes (26 compared to 13).
     </p>
 
     <p>
-        The candidate with the highest average training reward did not
-        achieve better overall performance on unseen tracks.
-        Based on these results, we selected the final CMA-ES mean
-        for deployment in our interactive simulation.
+        In contrast, for dream-based training, the best
+        individual candidate outperforms the final parameter
+        mean, achieving an average reward of 687.83 compared
+        to 586.34. Although neither dream-trained controller
+        matches the average reward of its reality-trained
+        counterpart, these results demonstrate that a controller
+        optimized entirely within the learned world model can
+        transfer to the physical environment without additional
+        training.
     </p>
 
     <p>
-        Neither controller reaches the original CarRacing benchmark
-        of 900 in average reward, which the authors successfully
-        surpassed with an average reward of 906. However, our
-        controller was trained using substantially fewer driving
-        episodes. Further controller optimization may improve
-        performance and generalization across unfamiliar tracks.
+        Based on these results, we select the final reality-trained
+        CMA-ES mean and the best dream-trained candidate for
+        deployment in our interactive simulation. None of the
+        four controllers reaches the original CarRacing benchmark
+        of 900 in average reward. Further controller optimization
+        may improve performance and generalization across
+        unfamiliar tracks.
     </p>
         </section>
 
@@ -2541,6 +3150,96 @@
                         World Models: Interactive Article.
                     </a>
                     Original project website and interactive demonstrations.
+                </li>
+                <li id="ref-7">
+                    <span class="reference-number">[7]</span>
+                    Deisenroth, M. P. &amp; Rasmussen, C. E. (2011).
+                    <a href="https://mlanthology.org/icml/2011/deisenroth2011icml-pilco/">
+                        PILCO: A Model-Based and Data-Efficient Approach to Policy Search.
+                    </a>
+                    ICML.
+                </li>
+
+                <li id="ref-8">
+                    <span class="reference-number">[8]</span>
+                    Schmidhuber, J. &amp; Huber, R. (1991).
+                    <a href="https://doi.org/10.1142/S012906579100011X">
+                        Learning to Generate Artificial Fovea Trajectories
+                        for Target Detection.
+                    </a>
+                    International Journal of Neural Systems.
+                </li>
+
+                <li id="ref-9">
+                    <span class="reference-number">[9]</span>
+                    Wahlström, N., Schön, T. B. &amp; Deisenroth, M. P. (2014).
+                    <a href="https://arxiv.org/abs/1410.7550">
+                        Learning Deep Dynamical Models from Image Pixels.
+                    </a>
+                </li>
+
+                <li id="ref-10">
+                    <span class="reference-number">[10]</span>
+                    Watter, M., Springenberg, J. T., Boedecker, J.
+                    &amp; Riedmiller, M. (2015).
+                    <a href="https://arxiv.org/abs/1506.07365">
+                        Embed to Control: A Locally Linear Latent Dynamics
+                        Model for Control from Raw Images.
+                    </a>
+                </li>
+
+                <li id="ref-11">
+                    <span class="reference-number">[11]</span>
+                    Schmidhuber, J. (1990).
+                    Making the World Differentiable: On Using Self-Supervised
+                    Fully Recurrent Neural Networks for Dynamic Reinforcement
+                    Learning and Planning in Non-Stationary Environments.
+                    Technical Report FKI-126-90.
+                </li>
+
+                <li id="ref-12">
+                    <span class="reference-number">[12]</span>
+                    Chiappa, S., Racanière, S., Wierstra, D.
+                    &amp; Mohamed, S. (2017).
+                    <a href="https://arxiv.org/abs/1704.02254">
+                        Recurrent Environment Simulators.
+                    </a>
+                </li>
+
+                <li id="ref-13">
+                    <span class="reference-number">[13]</span>
+                    Chen, C., Wu, Y.-F., Yoon, J. &amp; Ahn, S. (2022).
+                    <a href="https://arxiv.org/abs/2202.09481">
+                        TransDreamer: Reinforcement Learning with
+                        Transformer World Models.
+                    </a>
+                </li>
+
+                <li id="ref-14">
+                    <span class="reference-number">[14]</span>
+                    Micheli, V., Alonso, E. &amp; Fleuret, F. (2023).
+                    <a href="https://arxiv.org/abs/2209.00588">
+                        Transformers Are Sample-Efficient World Models.
+                    </a>
+                    ICLR.
+                </li>
+
+                <li id="ref-15">
+                    <span class="reference-number">[15]</span>
+                    Robine, J., Höftmann, M., Uelwer, T.
+                    &amp; Harmeling, S. (2023).
+                    <a href="https://arxiv.org/abs/2303.07109">
+                        Transformer-Based World Models Are Happy
+                        with 100k Interactions.
+                    </a>
+                    ICLR.
+                </li>
+
+                <li id="ref-16">
+                    <span class="reference-number">[16]</span>
+                    Klimov, O. (2016).
+                    CarRacing-v0 Environment.
+                    Original OpenAI Gym implementation.
                 </li>
             </ol>
 

@@ -1,0 +1,1022 @@
+[
+  {
+    "generation": 1,
+    "mean_dream_reward": -35.85939025878906,
+    "std_dream_reward": 37.35205841064453,
+    "generation_best_dream": 187.3198699951172,
+    "best_dream_reward": 187.3198699951172,
+    "mean_survival": 0.9632923603057861,
+    "sigma": 0.10133690551800362,
+    "dream_seconds": 1.005615542002488
+  },
+  {
+    "generation": 2,
+    "mean_dream_reward": 2.6910550594329834,
+    "std_dream_reward": 68.44584655761719,
+    "generation_best_dream": 247.850341796875,
+    "best_dream_reward": 247.850341796875,
+    "mean_survival": 0.9569300413131714,
+    "sigma": 0.10439156277524919,
+    "dream_seconds": 0.855631040991284
+  },
+  {
+    "generation": 3,
+    "mean_dream_reward": 71.44977569580078,
+    "std_dream_reward": 83.31837463378906,
+    "generation_best_dream": 257.7275695800781,
+    "best_dream_reward": 257.7275695800781,
+    "mean_survival": 0.9493823647499084,
+    "sigma": 0.10874336668889188,
+    "dream_seconds": 0.817242332996102
+  },
+  {
+    "generation": 4,
+    "mean_dream_reward": 125.09738159179688,
+    "std_dream_reward": 100.79022979736328,
+    "generation_best_dream": 383.138427734375,
+    "best_dream_reward": 383.138427734375,
+    "mean_survival": 0.9493504762649536,
+    "sigma": 0.11428119667276883,
+    "dream_seconds": 0.8735092079732567
+  },
+  {
+    "generation": 5,
+    "mean_dream_reward": 194.04306030273438,
+    "std_dream_reward": 120.95756530761719,
+    "generation_best_dream": 457.51861572265625,
+    "best_dream_reward": 457.51861572265625,
+    "mean_survival": 0.9565033912658691,
+    "sigma": 0.12084565072792779,
+    "dream_seconds": 0.8059910000010859
+  },
+  {
+    "generation": 6,
+    "mean_dream_reward": 284.9078674316406,
+    "std_dream_reward": 99.0394058227539,
+    "generation_best_dream": 475.6890869140625,
+    "best_dream_reward": 475.6890869140625,
+    "mean_survival": 0.9606755971908569,
+    "sigma": 0.12834124214195167,
+    "dream_seconds": 0.8050317500019446
+  },
+  {
+    "generation": 7,
+    "mean_dream_reward": 339.0445556640625,
+    "std_dream_reward": 96.56526184082031,
+    "generation_best_dream": 495.12469482421875,
+    "best_dream_reward": 495.12469482421875,
+    "mean_survival": 0.9673042297363281,
+    "sigma": 0.1367151772161885,
+    "dream_seconds": 0.845776708010817
+  },
+  {
+    "generation": 8,
+    "mean_dream_reward": 387.6761779785156,
+    "std_dream_reward": 68.49556732177734,
+    "generation_best_dream": 496.96014404296875,
+    "best_dream_reward": 496.96014404296875,
+    "mean_survival": 0.9704153537750244,
+    "sigma": 0.1459200465916832,
+    "dream_seconds": 0.8044578330009244
+  },
+  {
+    "generation": 9,
+    "mean_dream_reward": 419.5172424316406,
+    "std_dream_reward": 55.36834716796875,
+    "generation_best_dream": 494.6964416503906,
+    "best_dream_reward": 496.96014404296875,
+    "mean_survival": 0.9714511632919312,
+    "sigma": 0.15576809572564324,
+    "dream_seconds": 0.8042367500020191
+  },
+  {
+    "generation": 10,
+    "mean_dream_reward": 429.63250732421875,
+    "std_dream_reward": 48.740787506103516,
+    "generation_best_dream": 523.8695068359375,
+    "best_dream_reward": 523.8695068359375,
+    "mean_survival": 0.9738508462905884,
+    "sigma": 0.16644401491803162,
+    "dream_seconds": 0.8409026250010356,
+    "reality_mean_reward": 601.9518829875498,
+    "reality_std_reward": 201.16216374767384
+  },
+  {
+    "generation": 11,
+    "mean_dream_reward": 433.8938293457031,
+    "std_dream_reward": 52.031978607177734,
+    "generation_best_dream": 513.1910400390625,
+    "best_dream_reward": 523.8695068359375,
+    "mean_survival": 0.9744911193847656,
+    "sigma": 0.17778602357055184,
+    "dream_seconds": 0.8170407500001602
+  },
+  {
+    "generation": 12,
+    "mean_dream_reward": 442.2647705078125,
+    "std_dream_reward": 61.55464553833008,
+    "generation_best_dream": 512.8577270507812,
+    "best_dream_reward": 523.8695068359375,
+    "mean_survival": 0.9754970073699951,
+    "sigma": 0.19001970249616604,
+    "dream_seconds": 0.8052216659998521
+  },
+  {
+    "generation": 13,
+    "mean_dream_reward": 449.4281921386719,
+    "std_dream_reward": 58.8817253112793,
+    "generation_best_dream": 523.0711669921875,
+    "best_dream_reward": 523.8695068359375,
+    "mean_survival": 0.9754430055618286,
+    "sigma": 0.20318411891288296,
+    "dream_seconds": 0.8392126670223661
+  },
+  {
+    "generation": 14,
+    "mean_dream_reward": 462.7607421875,
+    "std_dream_reward": 56.26072692871094,
+    "generation_best_dream": 530.3934936523438,
+    "best_dream_reward": 530.3934936523438,
+    "mean_survival": 0.9757044315338135,
+    "sigma": 0.2170158147123278,
+    "dream_seconds": 0.8053263340261765
+  },
+  {
+    "generation": 15,
+    "mean_dream_reward": 473.02984619140625,
+    "std_dream_reward": 44.47090530395508,
+    "generation_best_dream": 548.702880859375,
+    "best_dream_reward": 548.702880859375,
+    "mean_survival": 0.9774976968765259,
+    "sigma": 0.23189827867751364,
+    "dream_seconds": 0.8062217079859693
+  },
+  {
+    "generation": 16,
+    "mean_dream_reward": 459.8709716796875,
+    "std_dream_reward": 49.9494514465332,
+    "generation_best_dream": 536.2080078125,
+    "best_dream_reward": 548.702880859375,
+    "mean_survival": 0.9775328040122986,
+    "sigma": 0.24671070155475525,
+    "dream_seconds": 0.838931042002514
+  },
+  {
+    "generation": 17,
+    "mean_dream_reward": 479.0478515625,
+    "std_dream_reward": 46.196441650390625,
+    "generation_best_dream": 532.972900390625,
+    "best_dream_reward": 548.702880859375,
+    "mean_survival": 0.978756844997406,
+    "sigma": 0.26271687831990864,
+    "dream_seconds": 0.8044194999965839
+  },
+  {
+    "generation": 18,
+    "mean_dream_reward": 474.5155029296875,
+    "std_dream_reward": 61.446319580078125,
+    "generation_best_dream": 544.471923828125,
+    "best_dream_reward": 548.702880859375,
+    "mean_survival": 0.9789888262748718,
+    "sigma": 0.27989540831324666,
+    "dream_seconds": 0.8047967499878723
+  },
+  {
+    "generation": 19,
+    "mean_dream_reward": 488.7569580078125,
+    "std_dream_reward": 42.37898254394531,
+    "generation_best_dream": 554.026611328125,
+    "best_dream_reward": 554.026611328125,
+    "mean_survival": 0.9790846705436707,
+    "sigma": 0.29796099805371334,
+    "dream_seconds": 0.8408800000033807
+  },
+  {
+    "generation": 20,
+    "mean_dream_reward": 498.3037414550781,
+    "std_dream_reward": 44.484683990478516,
+    "generation_best_dream": 580.1524658203125,
+    "best_dream_reward": 580.1524658203125,
+    "mean_survival": 0.9792736768722534,
+    "sigma": 0.317198149553651,
+    "dream_seconds": 0.804624792013783,
+    "reality_mean_reward": 634.4428180185208,
+    "reality_std_reward": 272.1987299113914
+  },
+  {
+    "generation": 21,
+    "mean_dream_reward": 506.09912109375,
+    "std_dream_reward": 41.26593017578125,
+    "generation_best_dream": 579.5406494140625,
+    "best_dream_reward": 580.1524658203125,
+    "mean_survival": 0.9790831208229065,
+    "sigma": 0.3379911217552456,
+    "dream_seconds": 0.8171021660091355
+  },
+  {
+    "generation": 22,
+    "mean_dream_reward": 516.75244140625,
+    "std_dream_reward": 31.268617630004883,
+    "generation_best_dream": 572.9364013671875,
+    "best_dream_reward": 580.1524658203125,
+    "mean_survival": 0.9783914089202881,
+    "sigma": 0.3603813731953545,
+    "dream_seconds": 0.8397827919980045
+  },
+  {
+    "generation": 23,
+    "mean_dream_reward": 500.7961120605469,
+    "std_dream_reward": 40.64015579223633,
+    "generation_best_dream": 563.2501220703125,
+    "best_dream_reward": 580.1524658203125,
+    "mean_survival": 0.9781663417816162,
+    "sigma": 0.3815473081177056,
+    "dream_seconds": 0.8057904579909518
+  },
+  {
+    "generation": 24,
+    "mean_dream_reward": 493.5250244140625,
+    "std_dream_reward": 63.71211624145508,
+    "generation_best_dream": 568.654052734375,
+    "best_dream_reward": 580.1524658203125,
+    "mean_survival": 0.9783574938774109,
+    "sigma": 0.39264912245463923,
+    "dream_seconds": 0.8049852499971166
+  },
+  {
+    "generation": 25,
+    "mean_dream_reward": 501.76617431640625,
+    "std_dream_reward": 53.71992111206055,
+    "generation_best_dream": 575.6436767578125,
+    "best_dream_reward": 580.1524658203125,
+    "mean_survival": 0.9780071973800659,
+    "sigma": 0.39801408670710053,
+    "dream_seconds": 0.8406259169860277
+  },
+  {
+    "generation": 26,
+    "mean_dream_reward": 508.6231384277344,
+    "std_dream_reward": 40.905738830566406,
+    "generation_best_dream": 579.9046020507812,
+    "best_dream_reward": 580.1524658203125,
+    "mean_survival": 0.9778633117675781,
+    "sigma": 0.4085337019021626,
+    "dream_seconds": 0.805842792004114
+  },
+  {
+    "generation": 27,
+    "mean_dream_reward": 492.4667663574219,
+    "std_dream_reward": 75.53816223144531,
+    "generation_best_dream": 596.9591064453125,
+    "best_dream_reward": 596.9591064453125,
+    "mean_survival": 0.9777999520301819,
+    "sigma": 0.41046548259897186,
+    "dream_seconds": 0.8064002500032075
+  },
+  {
+    "generation": 28,
+    "mean_dream_reward": 515.7257080078125,
+    "std_dream_reward": 66.27511596679688,
+    "generation_best_dream": 614.7113037109375,
+    "best_dream_reward": 614.7113037109375,
+    "mean_survival": 0.978359580039978,
+    "sigma": 0.4159363473769181,
+    "dream_seconds": 0.8413230000005569
+  },
+  {
+    "generation": 29,
+    "mean_dream_reward": 492.9079284667969,
+    "std_dream_reward": 106.10700988769531,
+    "generation_best_dream": 596.3155517578125,
+    "best_dream_reward": 614.7113037109375,
+    "mean_survival": 0.9776022434234619,
+    "sigma": 0.4269210663267104,
+    "dream_seconds": 0.8067489999812096
+  },
+  {
+    "generation": 30,
+    "mean_dream_reward": 517.4323120117188,
+    "std_dream_reward": 67.41353607177734,
+    "generation_best_dream": 605.1532592773438,
+    "best_dream_reward": 614.7113037109375,
+    "mean_survival": 0.9787380695343018,
+    "sigma": 0.43593888738585496,
+    "dream_seconds": 0.8052960420027375,
+    "reality_mean_reward": 529.6303478364158,
+    "reality_std_reward": 154.97768388384168
+  },
+  {
+    "generation": 31,
+    "mean_dream_reward": 537.06982421875,
+    "std_dream_reward": 45.05450439453125,
+    "generation_best_dream": 596.924560546875,
+    "best_dream_reward": 614.7113037109375,
+    "mean_survival": 0.9789080619812012,
+    "sigma": 0.44033404124166814,
+    "dream_seconds": 0.8551806249888614
+  },
+  {
+    "generation": 32,
+    "mean_dream_reward": 515.7409057617188,
+    "std_dream_reward": 62.43258285522461,
+    "generation_best_dream": 604.373779296875,
+    "best_dream_reward": 614.7113037109375,
+    "mean_survival": 0.9788388013839722,
+    "sigma": 0.4371394276424802,
+    "dream_seconds": 0.8040458750037942
+  },
+  {
+    "generation": 33,
+    "mean_dream_reward": 543.6958618164062,
+    "std_dream_reward": 47.329681396484375,
+    "generation_best_dream": 620.9825439453125,
+    "best_dream_reward": 620.9825439453125,
+    "mean_survival": 0.9786704778671265,
+    "sigma": 0.4397061079317469,
+    "dream_seconds": 0.8070082909835037
+  },
+  {
+    "generation": 34,
+    "mean_dream_reward": 549.236328125,
+    "std_dream_reward": 58.704742431640625,
+    "generation_best_dream": 627.4966430664062,
+    "best_dream_reward": 627.4966430664062,
+    "mean_survival": 0.9796262979507446,
+    "sigma": 0.4480895667593637,
+    "dream_seconds": 0.8410022500029299
+  },
+  {
+    "generation": 35,
+    "mean_dream_reward": 554.8704833984375,
+    "std_dream_reward": 64.41317749023438,
+    "generation_best_dream": 637.0511474609375,
+    "best_dream_reward": 637.0511474609375,
+    "mean_survival": 0.9797534942626953,
+    "sigma": 0.4552605231908549,
+    "dream_seconds": 0.8056100420071743
+  },
+  {
+    "generation": 36,
+    "mean_dream_reward": 543.8436279296875,
+    "std_dream_reward": 66.69405364990234,
+    "generation_best_dream": 643.2674560546875,
+    "best_dream_reward": 643.2674560546875,
+    "mean_survival": 0.9793701171875,
+    "sigma": 0.4654175142818947,
+    "dream_seconds": 0.8047537920065224
+  },
+  {
+    "generation": 37,
+    "mean_dream_reward": 552.5825805664062,
+    "std_dream_reward": 49.77316665649414,
+    "generation_best_dream": 638.479736328125,
+    "best_dream_reward": 643.2674560546875,
+    "mean_survival": 0.9795467257499695,
+    "sigma": 0.4772102198696369,
+    "dream_seconds": 0.8408368749951478
+  },
+  {
+    "generation": 38,
+    "mean_dream_reward": 564.3438720703125,
+    "std_dream_reward": 62.95872116088867,
+    "generation_best_dream": 651.03515625,
+    "best_dream_reward": 651.03515625,
+    "mean_survival": 0.9799217581748962,
+    "sigma": 0.4915896981909008,
+    "dream_seconds": 0.8051232500001788
+  },
+  {
+    "generation": 39,
+    "mean_dream_reward": 576.4878540039062,
+    "std_dream_reward": 58.6409797668457,
+    "generation_best_dream": 649.638916015625,
+    "best_dream_reward": 651.03515625,
+    "mean_survival": 0.9801430106163025,
+    "sigma": 0.5076003380693315,
+    "dream_seconds": 0.8036430829961319
+  },
+  {
+    "generation": 40,
+    "mean_dream_reward": 553.4740600585938,
+    "std_dream_reward": 72.11736297607422,
+    "generation_best_dream": 644.331787109375,
+    "best_dream_reward": 651.03515625,
+    "mean_survival": 0.9795920848846436,
+    "sigma": 0.5218820367333846,
+    "dream_seconds": 0.8417590830067638,
+    "reality_mean_reward": 535.6530745163659,
+    "reality_std_reward": 184.17525633434147
+  },
+  {
+    "generation": 41,
+    "mean_dream_reward": 561.3016357421875,
+    "std_dream_reward": 77.7931900024414,
+    "generation_best_dream": 665.04541015625,
+    "best_dream_reward": 665.04541015625,
+    "mean_survival": 0.9801936745643616,
+    "sigma": 0.5255295445435927,
+    "dream_seconds": 0.8179969170014374
+  },
+  {
+    "generation": 42,
+    "mean_dream_reward": 550.65283203125,
+    "std_dream_reward": 83.08948516845703,
+    "generation_best_dream": 673.2575073242188,
+    "best_dream_reward": 673.2575073242188,
+    "mean_survival": 0.9792526364326477,
+    "sigma": 0.5230646675146301,
+    "dream_seconds": 0.8047233749821316
+  },
+  {
+    "generation": 43,
+    "mean_dream_reward": 573.9830322265625,
+    "std_dream_reward": 56.012451171875,
+    "generation_best_dream": 695.1729736328125,
+    "best_dream_reward": 695.1729736328125,
+    "mean_survival": 0.9795635938644409,
+    "sigma": 0.5161905546183364,
+    "dream_seconds": 0.8419663749809843
+  },
+  {
+    "generation": 44,
+    "mean_dream_reward": 573.5631103515625,
+    "std_dream_reward": 68.57975769042969,
+    "generation_best_dream": 665.8372802734375,
+    "best_dream_reward": 695.1729736328125,
+    "mean_survival": 0.9797848463058472,
+    "sigma": 0.5147707665008721,
+    "dream_seconds": 0.8062096670037135
+  },
+  {
+    "generation": 45,
+    "mean_dream_reward": 582.0933227539062,
+    "std_dream_reward": 78.08078002929688,
+    "generation_best_dream": 682.2630615234375,
+    "best_dream_reward": 695.1729736328125,
+    "mean_survival": 0.9801358580589294,
+    "sigma": 0.5199185151760193,
+    "dream_seconds": 0.8053320829931181
+  },
+  {
+    "generation": 46,
+    "mean_dream_reward": 585.7005004882812,
+    "std_dream_reward": 77.10132598876953,
+    "generation_best_dream": 681.7567138671875,
+    "best_dream_reward": 695.1729736328125,
+    "mean_survival": 0.9797884821891785,
+    "sigma": 0.5147236087054916,
+    "dream_seconds": 0.8419344589929096
+  },
+  {
+    "generation": 47,
+    "mean_dream_reward": 588.9959716796875,
+    "std_dream_reward": 63.636531829833984,
+    "generation_best_dream": 684.68994140625,
+    "best_dream_reward": 695.1729736328125,
+    "mean_survival": 0.9804222583770752,
+    "sigma": 0.5080914483992585,
+    "dream_seconds": 0.8047073330089916
+  },
+  {
+    "generation": 48,
+    "mean_dream_reward": 611.7220458984375,
+    "std_dream_reward": 47.812896728515625,
+    "generation_best_dream": 691.12060546875,
+    "best_dream_reward": 695.1729736328125,
+    "mean_survival": 0.9803830981254578,
+    "sigma": 0.5072966708845607,
+    "dream_seconds": 0.8046501250064466
+  },
+  {
+    "generation": 49,
+    "mean_dream_reward": 592.415771484375,
+    "std_dream_reward": 90.73198699951172,
+    "generation_best_dream": 700.60693359375,
+    "best_dream_reward": 700.60693359375,
+    "mean_survival": 0.9805873036384583,
+    "sigma": 0.5140413288689049,
+    "dream_seconds": 0.8415740829950664
+  },
+  {
+    "generation": 50,
+    "mean_dream_reward": 575.8782958984375,
+    "std_dream_reward": 108.26448822021484,
+    "generation_best_dream": 688.5350952148438,
+    "best_dream_reward": 700.60693359375,
+    "mean_survival": 0.9797105193138123,
+    "sigma": 0.5105010275151871,
+    "dream_seconds": 0.8052867079968564,
+    "reality_mean_reward": 485.4404840155992,
+    "reality_std_reward": 207.0376435557942
+  },
+  {
+    "generation": 51,
+    "mean_dream_reward": 626.17578125,
+    "std_dream_reward": 61.067928314208984,
+    "generation_best_dream": 711.287841796875,
+    "best_dream_reward": 711.287841796875,
+    "mean_survival": 0.9798500537872314,
+    "sigma": 0.5157283035182059,
+    "dream_seconds": 0.8194022499956191
+  },
+  {
+    "generation": 52,
+    "mean_dream_reward": 622.2025146484375,
+    "std_dream_reward": 63.50239944458008,
+    "generation_best_dream": 720.5438842773438,
+    "best_dream_reward": 720.5438842773438,
+    "mean_survival": 0.9805465936660767,
+    "sigma": 0.528106832698699,
+    "dream_seconds": 0.8418846660060808
+  },
+  {
+    "generation": 53,
+    "mean_dream_reward": 646.3345947265625,
+    "std_dream_reward": 49.227108001708984,
+    "generation_best_dream": 736.8959350585938,
+    "best_dream_reward": 736.8959350585938,
+    "mean_survival": 0.980568528175354,
+    "sigma": 0.5312736175391244,
+    "dream_seconds": 0.8059372089919634
+  },
+  {
+    "generation": 54,
+    "mean_dream_reward": 640.5535888671875,
+    "std_dream_reward": 67.23615264892578,
+    "generation_best_dream": 747.765380859375,
+    "best_dream_reward": 747.765380859375,
+    "mean_survival": 0.9804434180259705,
+    "sigma": 0.5426526836726799,
+    "dream_seconds": 0.8044677500147372
+  },
+  {
+    "generation": 55,
+    "mean_dream_reward": 621.5615844726562,
+    "std_dream_reward": 63.72211456298828,
+    "generation_best_dream": 716.6858520507812,
+    "best_dream_reward": 747.765380859375,
+    "mean_survival": 0.9797540903091431,
+    "sigma": 0.546640594358976,
+    "dream_seconds": 0.8424818750063423
+  },
+  {
+    "generation": 56,
+    "mean_dream_reward": 644.0554809570312,
+    "std_dream_reward": 47.93243408203125,
+    "generation_best_dream": 721.5469360351562,
+    "best_dream_reward": 747.765380859375,
+    "mean_survival": 0.980188250541687,
+    "sigma": 0.5405265181279952,
+    "dream_seconds": 0.8049762090086006
+  },
+  {
+    "generation": 57,
+    "mean_dream_reward": 659.4021606445312,
+    "std_dream_reward": 46.83287811279297,
+    "generation_best_dream": 774.1839599609375,
+    "best_dream_reward": 774.1839599609375,
+    "mean_survival": 0.9802451133728027,
+    "sigma": 0.5387602694346223,
+    "dream_seconds": 0.8068915830226615
+  },
+  {
+    "generation": 58,
+    "mean_dream_reward": 657.4496459960938,
+    "std_dream_reward": 49.92993927001953,
+    "generation_best_dream": 746.3212280273438,
+    "best_dream_reward": 774.1839599609375,
+    "mean_survival": 0.9799860715866089,
+    "sigma": 0.5337631694918645,
+    "dream_seconds": 0.8420667079917621
+  },
+  {
+    "generation": 59,
+    "mean_dream_reward": 663.2966918945312,
+    "std_dream_reward": 66.66107177734375,
+    "generation_best_dream": 747.2344970703125,
+    "best_dream_reward": 774.1839599609375,
+    "mean_survival": 0.979846179485321,
+    "sigma": 0.5250487484774661,
+    "dream_seconds": 0.8048869999765884
+  },
+  {
+    "generation": 60,
+    "mean_dream_reward": 637.3939208984375,
+    "std_dream_reward": 84.96490478515625,
+    "generation_best_dream": 734.63427734375,
+    "best_dream_reward": 774.1839599609375,
+    "mean_survival": 0.9789283275604248,
+    "sigma": 0.5104950867722893,
+    "dream_seconds": 0.8053147089958657,
+    "reality_mean_reward": 570.0030124302833,
+    "reality_std_reward": 214.25783053278542
+  },
+  {
+    "generation": 61,
+    "mean_dream_reward": 665.036376953125,
+    "std_dream_reward": 69.57585144042969,
+    "generation_best_dream": 800.4548950195312,
+    "best_dream_reward": 800.4548950195312,
+    "mean_survival": 0.9791620969772339,
+    "sigma": 0.49263442629274196,
+    "dream_seconds": 0.8578326250135433
+  },
+  {
+    "generation": 62,
+    "mean_dream_reward": 680.60400390625,
+    "std_dream_reward": 69.15373992919922,
+    "generation_best_dream": 777.262939453125,
+    "best_dream_reward": 800.4548950195312,
+    "mean_survival": 0.9793341159820557,
+    "sigma": 0.48705707009014876,
+    "dream_seconds": 0.804242875019554
+  },
+  {
+    "generation": 63,
+    "mean_dream_reward": 691.397705078125,
+    "std_dream_reward": 50.416107177734375,
+    "generation_best_dream": 772.3807373046875,
+    "best_dream_reward": 800.4548950195312,
+    "mean_survival": 0.9795342683792114,
+    "sigma": 0.47720819530903147,
+    "dream_seconds": 0.8053531250043306
+  },
+  {
+    "generation": 64,
+    "mean_dream_reward": 684.174560546875,
+    "std_dream_reward": 72.56939697265625,
+    "generation_best_dream": 787.2838134765625,
+    "best_dream_reward": 800.4548950195312,
+    "mean_survival": 0.9792038202285767,
+    "sigma": 0.4732350343734762,
+    "dream_seconds": 0.8409709999978077
+  },
+  {
+    "generation": 65,
+    "mean_dream_reward": 682.3887939453125,
+    "std_dream_reward": 69.0669937133789,
+    "generation_best_dream": 781.2850952148438,
+    "best_dream_reward": 800.4548950195312,
+    "mean_survival": 0.9786989688873291,
+    "sigma": 0.46414462484441754,
+    "dream_seconds": 0.8060638749739155
+  },
+  {
+    "generation": 66,
+    "mean_dream_reward": 721.0858154296875,
+    "std_dream_reward": 47.18697738647461,
+    "generation_best_dream": 789.0133056640625,
+    "best_dream_reward": 800.4548950195312,
+    "mean_survival": 0.9797672033309937,
+    "sigma": 0.4561687143853854,
+    "dream_seconds": 0.8050659589935094
+  },
+  {
+    "generation": 67,
+    "mean_dream_reward": 715.2716064453125,
+    "std_dream_reward": 52.259437561035156,
+    "generation_best_dream": 790.9650268554688,
+    "best_dream_reward": 800.4548950195312,
+    "mean_survival": 0.9794362783432007,
+    "sigma": 0.44689782567218383,
+    "dream_seconds": 0.8428504590119701
+  },
+  {
+    "generation": 68,
+    "mean_dream_reward": 724.40087890625,
+    "std_dream_reward": 50.93393325805664,
+    "generation_best_dream": 812.7740478515625,
+    "best_dream_reward": 812.7740478515625,
+    "mean_survival": 0.979684591293335,
+    "sigma": 0.4366569176779982,
+    "dream_seconds": 0.8050361670029815
+  },
+  {
+    "generation": 69,
+    "mean_dream_reward": 722.3284912109375,
+    "std_dream_reward": 54.15065383911133,
+    "generation_best_dream": 802.6917114257812,
+    "best_dream_reward": 812.7740478515625,
+    "mean_survival": 0.9798055291175842,
+    "sigma": 0.4321874815585488,
+    "dream_seconds": 0.8053312500123866
+  },
+  {
+    "generation": 70,
+    "mean_dream_reward": 725.489013671875,
+    "std_dream_reward": 58.769283294677734,
+    "generation_best_dream": 817.2548828125,
+    "best_dream_reward": 817.2548828125,
+    "mean_survival": 0.9798610210418701,
+    "sigma": 0.42484290019638865,
+    "dream_seconds": 0.8452783749962691,
+    "reality_mean_reward": 561.5552253004512,
+    "reality_std_reward": 217.97961866593926
+  },
+  {
+    "generation": 71,
+    "mean_dream_reward": 729.5479125976562,
+    "std_dream_reward": 56.54845428466797,
+    "generation_best_dream": 807.3489990234375,
+    "best_dream_reward": 817.2548828125,
+    "mean_survival": 0.9801889657974243,
+    "sigma": 0.4186625982525025,
+    "dream_seconds": 0.8246446670091245
+  },
+  {
+    "generation": 72,
+    "mean_dream_reward": 737.1986083984375,
+    "std_dream_reward": 47.677093505859375,
+    "generation_best_dream": 814.939453125,
+    "best_dream_reward": 817.2548828125,
+    "mean_survival": 0.9799494743347168,
+    "sigma": 0.41852878176144165,
+    "dream_seconds": 0.8061779999989085
+  },
+  {
+    "generation": 73,
+    "mean_dream_reward": 731.526611328125,
+    "std_dream_reward": 57.90518569946289,
+    "generation_best_dream": 823.1661376953125,
+    "best_dream_reward": 823.1661376953125,
+    "mean_survival": 0.979690432548523,
+    "sigma": 0.4132545276615538,
+    "dream_seconds": 0.8436683749896474
+  },
+  {
+    "generation": 74,
+    "mean_dream_reward": 738.2975463867188,
+    "std_dream_reward": 49.45709991455078,
+    "generation_best_dream": 804.0950317382812,
+    "best_dream_reward": 823.1661376953125,
+    "mean_survival": 0.9797005653381348,
+    "sigma": 0.40585068865330404,
+    "dream_seconds": 0.806603000004543
+  },
+  {
+    "generation": 75,
+    "mean_dream_reward": 750.1304931640625,
+    "std_dream_reward": 58.42315673828125,
+    "generation_best_dream": 816.7080078125,
+    "best_dream_reward": 823.1661376953125,
+    "mean_survival": 0.9797746539115906,
+    "sigma": 0.39739516532630487,
+    "dream_seconds": 0.8061646249843761
+  },
+  {
+    "generation": 76,
+    "mean_dream_reward": 760.5535278320312,
+    "std_dream_reward": 40.04525375366211,
+    "generation_best_dream": 835.3875122070312,
+    "best_dream_reward": 835.3875122070312,
+    "mean_survival": 0.9800105094909668,
+    "sigma": 0.3863137120957386,
+    "dream_seconds": 0.8428549160016701
+  },
+  {
+    "generation": 77,
+    "mean_dream_reward": 762.8583374023438,
+    "std_dream_reward": 40.965938568115234,
+    "generation_best_dream": 838.6644287109375,
+    "best_dream_reward": 838.6644287109375,
+    "mean_survival": 0.9800606966018677,
+    "sigma": 0.38224194445260146,
+    "dream_seconds": 0.8068644999875687
+  },
+  {
+    "generation": 78,
+    "mean_dream_reward": 774.295654296875,
+    "std_dream_reward": 34.963565826416016,
+    "generation_best_dream": 832.5509643554688,
+    "best_dream_reward": 838.6644287109375,
+    "mean_survival": 0.9802571535110474,
+    "sigma": 0.373937450860754,
+    "dream_seconds": 0.8058408749930095
+  },
+  {
+    "generation": 79,
+    "mean_dream_reward": 754.7926025390625,
+    "std_dream_reward": 57.676605224609375,
+    "generation_best_dream": 827.51171875,
+    "best_dream_reward": 838.6644287109375,
+    "mean_survival": 0.9803915619850159,
+    "sigma": 0.3634714385226273,
+    "dream_seconds": 0.8424768330005463
+  },
+  {
+    "generation": 80,
+    "mean_dream_reward": 774.4926147460938,
+    "std_dream_reward": 45.30043029785156,
+    "generation_best_dream": 850.5824584960938,
+    "best_dream_reward": 850.5824584960938,
+    "mean_survival": 0.9802192449569702,
+    "sigma": 0.35171355812176575,
+    "dream_seconds": 0.8059705839841627,
+    "reality_mean_reward": 532.6834656783396,
+    "reality_std_reward": 209.37935912253892
+  },
+  {
+    "generation": 81,
+    "mean_dream_reward": 791.1072998046875,
+    "std_dream_reward": 40.82077407836914,
+    "generation_best_dream": 837.9520263671875,
+    "best_dream_reward": 850.5824584960938,
+    "mean_survival": 0.9801979660987854,
+    "sigma": 0.34529497078947413,
+    "dream_seconds": 0.8252390419947915
+  },
+  {
+    "generation": 82,
+    "mean_dream_reward": 779.7758178710938,
+    "std_dream_reward": 33.98117446899414,
+    "generation_best_dream": 861.3081665039062,
+    "best_dream_reward": 861.3081665039062,
+    "mean_survival": 0.9801697731018066,
+    "sigma": 0.3453362440133507,
+    "dream_seconds": 0.8412490409973543
+  },
+  {
+    "generation": 83,
+    "mean_dream_reward": 773.3031005859375,
+    "std_dream_reward": 51.02871322631836,
+    "generation_best_dream": 856.1373901367188,
+    "best_dream_reward": 861.3081665039062,
+    "mean_survival": 0.9800482988357544,
+    "sigma": 0.3400574804085035,
+    "dream_seconds": 0.805801042006351
+  },
+  {
+    "generation": 84,
+    "mean_dream_reward": 789.4019775390625,
+    "std_dream_reward": 34.16081237792969,
+    "generation_best_dream": 837.4801025390625,
+    "best_dream_reward": 861.3081665039062,
+    "mean_survival": 0.9803242683410645,
+    "sigma": 0.3351491469001457,
+    "dream_seconds": 0.8050630840007216
+  },
+  {
+    "generation": 85,
+    "mean_dream_reward": 800.0761108398438,
+    "std_dream_reward": 27.091148376464844,
+    "generation_best_dream": 850.6730346679688,
+    "best_dream_reward": 861.3081665039062,
+    "mean_survival": 0.9801756739616394,
+    "sigma": 0.3283602478219607,
+    "dream_seconds": 0.8438882500049658
+  },
+  {
+    "generation": 86,
+    "mean_dream_reward": 794.59423828125,
+    "std_dream_reward": 28.097274780273438,
+    "generation_best_dream": 852.1627197265625,
+    "best_dream_reward": 861.3081665039062,
+    "mean_survival": 0.980197548866272,
+    "sigma": 0.3273582555181249,
+    "dream_seconds": 0.8070042500039563
+  },
+  {
+    "generation": 87,
+    "mean_dream_reward": 794.2523193359375,
+    "std_dream_reward": 34.20616149902344,
+    "generation_best_dream": 868.8431396484375,
+    "best_dream_reward": 868.8431396484375,
+    "mean_survival": 0.9801157116889954,
+    "sigma": 0.3228014458069922,
+    "dream_seconds": 0.8070476249849889
+  },
+  {
+    "generation": 88,
+    "mean_dream_reward": 803.7420654296875,
+    "std_dream_reward": 34.96442794799805,
+    "generation_best_dream": 849.136962890625,
+    "best_dream_reward": 868.8431396484375,
+    "mean_survival": 0.9799237847328186,
+    "sigma": 0.3156035418353735,
+    "dream_seconds": 0.8435662499978207
+  },
+  {
+    "generation": 89,
+    "mean_dream_reward": 796.3727416992188,
+    "std_dream_reward": 38.13935089111328,
+    "generation_best_dream": 859.1077270507812,
+    "best_dream_reward": 868.8431396484375,
+    "mean_survival": 0.9799764156341553,
+    "sigma": 0.30588640976492953,
+    "dream_seconds": 0.806346792000113
+  },
+  {
+    "generation": 90,
+    "mean_dream_reward": 803.599609375,
+    "std_dream_reward": 35.673458099365234,
+    "generation_best_dream": 863.7049560546875,
+    "best_dream_reward": 868.8431396484375,
+    "mean_survival": 0.9797238111495972,
+    "sigma": 0.30085695597229367,
+    "dream_seconds": 0.8056124589929823,
+    "reality_mean_reward": 534.9154441095502,
+    "reality_std_reward": 203.9068461356773
+  },
+  {
+    "generation": 91,
+    "mean_dream_reward": 806.1957397460938,
+    "std_dream_reward": 38.4000244140625,
+    "generation_best_dream": 858.9462280273438,
+    "best_dream_reward": 868.8431396484375,
+    "mean_survival": 0.9797742366790771,
+    "sigma": 0.3012805377565864,
+    "dream_seconds": 0.8626476670033298
+  },
+  {
+    "generation": 92,
+    "mean_dream_reward": 814.9012451171875,
+    "std_dream_reward": 26.517337799072266,
+    "generation_best_dream": 867.6945190429688,
+    "best_dream_reward": 868.8431396484375,
+    "mean_survival": 0.9798660278320312,
+    "sigma": 0.29744377675331074,
+    "dream_seconds": 0.8062323330086656
+  },
+  {
+    "generation": 93,
+    "mean_dream_reward": 823.2193603515625,
+    "std_dream_reward": 19.972427368164062,
+    "generation_best_dream": 856.9627685546875,
+    "best_dream_reward": 868.8431396484375,
+    "mean_survival": 0.9799700975418091,
+    "sigma": 0.29148388531632846,
+    "dream_seconds": 0.8072625829954632
+  },
+  {
+    "generation": 94,
+    "mean_dream_reward": 818.3033447265625,
+    "std_dream_reward": 21.816274642944336,
+    "generation_best_dream": 865.1241455078125,
+    "best_dream_reward": 868.8431396484375,
+    "mean_survival": 0.9798427820205688,
+    "sigma": 0.28172741038024496,
+    "dream_seconds": 0.8434458340052515
+  },
+  {
+    "generation": 95,
+    "mean_dream_reward": 824.08447265625,
+    "std_dream_reward": 26.645816802978516,
+    "generation_best_dream": 871.1852416992188,
+    "best_dream_reward": 871.1852416992188,
+    "mean_survival": 0.9796725511550903,
+    "sigma": 0.27257332608426593,
+    "dream_seconds": 0.8079645829857327
+  },
+  {
+    "generation": 96,
+    "mean_dream_reward": 823.0935668945312,
+    "std_dream_reward": 35.93739318847656,
+    "generation_best_dream": 877.4595947265625,
+    "best_dream_reward": 877.4595947265625,
+    "mean_survival": 0.9795894622802734,
+    "sigma": 0.26822130815604306,
+    "dream_seconds": 0.8073188339767512
+  },
+  {
+    "generation": 97,
+    "mean_dream_reward": 822.5989990234375,
+    "std_dream_reward": 34.18946838378906,
+    "generation_best_dream": 875.4071655273438,
+    "best_dream_reward": 877.4595947265625,
+    "mean_survival": 0.9795506000518799,
+    "sigma": 0.2628902041671548,
+    "dream_seconds": 0.8428784999996424
+  },
+  {
+    "generation": 98,
+    "mean_dream_reward": 824.2108154296875,
+    "std_dream_reward": 28.226524353027344,
+    "generation_best_dream": 864.3828125,
+    "best_dream_reward": 877.4595947265625,
+    "mean_survival": 0.9794166684150696,
+    "sigma": 0.25853399978430097,
+    "dream_seconds": 0.8065734580159187
+  },
+  {
+    "generation": 99,
+    "mean_dream_reward": 827.0907592773438,
+    "std_dream_reward": 30.410907745361328,
+    "generation_best_dream": 892.7061767578125,
+    "best_dream_reward": 892.7061767578125,
+    "mean_survival": 0.9794319868087769,
+    "sigma": 0.2537382854628087,
+    "dream_seconds": 0.8066777079948224
+  },
+  {
+    "generation": 100,
+    "mean_dream_reward": 831.7212524414062,
+    "std_dream_reward": 28.381000518798828,
+    "generation_best_dream": 878.1092529296875,
+    "best_dream_reward": 892.7061767578125,
+    "mean_survival": 0.9795703291893005,
+    "sigma": 0.2477876890693209,
+    "dream_seconds": 0.8441555409808643,
+    "reality_mean_reward": 524.2813966725006,
+    "reality_std_reward": 234.5337096074842
+  }
+]

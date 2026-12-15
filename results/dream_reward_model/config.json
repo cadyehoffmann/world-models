@@ -1,0 +1,18 @@
+{
+  "data_dir": "data/series_combined",
+  "rnn_checkpoint": "models/mdn_rnn_expanded/best.pt",
+  "model_dir": "models/dream_reward_model",
+  "results_dir": "results/dream_reward_model",
+  "epochs": 5,
+  "batch_size": 32,
+  "lr": 0.001,
+  "mlp_dim": 128,
+  "crash_weight": 1.0,
+  "seed": 42,
+  "validation_seed": 1234,
+  "device": "mps",
+  "max_batches": null,
+  "rnn_checkpoint_sha256": "391b822aad1a68681aa7ea9571a1b8bb228ee6c2345ab36713221e277de283f2",
+  "train_frames": 9796219,
+  "train_crash_events": 10
+}

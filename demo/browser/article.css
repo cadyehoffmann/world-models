@@ -1273,8 +1273,88 @@ h3[id] {
     color: var(--text);
 }
 
+.article-section h6 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    margin: 24px 0 12px;
+    color: var(--text);
+}
+
 .article-section p:not(.figure-caption),
 .article-abstract p {
     text-align: justify;
     hyphens: auto;
+}
+
+/* Controller data flow diagrams */
+
+.controller-flow-figure {
+    margin: 24px 0;
+    overflow-x: auto;
+}
+
+.controller-flow-figure img {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.controller-flow-figure figcaption {
+    margin-top: 14px;
+}
+
+/* Controller inference and training toggle */
+
+.controller-view-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 24px auto 0;
+    padding: 4px;
+    width: fit-content;
+    background: #20252b;
+    border: 1px solid #39414a;
+    border-radius: 8px;
+}
+
+.controller-view-toggle button {
+    padding: 8px 24px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: #a8b0ba;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.controller-view-toggle button:hover {
+    color: #ffffff;
+}
+
+.controller-view-toggle button[aria-pressed="true"] {
+    background: #39434d;
+    color: #ffffff;
+    border-color: #56616d;
+}
+
+.controller-flow-figure[hidden] {
+    display: none;
+}
+
+/* Driving policy dataset columns */
+.driving-policy-table th:nth-child(3),
+.driving-policy-table th:nth-child(4),
+.driving-policy-table td:nth-child(3),
+.driving-policy-table td:nth-child(4) {
+    text-align: center;
+}
+
+/* Center grouped controller evaluation headers */
+.results-table thead th[colspan="2"] {
+    text-align: center;
 }

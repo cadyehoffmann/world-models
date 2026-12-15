@@ -4,7 +4,10 @@ import { Renderer } from "./physics/renderer.js";
 import { Controller } from "./controller.js";
 
 const model = new WorldModel();
-const controller = new Controller();
+const realityController = new Controller();
+const dreamController = new Controller();
+
+let controller = realityController;
 
 let seed = 42;
 const env = new CarRacing(seed);
@@ -28,6 +31,7 @@ const status = document.getElementById("status");
 const metrics = document.getElementById("metrics");
 const modeSelect = document.getElementById("mode");
 const drivingSelect = document.getElementById("driving");
+const controllerSelect = document.getElementById("controller");
 const drivingDescription = document.getElementById("driving-description");
 const pauseButton = document.getElementById("pause");
 const restartButton = document.getElementById("restart");
@@ -170,17 +174,29 @@ function updateMode() {
     }
 
     drivingSelect.value = driving;
+    controllerSelect.disabled = !ready || driving === "manual";
+    controllerSelect.value = controller === dreamController
+        ? "dream"
+        : "reality";
+
     updateDrivingDescription();
 }
 
 function updateDrivingDescription() {
+    const training = controller === dreamController
+        ? "dream-trained"
+        : "reality-trained";
+
     const descriptions = {
         manual: "Use the arrow keys to drive.",
-        "auto-reality": "The trained Controller drives using Reality's latent state and memory.",
-        "auto-dream": "The trained controller drives using the dream world's predicted latent state and memory (experimental)."    };
+        "auto-reality": `The ${training} Controller drives using Reality's latent state and memory.`,
+        "auto-dream": `The ${training} Controller drives using the dream world's predicted latent state and memory (experimental).`
+    };
 
     drivingDescription.textContent = descriptions[driving] +
-        (mode === "comparison" ? " Both panels receive the same actions." : "");
+        (mode === "comparison"
+            ? " Both panels receive the same actions."
+            : "");
 }
 
 async function resetSimulation(newSeed = seed) {
@@ -348,6 +364,11 @@ drivingSelect.addEventListener("change", event => {
     drivingSelect.blur();
 });
 
+controllerSelect.addEventListener("change", event => {
+    requestCommand("controller", event.target.value);
+    controllerSelect.blur();
+});
+
 syncIntervalSelect.addEventListener("change", event => {
     requestCommand("sync-interval", Number(event.target.value));
     syncIntervalSelect.blur();
@@ -401,6 +422,15 @@ async function processCommand() {
 
         case "driving":
             driving = command.value;
+            updateMode();
+            await resetSimulation(seed);
+            break;
+
+        case "controller":
+            controller = command.value === "dream"
+                ? dreamController
+                : realityController;
+
             updateMode();
             await resetSimulation(seed);
             break;
@@ -555,7 +585,13 @@ async function loop(now) {
 // --------------------------------------------------
 async function main() {
     try {
-        await Promise.all([model.load(), controller.load()]);
+        await Promise.all([
+            model.load(),
+            realityController.load(),
+            dreamController.load(
+                `${import.meta.env.BASE_URL}controller_dream.json`
+            )
+        ]);
         model.setTemperature(0);
         await resetSimulation(seed);
         ready = true;
